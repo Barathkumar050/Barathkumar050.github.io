@@ -40,6 +40,7 @@ export function createNewGame(opts: {
   philosophy: Philosophy
   logoShape: number
   logoColor: string
+  logoSecondary?: string
   difficulty: Difficulty
 }): GameState {
   const cash = opts.difficulty === 'easy' ? 900000 : opts.difficulty === 'hard' ? 400000 : 650000
@@ -53,6 +54,7 @@ export function createNewGame(opts: {
       philosophy: opts.philosophy,
       logoShape: opts.logoShape,
       logoColor: opts.logoColor,
+      logoSecondary: opts.logoSecondary,
       founded: START_YEAR,
       level: 1,
     },
@@ -104,8 +106,28 @@ export function createNewGame(opts: {
   // Home-region awareness head start.
   const home = homeRegion(opts.country)
   base.awareness[home] = 12
+  base.dealers = { na: 0, eu: 0, asia: 0, india: 0, latam: 0, [home]: 1 }
   pushNews(base, `${opts.name} is founded in ${opts.country}. A small workshop, a big dream.`, 'info')
   return base
+}
+
+export const DEALER_UPKEEP = 2500
+
+export function dealersOf(s: GameState): Record<RegionId, number> {
+  if (s.dealers) return s.dealers
+  const home = homeRegion(s.company.country)
+  return { na: 0, eu: 0, asia: 0, india: 0, latam: 0, [home]: 1 }
+}
+
+export function dealerReach(count: number) {
+  return Math.min(1.45, 0.7 + count * 0.11)
+}
+
+export function dealerCost(s: GameState, region: RegionId) {
+  const existing = dealersOf(s)[region]
+  const era = 1 + Math.max(0, s.year - START_YEAR) * 0.02
+  const regionMult = region === 'na' || region === 'eu' ? 1.2 : region === 'asia' ? 1 : 0.8
+  return Math.round(45000 * (1 + existing * 0.3) * era * regionMult)
 }
 
 export function homeRegion(country: string): RegionId {
@@ -287,7 +309,7 @@ export function tickMonth(input: GameState): GameState {
         const fair = fairPrice(cat.id, b.stats.overall, s.year)
         const priceFactor = Math.pow(fair / Math.max(b.price, 100), 1.6 * region.priceSensitivity)
         const luxury = s.company.philosophy === 'luxury' ? 1.15 : 1
-        const brand = 0.35 + s.reputation / 100 + (s.awareness[region.id] / 100) * 0.6
+        const brand = (0.35 + s.reputation / 100 + (s.awareness[region.id] / 100) * 0.6) * dealerReach(dealersOf(s)[region.id])
         const review = 0.7 + ((b.review?.overall ?? 5) / 10) * 0.6
         let regulatory = 1
         if (s.seenEvents.includes('abs_mandate') && region.id === 'eu' && b.abs === 'none' && cat.id !== 'scooter') regulatory *= 0.65
@@ -369,7 +391,11 @@ export function tickMonth(input: GameState): GameState {
     camp.monthsLeft -= 1
   }
   s.campaigns = s.campaigns.filter((c) => c.monthsLeft > 0)
-  for (const r of REGIONS) s.awareness[r.id] = clamp(s.awareness[r.id] * 0.985, 0, 100)
+  const dealers = dealersOf(s)
+  for (const r of REGIONS) {
+    rec.upkeep += dealers[r.id] * DEALER_UPKEEP
+    s.awareness[r.id] = clamp(s.awareness[r.id] * 0.985 + dealers[r.id] * 0.12, 0, 100)
+  }
 
   rec.interest = Math.round(s.loan * LOAN_RATE)
   s.loan += rec.interest

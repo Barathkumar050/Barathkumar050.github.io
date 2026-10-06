@@ -6,7 +6,9 @@ import { dateLabel, formatMoney, monthlySalaries } from '@/lib/game/sim/tick'
 import { COMPANY_LEVELS } from '@/lib/game/data/world'
 import { sfx } from '@/lib/game/audio'
 import { cn } from '@/lib/utils'
-import { Logo, GButton, Modal } from './ui'
+import { CompanyLogo, GButton, Modal } from './ui'
+import { AnimatedNumber } from './motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { Home, Wrench, FlaskConical, Factory, Store, Landmark, Users, Flag, Newspaper, Trophy, Settings, Pause, Play, FastForward, ChevronsRight, Menu, X } from 'lucide-react'
 
 import { Dashboard } from './screens/dashboard'
@@ -54,6 +56,13 @@ export function GameShell() {
   const settings = useGame((s) => s.settings)
   const [moreOpen, setMoreOpen] = useState(false)
   const prevAchievements = useRef(game.achievements.length)
+  const prevScreen = useRef<Screen>(screen)
+  const direction = useRef(1)
+  if (prevScreen.current !== screen) {
+    const order = [...PRIMARY_NAV, ...MORE_NAV].map((n) => n.id)
+    direction.current = order.indexOf(screen) >= order.indexOf(prevScreen.current) ? 1 : -1
+    prevScreen.current = screen
+  }
 
   useEffect(() => {
     if (speed === 0 || game.activeEvent) return
@@ -90,22 +99,31 @@ export function GameShell() {
       <header className="flex shrink-0 flex-col gap-2 border-b border-border bg-card/80 px-4 pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 backdrop-blur">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <Logo shape={game.company.logoShape} color={game.company.logoColor} size={32} />
+            <CompanyLogo size={32} />
             <div className="flex min-w-0 flex-col leading-tight">
               <span className="truncate font-heading text-base font-bold uppercase">{game.company.name}</span>
               <span className="truncate text-[11px] text-muted-foreground">{level.name}</span>
             </div>
           </div>
           <div className="flex flex-col items-end leading-tight">
-            <span className={cn('font-heading text-xl font-bold tabular-nums', game.cash < 0 ? 'text-destructive' : 'text-foreground')}>{formatMoney(game.cash)}</span>
-            <span className="text-[11px] text-muted-foreground tabular-nums">
+            <AnimatedNumber value={game.cash} format={formatMoney} className={cn('font-heading text-xl font-bold tabular-nums', game.cash < 0 ? 'text-destructive' : 'text-foreground')} />
+            <span className={cn('text-[11px] tabular-nums', lastMonth && lastMonth.profit >= 0 ? 'text-accent' : 'text-muted-foreground')}>
               {lastMonth ? (lastMonth.profit >= 0 ? '+' : '') + formatMoney(lastMonth.profit) + ' last mo' : `−${formatMoney(burn)}/mo`}
             </span>
           </div>
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <span className="font-heading text-lg font-bold uppercase tracking-wide tabular-nums">{dateLabel(game)}</span>
+          <div className="flex flex-col">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span key={dateLabel(game)} initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -10, opacity: 0 }} transition={{ duration: 0.22 }} className="font-heading text-lg font-bold uppercase tracking-wide tabular-nums">
+                {dateLabel(game)}
+              </motion.span>
+            </AnimatePresence>
+            <span className="relative h-0.5 w-24 overflow-hidden rounded-full bg-steel">
+              {speed > 0 && !game.activeEvent && <motion.span key={`${game.year}-${game.month}-${speed}`} className="absolute inset-y-0 left-0 bg-primary" initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: SPEED_MS[speed as 1 | 2 | 3] / 1000, ease: 'linear' }} />}
+            </span>
+          </div>
           <div role="group" aria-label="Game speed" className="flex items-center gap-1 rounded-lg bg-surface p-1">
             {speed === 0 ? (
               <SpeedBtn active label="Paused" onClick={() => setSpeed(1)}>
@@ -140,20 +158,35 @@ export function GameShell() {
         </div>
       </header>
 
-      <main className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-6" key={screen}>
-        <div className="screen-enter flex flex-col gap-4">
-          {screen === 'home' && <Dashboard />}
-          {screen === 'design' && <DesignScreen />}
-          {screen === 'research' && <ResearchScreen />}
-          {screen === 'factory' && <FactoryScreen />}
-          {screen === 'market' && <MarketScreen />}
-          {screen === 'finance' && <FinanceScreen />}
-          {screen === 'company' && <CompanyScreen />}
-          {screen === 'racing' && <RacingScreen />}
-          {screen === 'news' && <NewsScreen />}
-          {screen === 'achievements' && <AchievementsScreen />}
-          {screen === 'settings' && <SettingsScreen />}
-        </div>
+      <main className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-4 pt-4 pb-6">
+        <AnimatePresence mode="popLayout" initial={false} custom={direction.current}>
+          <motion.div
+            key={screen}
+            custom={direction.current}
+            variants={{
+              enter: (d: number) => ({ opacity: 0, x: d * 28, filter: 'blur(4px)' }),
+              center: { opacity: 1, x: 0, filter: 'blur(0px)' },
+              exit: (d: number) => ({ opacity: 0, x: d * -28, filter: 'blur(4px)' }),
+            }}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: 0.26, ease: [0.2, 0.8, 0.2, 1] }}
+            className="flex flex-col gap-4"
+          >
+            {screen === 'home' && <Dashboard />}
+            {screen === 'design' && <DesignScreen />}
+            {screen === 'research' && <ResearchScreen />}
+            {screen === 'factory' && <FactoryScreen />}
+            {screen === 'market' && <MarketScreen />}
+            {screen === 'finance' && <FinanceScreen />}
+            {screen === 'company' && <CompanyScreen />}
+            {screen === 'racing' && <RacingScreen />}
+            {screen === 'news' && <NewsScreen />}
+            {screen === 'achievements' && <AchievementsScreen />}
+            {screen === 'settings' && <SettingsScreen />}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <nav aria-label="Main" className="shrink-0 border-t border-border bg-card/90 px-2 pt-1 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] backdrop-blur">
@@ -214,13 +247,15 @@ export function GameShell() {
 
       {game.tutorialStep < 6 && <Tutorial />}
 
-      {toast && (
-        <div role="status" className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-4">
-          <div className="toast-enter flex items-center gap-2 rounded-full border border-border bg-popover px-4 py-2 text-sm font-semibold shadow-xl">
-            {toast}
-          </div>
-        </div>
-      )}
+      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-[60] flex justify-center px-4">
+        <AnimatePresence>
+          {toast && (
+            <motion.div key={toast} initial={{ opacity: 0, y: 16, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 8, scale: 0.96 }} transition={{ type: 'spring', stiffness: 420, damping: 30 }} className="flex items-center gap-2 rounded-full border border-border bg-popover px-4 py-2 text-sm font-semibold shadow-xl">
+              {toast}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       {game.cash < -250000 && (
         <Modal open onClose={() => {}} dismissible={false} title="Bankruptcy">
@@ -267,10 +302,12 @@ function NavButton({ active, label, icon: Icon, onClick, badge }: { active: bool
       }}
       className={cn('relative flex w-full flex-col items-center gap-0.5 rounded-lg py-1.5 transition-colors', active ? 'text-primary' : 'text-muted-foreground hover:text-foreground')}
     >
-      <Icon className="size-5" />
+      <motion.span animate={{ y: active ? -1 : 0, scale: active ? 1.08 : 1 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }}>
+        <Icon className="size-5" />
+      </motion.span>
       <span className="font-heading text-[11px] font-semibold uppercase tracking-wide">{label}</span>
       {badge && <span className="absolute top-0.5 right-3 flex size-4 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground">{badge}</span>}
-      {active && <span className="absolute -top-1 h-0.5 w-8 rounded-full bg-primary" />}
+      {active && <motion.span layoutId="nav-indicator" className="absolute -top-1 h-0.5 w-8 rounded-full bg-primary" transition={{ type: 'spring', stiffness: 420, damping: 32 }} />}
     </button>
   )
 }

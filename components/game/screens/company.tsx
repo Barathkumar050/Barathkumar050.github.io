@@ -3,7 +3,7 @@
 import { useGame } from '@/lib/game/store'
 import { formatMoney, monthlyResearchPoints, SALARIES } from '@/lib/game/sim/tick'
 import { COMPANY_LEVELS, PHILOSOPHIES } from '@/lib/game/data/world'
-import { GButton, Logo, Panel, Pill, SectionTitle, StatBar } from '../ui'
+import { CompanyLogo, GButton, Panel, Pill, SectionTitle, StatBar } from '../ui'
 import { Minus, Plus } from 'lucide-react'
 
 export function CompanyScreen() {
@@ -25,7 +25,7 @@ export function CompanyScreen() {
 
       <Panel>
         <div className="flex items-center gap-4">
-          <Logo shape={game.company.logoShape} color={game.company.logoColor} size={64} />
+          <CompanyLogo size={64} />
           <div className="flex min-w-0 flex-col">
             <span className="truncate font-heading text-2xl font-bold uppercase leading-none">{game.company.name}</span>
             <span className="text-xs text-muted-foreground">

@@ -11,9 +11,11 @@ import {
   tickMonth,
   uid,
   LINE_BASE_CAPACITY,
+  dealersOf,
+  dealerCost,
 } from './sim/tick'
 import { TECH_MAP } from './data/tech'
-import { COMPANY_LEVELS } from './data/world'
+import { COMPANY_LEVELS, REGIONS } from './data/world'
 import { RACE_SERIES } from './data/achievements'
 import { clamp } from './sim/engine'
 
@@ -102,7 +104,7 @@ interface Store {
   speed: Speed
   settings: Settings
   toast: string | null
-  designTarget: { kind: 'engine' | 'bike'; id?: string } | null
+  designTarget: { kind: 'engine' | 'bike'; id?: string; mode?: 'facelift' | 'trim' } | null
 
   setScreen: (s: Screen) => void
   setSpeed: (s: Speed) => void
@@ -110,7 +112,7 @@ interface Store {
   showToast: (t: string | null) => void
   setDesignTarget: (t: Store['designTarget']) => void
 
-  newGame: (opts: { slot: number; name: string; country: string; philosophy: Philosophy; logoShape: number; logoColor: string; difficulty: Difficulty }) => void
+  newGame: (opts: { slot: number; name: string; country: string; philosophy: Philosophy; logoShape: number; logoColor: string; logoSecondary?: string; difficulty: Difficulty }) => void
   loadGame: (slot: number) => boolean
   deleteSave: (slot: number) => void
   saveNow: () => void
@@ -132,6 +134,7 @@ interface Store {
   setWorkers: (n: number) => void
   setStaff: (kind: 'engineers' | 'designers' | 'marketers', n: number) => void
   startCampaign: (region: RegionId, monthlyBudget: number, months: number) => string | null
+  openDealer: (region: RegionId) => string | null
   stopCampaign: (region: RegionId) => void
   takeLoan: (amount: number) => string | null
   repayLoan: (amount: number) => void
@@ -355,6 +358,17 @@ export const useGame = create<Store>((set, get) => ({
   stopCampaign: (region) =>
     update(set, (g) => {
       g.campaigns = g.campaigns.filter((c) => c.region !== region)
+    }),
+  openDealer: (region) =>
+    update(set, (g) => {
+      const current = dealersOf(g)
+      const maxPerRegion = 2 + g.company.level * 2
+      if (current[region] >= maxPerRegion) return `Dealer network in this region is at capacity (${maxPerRegion}) for your company level`
+      const cost = dealerCost(g, region)
+      if (g.cash < cost) return `Opening a dealership here costs ${formatPrice(cost)}`
+      g.cash -= cost
+      g.dealers = { ...current, [region]: current[region] + 1 }
+      pushNews(g, `New dealership opened in ${REGIONS.find((r) => r.id === region)?.name ?? region}. Reach in the region grows.`, 'info')
     }),
   takeLoan: (amount) =>
     update(set, (g) => {

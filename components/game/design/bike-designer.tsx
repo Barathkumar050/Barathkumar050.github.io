@@ -1,18 +1,20 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { AnimatePresence, motion } from 'motion/react'
+import { AnimatedNumber } from '../motion'
 import { useGame } from '@/lib/game/store'
 import { calcBikeStats, defaultBikeName, fairPrice } from '@/lib/game/sim/bike'
 import { formatMoney, uid } from '@/lib/game/sim/tick'
 import { ABS_OPTIONS, ELECTRONICS, FAIRINGS, FORKS, FRAMES, FRAME_MATERIALS, FRONT_BRAKES, GEARBOXES, PAINT_COLORS, QUALITY_TIERS, SHOCKS, TIRES, WHEELS, optionAvailable, type PartOption } from '@/lib/game/data/parts'
 import { CATEGORIES, CATEGORY_MAP, CUSTOMER_GROUPS, REGIONS, interpolateCurve } from '@/lib/game/data/world'
 import { TECH_MAP } from '@/lib/game/data/tech'
-import type { AbsType, BikeCategory, BikeDesign, Fairing, Finish, ForkType, FrameMaterial, FrameType, FrontBrake, Gearbox, ShockType, TireType, WheelType } from '@/lib/game/types'
+import type { AbsType, BikeCategory, BikeDesign, BikeStats, Fairing, Finish, ForkType, FrameMaterial, FrameType, FrontBrake, Gearbox, ShockType, TireType, WheelType } from '@/lib/game/types'
 import { GButton, OptionGrid, Panel, Pill, Segmented, Stat, StatBar } from '../ui'
 import { BikeSprite } from '../bike-sprite'
 import { sfx } from '@/lib/game/audio'
-import { ArrowLeft, Box, Image as ImageIcon } from 'lucide-react'
+import { ArrowLeft, Bike, Box, Cpu, Disc3, Frame, Image as ImageIcon, Palette } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const Bike3D = dynamic(() => import('./bike-3d').then((m) => m.Bike3D), {
@@ -24,18 +26,23 @@ type Draft = Omit<BikeDesign, 'stats' | 'id' | 'status' | 'devMonthsLeft' | 'lau
 
 const TABS = ['Category', 'Chassis', 'Running gear', 'Body & tech', 'Paint'] as const
 
-export function BikeDesigner({ baseId, onClose }: { baseId?: string; onClose: () => void }) {
+const TAB_ICONS: Record<(typeof TABS)[number], typeof Box> = { Category: Bike, Chassis: Frame, 'Running gear': Disc3, 'Body & tech': Cpu, Paint: Palette }
+
+export function BikeDesigner({ baseId, mode, onClose }: { baseId?: string; mode?: 'facelift' | 'trim'; onClose: () => void }) {
   const game = useGame((s) => s.game)!
   const addBike = useGame((s) => s.addBike)
   const showToast = useGame((s) => s.showToast)
   const engines = game.engines
   const base = baseId ? game.bikes.find((b) => b.id === baseId) : undefined
+  const isTrim = mode === 'trim' && !!base
 
-  const [tab, setTab] = useState<(typeof TABS)[number]>('Category')
+  const [tab, setTab] = useState<(typeof TABS)[number]>(isTrim ? 'Body & tech' : 'Category')
   const [view, setView] = useState<'3d' | '2d'>('3d')
   const [draft, setDraft] = useState<Draft>(() =>
     base
-      ? { ...structuredClone(base), name: base.name.replace(/ Gen \d+$/, '') + ` Gen ${base.generation + 1}`, generation: base.generation + 1 }
+      ? isTrim
+        ? { ...structuredClone(base), name: `${base.name.replace(/ (S|R|GT|X)$/, '')} ${['S', 'R', 'GT', 'X'][game.bikes.filter((b) => b.name.startsWith(base.name.split(' ')[0])).length % 4]}` }
+        : { ...structuredClone(base), name: base.name.replace(/ Gen \d+$/, '') + ` Gen ${base.generation + 1}`, generation: base.generation + 1 }
       : {
           name: '',
           category: CATEGORIES.find((c) => game.year >= c.unlockYear && (!c.requiresTech || game.unlockedTech.includes(c.requiresTech)))?.id ?? 'scooter',
@@ -65,10 +72,13 @@ export function BikeDesigner({ baseId, onClose }: { baseId?: string; onClose: ()
     () => ({ unlockedTech: game.unlockedTech, philosophy: game.company.philosophy, engineers: game.staff.engineers, engineerSkill: game.staff.engineerSkill, designers: game.staff.designers, designerSkill: game.staff.designerSkill }),
     [game.unlockedTech, game.company.philosophy, game.staff],
   )
-  const stats = useMemo(
-    () => (engine ? calcBikeStats({ ...draft, id: 'draft', status: 'developing', devMonthsLeft: 0, launchedYear: game.year, price: 0, unitsSold: 0, revenue: 0, inventory: 0, review: null, lastMonthSales: 0, recallCount: 0 }, engine, ctx) : null),
-    [draft, engine, ctx, game.year],
-  )
+  const stats = useMemo(() => {
+    if (!engine) return null
+    const s = calcBikeStats({ ...draft, id: 'draft', status: 'developing', devMonthsLeft: 0, launchedYear: game.year, price: 0, unitsSold: 0, revenue: 0, inventory: 0, review: null, lastMonthSales: 0, recallCount: 0 }, engine, ctx)
+    // Trims share the base platform, so tooling and validation are much cheaper.
+    if (isTrim) return { ...s, devMonths: Math.max(1, Math.ceil(s.devMonths * 0.45)), devCost: Math.round(s.devCost * 0.4) }
+    return s
+  }, [draft, engine, ctx, game.year, isTrim])
   const suggested = stats ? fairPrice(draft.category, stats.overall, game.year) : 0
   // eslint-disable-next-line react-hooks/exhaustive-deps -- defaultBikeName is random; only regenerate when category or engine changes
   const fallbackName = useMemo(() => (engine ? defaultBikeName(draft.category, engine.stats.displacement, draft.generation) : 'New model'), [draft.category, engine?.id, draft.generation])
@@ -135,29 +145,45 @@ export function BikeDesigner({ baseId, onClose }: { baseId?: string; onClose: ()
   const appealEntries = Object.entries(stats.appeal).sort((a, b) => b[1] - a[1]).slice(0, 3)
 
   return (
-    <>
-      <header className="flex items-center gap-3">
-        <button type="button" aria-label="Back" onClick={onClose} className="rounded-md p-2 text-muted-foreground hover:text-foreground">
+    <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start lg:gap-6">
+      <header className="flex items-center gap-3 lg:col-span-2">
+        <button type="button" aria-label="Back" onClick={onClose} className="rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground">
           <ArrowLeft className="size-5" />
         </button>
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="text-[11px] uppercase tracking-widest text-muted-foreground">{base ? `Successor to ${base.name}` : 'Bike designer'}</span>
+          <span className="text-[11px] uppercase tracking-widest text-muted-foreground">{base ? (isTrim ? `Trim of ${base.name}` : `Facelift of ${base.name}`) : 'Design studio · New model'}</span>
           <input value={draft.name} onChange={(e) => set('name', e.target.value.slice(0, 28))} placeholder={name} aria-label="Model name" className="w-full bg-transparent font-heading text-2xl font-bold uppercase outline-none placeholder:text-foreground/60 focus:text-primary" />
+        </div>
+        <div className="hidden flex-col items-end lg:flex">
+          <span className="text-[11px] uppercase tracking-widest text-muted-foreground">Overall</span>
+          <span className="font-heading text-3xl font-bold leading-none tabular-nums text-primary">{Math.round(stats.overall)}</span>
         </div>
       </header>
 
+      <div className="flex flex-col gap-3 lg:sticky lg:top-0">
+      <div className="sticky -top-4 z-20 -mx-4 bg-background/90 px-4 pb-2 backdrop-blur-sm lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:pb-0 lg:backdrop-blur-none">
       <div className="relative">
         {view === '3d' ? (
           <Bike3D
-            className="h-64 w-full overflow-hidden rounded-xl bg-[#141a22]"
-            category={draft.category}
-            paint={draft.paint}
-            accent={draft.accent}
-            finish={draft.finish}
-            fairing={draft.fairing}
-            wheels={draft.wheels}
-            cylinders={engine.cylinders}
-            electric={isEv}
+            className="h-56 w-full overflow-hidden rounded-xl sm:h-72 lg:h-[26rem]"
+            spec={{
+              category: draft.category,
+              paint: draft.paint,
+              accent: draft.accent,
+              finish: draft.finish,
+              fairing: draft.fairing,
+              wheels: draft.wheels,
+              tires: draft.tires,
+              frame: draft.frame,
+              frameMaterial: draft.frameMaterial,
+              fork: draft.fork,
+              shock: draft.shock,
+              frontBrake: draft.frontBrake,
+              rearDisc: draft.rearDisc,
+              electronics: draft.electronics,
+              quality: draft.quality,
+              engine: { layout: engine.layout, cylinders: engine.cylinders, cooling: engine.cooling, electric: isEv, motorType: engine.motorType },
+            }}
           />
         ) : (
           <BikeSprite category={draft.category} paint={draft.paint} accent={draft.accent} finish={draft.finish} size="lg" />
@@ -174,13 +200,17 @@ export function BikeDesigner({ baseId, onClose }: { baseId?: string; onClose: ()
           <Pill tone="primary">{CATEGORY_MAP[draft.category].name}</Pill>
           <Pill tone={isEv ? 'ev' : 'muted'}>{engine.name}</Pill>
         </div>
+        <div className="pointer-events-none absolute top-2 left-2 flex flex-col gap-1">
+          <DeltaBadges stats={stats} />
+        </div>
+      </div>
       </div>
 
       <div className="grid grid-cols-4 gap-2">
-        <Stat label="Score" value={Math.round(stats.overall)} tone={stats.overall >= 60 ? 'good' : undefined} />
-        <Stat label="Top" value={`${Math.round(stats.topSpeed)}`} sub="km/h" />
-        <Stat label="0-100" value={stats.accel.toFixed(1)} sub="sec" />
-        <Stat label="Weight" value={stats.weight} sub="kg" />
+        <Stat label="Score" value={<AnimatedNumber value={stats.overall} />} tone={stats.overall >= 60 ? 'good' : undefined} />
+        <Stat label="Top" value={<AnimatedNumber value={stats.topSpeed} />} sub="km/h" />
+        <Stat label="0-100" value={<AnimatedNumber value={stats.accel} format={(v) => v.toFixed(1)} />} sub="sec" />
+        <Stat label="Weight" value={<AnimatedNumber value={stats.weight} />} sub="kg" />
       </div>
 
       <Panel>
@@ -205,13 +235,29 @@ export function BikeDesigner({ baseId, onClose }: { baseId?: string; onClose: ()
       </Panel>
 
       <div className="grid grid-cols-3 gap-2">
-        <Stat label="Unit cost" value={formatMoney(stats.unitCost)} />
-        <Stat label="Fair price" value={formatMoney(suggested)} sub={`${Math.round(((suggested - stats.unitCost) / Math.max(1, suggested)) * 100)}% margin`} tone={suggested > stats.unitCost * 1.25 ? 'good' : 'bad'} />
-        <Stat label="Dev" value={formatMoney(stats.devCost)} sub={`${stats.devMonths} months`} />
+        <Stat label="Unit cost" value={<AnimatedNumber value={stats.unitCost} format={formatMoney} />} />
+        <Stat label="Fair price" value={<AnimatedNumber value={suggested} format={formatMoney} />} sub={`${Math.round(((suggested - stats.unitCost) / Math.max(1, suggested)) * 100)}% margin`} tone={suggested > stats.unitCost * 1.25 ? 'good' : 'bad'} />
+        <Stat label="Dev" value={<AnimatedNumber value={stats.devCost} format={formatMoney} />} sub={`${stats.devMonths} months${isTrim ? ' · trim' : ''}`} />
+      </div>
       </div>
 
-      <Segmented options={TABS.map((t) => ({ id: t, label: t }))} value={tab} onChange={setTab} />
+      <div className="flex min-w-0 flex-col gap-4">
+      <div role="tablist" aria-label="Design sections" className="grid grid-cols-5 gap-1 rounded-xl bg-surface p-1">
+        {TABS.map((t) => {
+          const Icon = TAB_ICONS[t]
+          const active = tab === t
+          return (
+            <button key={t} role="tab" type="button" aria-selected={active} onClick={() => { sfx.tap(); setTab(t) }} className={cn('relative flex flex-col items-center gap-1 rounded-lg px-1 py-2 transition-colors', active ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}>
+              {active && <motion.span layoutId="designer-tab" className="absolute inset-0 rounded-lg bg-primary" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+              <Icon className="relative size-4" />
+              <span className="relative font-heading text-[11px] font-semibold uppercase leading-none tracking-wide">{t}</span>
+            </button>
+          )
+        })}
+      </div>
 
+      <AnimatePresence mode="wait" initial={false}>
+      <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }} className="flex flex-col gap-4">
       {tab === 'Category' && (
         <>
           <Panel title="Engine">
@@ -378,12 +424,57 @@ export function BikeDesigner({ baseId, onClose }: { baseId?: string; onClose: ()
         </>
       )}
 
-      <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 py-3 backdrop-blur">
+      </motion.div>
+      </AnimatePresence>
+      </div>
+
+      <div className="sticky bottom-0 -mx-4 border-t border-border bg-background/95 px-4 py-3 backdrop-blur lg:col-span-2">
         <GButton block size="lg" disabled={game.cash < stats.devCost} onClick={commit}>
-          Develop {name} · {formatMoney(stats.devCost)}
+          {isTrim ? 'Add trim' : base ? 'Facelift' : 'Develop'} {name} · {formatMoney(stats.devCost)}
         </GButton>
         {game.cash < stats.devCost && <p className="mt-1 text-center text-xs text-destructive">Not enough cash.</p>}
       </div>
-    </>
+    </div>
+  )
+}
+
+const DELTA_KEYS: { key: keyof Pick<BikeStats, 'overall' | 'handling' | 'comfort' | 'braking' | 'reliability' | 'style' | 'tech' | 'safety' | 'weight' | 'topSpeed'>; label: string; invert?: boolean }[] = [
+  { key: 'overall', label: 'Score' },
+  { key: 'handling', label: 'Handling' },
+  { key: 'comfort', label: 'Comfort' },
+  { key: 'braking', label: 'Braking' },
+  { key: 'reliability', label: 'Reliability' },
+  { key: 'style', label: 'Style' },
+  { key: 'tech', label: 'Tech' },
+  { key: 'safety', label: 'Safety' },
+  { key: 'weight', label: 'Weight', invert: true },
+  { key: 'topSpeed', label: 'Top speed' },
+]
+
+function DeltaBadges({ stats }: { stats: BikeStats }) {
+  const prev = useRef(stats)
+  const [badges, setBadges] = useState<{ id: number; label: string; delta: number; good: boolean }[]>([])
+  const seq = useRef(0)
+  useEffect(() => {
+    const p = prev.current
+    prev.current = stats
+    const next = DELTA_KEYS.map((k) => ({ k, d: Math.round(stats[k.key] - p[k.key]) }))
+      .filter((x) => x.d !== 0)
+      .slice(0, 4)
+      .map((x) => ({ id: ++seq.current, label: x.k.label, delta: x.d, good: x.k.invert ? x.d < 0 : x.d > 0 }))
+    if (next.length === 0) return
+    setBadges(next)
+    const t = window.setTimeout(() => setBadges([]), 1600)
+    return () => window.clearTimeout(t)
+  }, [stats])
+  return (
+    <AnimatePresence>
+      {badges.map((b, i) => (
+        <motion.span key={b.id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ delay: i * 0.05, duration: 0.2 }} className={cn('rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums backdrop-blur', b.good ? 'bg-accent/20 text-accent' : 'bg-destructive/20 text-destructive')}>
+          {b.label} {b.delta > 0 ? '+' : ''}
+          {b.delta}
+        </motion.span>
+      ))}
+    </AnimatePresence>
   )
 }

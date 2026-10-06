@@ -3,7 +3,10 @@
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/game/audio'
 import { Info, X } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { LOGOS } from '@/lib/game/data/logos'
+import { useGame } from '@/lib/game/store'
 
 export function Panel({ children, className, title, action }: { children: ReactNode; className?: string; title?: ReactNode; action?: ReactNode }) {
   return (
@@ -112,7 +115,7 @@ export function StatBar({ label, value, max = 100, suffix, tone = 'primary', hin
         </span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-steel">
-        <div className={cn('h-full rounded-full transition-all duration-500', toneClass)} style={{ width: `${pct}%` }} />
+        <motion.div className={cn('h-full rounded-full', toneClass)} initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ type: 'spring', stiffness: 160, damping: 24, mass: 0.6 }} />
       </div>
     </div>
   )
@@ -147,27 +150,29 @@ export function Pill({ children, tone = 'muted', className }: { children: ReactN
 }
 
 export function Segmented<T extends string>({ options, value, onChange, className }: { options: { id: T; label: string; disabled?: boolean }[]; value: T; onChange: (v: T) => void; className?: string }) {
+  const id = useId()
   return (
     <div role="tablist" className={cn('flex gap-1 overflow-x-auto rounded-lg bg-surface p-1 scrollbar-none', className)}>
-      {options.map((o) => (
-        <button
-          key={o.id}
-          role="tab"
-          type="button"
-          aria-selected={value === o.id}
-          disabled={o.disabled}
-          onClick={() => {
-            sfx.tap()
-            onChange(o.id)
-          }}
-          className={cn(
-            'shrink-0 rounded-md px-3 py-1.5 font-heading text-sm font-semibold uppercase tracking-wide transition-colors disabled:opacity-30',
-            value === o.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
-          )}
-        >
-          {o.label}
-        </button>
-      ))}
+      {options.map((o) => {
+        const active = value === o.id
+        return (
+          <button
+            key={o.id}
+            role="tab"
+            type="button"
+            aria-selected={active}
+            disabled={o.disabled}
+            onClick={() => {
+              sfx.tap()
+              onChange(o.id)
+            }}
+            className={cn('relative shrink-0 rounded-md px-3 py-1.5 font-heading text-sm font-semibold uppercase tracking-wide transition-colors disabled:opacity-30', active ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}
+          >
+            {active && <motion.span layoutId={`seg-${id}`} className="absolute inset-0 rounded-md bg-primary" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+            <span className="relative">{o.label}</span>
+          </button>
+        )
+      })}
     </div>
   )
 }
@@ -188,17 +193,18 @@ export function OptionGrid<T extends string>({
       {options.map((o) => {
         const selected = value === o.id
         return (
-          <button
+          <motion.button
             key={o.id}
             type="button"
             disabled={o.locked}
+            whileTap={o.locked ? undefined : { scale: 0.97 }}
             onClick={() => {
               sfx.tap()
               onChange(o.id)
             }}
             className={cn(
               'flex flex-col items-start gap-0.5 rounded-lg border p-2.5 text-left transition-colors',
-              selected ? 'border-primary bg-primary/10' : 'border-border bg-surface hover:border-muted-foreground/40',
+              selected ? 'border-primary bg-primary/10 shadow-[0_0_0_1px_var(--primary)]' : 'border-border bg-surface hover:border-muted-foreground/40',
               o.locked && 'opacity-40',
             )}
           >
@@ -209,7 +215,7 @@ export function OptionGrid<T extends string>({
               o.description && <span className="text-[11px] leading-snug text-muted-foreground">{o.description}</span>
             )}
             {o.meta && <span className="font-mono text-[11px] text-foreground/80">{o.meta}</span>}
-          </button>
+          </motion.button>
         )
       })}
     </div>
@@ -229,23 +235,43 @@ export function Slider({ label, value, min, max, step = 1, onChange, format }: {
 }
 
 export function Modal({ open, onClose, title, children, dismissible = true }: { open: boolean; onClose: () => void; title?: ReactNode; children: ReactNode; dismissible?: boolean }) {
-  if (!open) return null
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-background/80 p-3 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true">
-      <div className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-popover p-5 shadow-2xl">
-        {(title || dismissible) && (
-          <header className="mb-3 flex items-start justify-between gap-3">
-            {title && <h2 className="font-heading text-2xl font-bold uppercase tracking-wide">{title}</h2>}
-            {dismissible && (
-              <button type="button" aria-label="Close" onClick={onClose} className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
-                <X className="size-5" />
-              </button>
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          key="modal"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          className="fixed inset-0 z-50 flex items-end justify-center bg-background/80 p-3 backdrop-blur-sm sm:items-center"
+          role="dialog"
+          aria-modal="true"
+          onClick={dismissible ? onClose : undefined}
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 32, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 32, mass: 0.8 }}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-popover p-5 shadow-2xl"
+          >
+            {(title || dismissible) && (
+              <header className="mb-3 flex items-start justify-between gap-3">
+                {title && <h2 className="font-heading text-2xl font-bold uppercase tracking-wide">{title}</h2>}
+                {dismissible && (
+                  <button type="button" aria-label="Close" onClick={onClose} className="rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
+                    <X className="size-5" />
+                  </button>
+                )}
+              </header>
             )}
-          </header>
-        )}
-        {children}
-      </div>
-    </div>
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
 
@@ -259,19 +285,17 @@ export function Empty({ title, body, action }: { title: string; body: string; ac
   )
 }
 
-export function Logo({ shape, color, size = 40, className }: { shape: number; color: string; size?: number; className?: string }) {
-  const shapes = [
-    <polygon key="0" points="50,6 94,50 50,94 6,50" />,
-    <circle key="1" cx="50" cy="50" r="42" />,
-    <polygon key="2" points="50,8 92,30 92,70 50,92 8,70 8,30" />,
-    <path key="3" d="M12 70 L50 10 L88 70 Z" />,
-    <rect key="4" x="12" y="12" width="76" height="76" rx="18" />,
-    <path key="5" d="M50 8 C 80 8, 92 40, 92 50 C 92 80, 60 92, 50 92 C 20 92, 8 60, 8 50 C 8 20, 20 8, 50 8 Z M50 30 A20 20 0 1 0 50 70 A20 20 0 1 0 50 30" fillRule="evenodd" />,
-  ]
+export function Logo({ shape, color, secondary = '#0f1419', initial = 'M', size = 40, className }: { shape: number; color: string; secondary?: string; initial?: string; size?: number; className?: string }) {
+  const def = LOGOS[shape % LOGOS.length]
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} className={className} aria-hidden="true">
-      <g fill={color}>{shapes[shape % shapes.length]}</g>
-      <circle cx="50" cy="50" r="12" fill="#0f1419" />
+      {def.render(color, secondary, (initial || 'M').toUpperCase())}
     </svg>
   )
+}
+
+export function CompanyLogo({ size = 40, className }: { size?: number; className?: string }) {
+  const company = useGame((s) => s.game?.company)
+  if (!company) return null
+  return <Logo shape={company.logoShape} color={company.logoColor} secondary={company.logoSecondary} initial={company.name[0]} size={size} className={className} />
 }

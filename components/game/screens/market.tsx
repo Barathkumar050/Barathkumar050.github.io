@@ -2,7 +2,9 @@
 
 import { useState } from 'react'
 import { useGame } from '@/lib/game/store'
-import { evAdoption, formatMoney, formatNumber, regionMarketUnits } from '@/lib/game/sim/tick'
+import { dealerCost, dealerReach, dealersOf, evAdoption, formatMoney, formatNumber, regionMarketUnits } from '@/lib/game/sim/tick'
+import { motion } from 'motion/react'
+import { Store } from 'lucide-react'
 import { CATEGORIES, CATEGORY_MAP, REGIONS, interpolateCurve } from '@/lib/game/data/world'
 import { categoryBenchmark } from '@/lib/game/sim/review'
 import type { RegionId } from '@/lib/game/types'
@@ -109,6 +111,7 @@ export function MarketScreen() {
                   {game.year >= r.evAdoptionYear - 6 && <span className="text-accent">EV interest {Math.round(ev * 100)}%</span>}
                 </div>
                 <p className="text-xs text-muted-foreground">Loves: {favourites || 'everything equally'}</p>
+                <DealerRow region={r.id} />
                 <div className="flex items-center justify-between gap-2">
                   {campaign ? (
                     <span className="text-xs text-accent">
@@ -261,5 +264,50 @@ function CampaignModal({ region, onClose }: { region: RegionId; onClose: () => v
         </div>
       </div>
     </Modal>
+  )
+}
+
+function DealerRow({ region }: { region: RegionId }) {
+  const game = useGame((s) => s.game)!
+  const openDealer = useGame((s) => s.openDealer)
+  const showToast = useGame((s) => s.showToast)
+  const count = dealersOf(game)[region]
+  const cost = dealerCost(game, region)
+  const max = 2 + game.company.level * 2
+  const reach = dealerReach(count)
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-lg bg-surface px-3 py-2">
+      <div className="flex min-w-0 flex-col gap-1">
+        <span className="flex items-center gap-2 text-xs text-muted-foreground">
+          <Store className="size-3.5" /> Dealerships
+          <span className="font-mono text-foreground tabular-nums">
+            {count}/{max}
+          </span>
+          <span className="text-accent">reach ×{reach.toFixed(2)}</span>
+        </span>
+        <div className="flex gap-1" aria-hidden="true">
+          {Array.from({ length: max }).map((_, i) => (
+            <motion.span key={i} initial={false} animate={{ backgroundColor: i < count ? 'var(--primary)' : 'var(--steel)', scale: i < count ? 1 : 0.85 }} transition={{ type: 'spring', stiffness: 400, damping: 24 }} className="h-1.5 w-5 rounded-full" />
+          ))}
+        </div>
+      </div>
+      <GButton
+        size="sm"
+        variant="secondary"
+        disabled={count >= max}
+        onClick={() => {
+          const err = openDealer(region)
+          if (err) {
+            sfx.error()
+            showToast(err)
+          } else {
+            sfx.cash()
+            showToast('Dealership opened')
+          }
+        }}
+      >
+        Open · {formatMoney(cost)}
+      </GButton>
+    </div>
   )
 }

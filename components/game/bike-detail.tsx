@@ -110,16 +110,28 @@ export function BikeDetailModal({ bikeId, onClose }: { bikeId: string | null; on
             </GButton>
           )}
           {bike.status !== 'developing' && bike.status !== 'retired' && (
-            <GButton
-              variant="secondary"
-              onClick={() => {
-                onClose()
-                setDesignTarget({ kind: 'bike', id: bike.id })
-                setScreen('design')
-              }}
-            >
-              Design successor
-            </GButton>
+            <>
+              <GButton
+                variant="secondary"
+                onClick={() => {
+                  onClose()
+                  setDesignTarget({ kind: 'bike', id: bike.id, mode: 'facelift' })
+                  setScreen('design')
+                }}
+              >
+                Facelift (Gen {bike.generation + 1})
+              </GButton>
+              <GButton
+                variant="secondary"
+                onClick={() => {
+                  onClose()
+                  setDesignTarget({ kind: 'bike', id: bike.id, mode: 'trim' })
+                  setScreen('design')
+                }}
+              >
+                Clone as trim
+              </GButton>
+            </>
           )}
           {bike.status !== 'retired' && !confirmRetire && (
             <GButton variant="danger" onClick={() => setConfirmRetire(true)}>

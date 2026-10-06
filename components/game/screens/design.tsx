@@ -20,7 +20,7 @@ export function DesignScreen() {
   const [detail, setDetail] = useState<string | null>(null)
 
   if (designTarget?.kind === 'engine') return <EngineDesigner onClose={() => setDesignTarget(null)} />
-  if (designTarget?.kind === 'bike') return <BikeDesigner baseId={designTarget.id} onClose={() => setDesignTarget(null)} />
+  if (designTarget?.kind === 'bike') return <BikeDesigner baseId={designTarget.id} mode={designTarget.mode} onClose={() => setDesignTarget(null)} />
 
   const level = COMPANY_LEVELS[game.company.level - 1]
   const activeBikes = game.bikes.filter((b) => b.status !== 'retired')

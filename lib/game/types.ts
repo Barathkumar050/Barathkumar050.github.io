@@ -282,6 +282,7 @@ export interface CompanyState {
   philosophy: Philosophy
   logoShape: number
   logoColor: string
+  logoSecondary?: string
   founded: number
   level: number
 }
@@ -329,4 +330,5 @@ export interface GameState {
   lastSalesByRegion: Record<RegionId, number>
   categoryShare: Partial<Record<BikeCategory, number>>
   seenEvents: string[]
+  dealers?: Record<RegionId, number>
 }
