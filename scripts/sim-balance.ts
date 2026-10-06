@@ -12,7 +12,7 @@ g.engines.push(engine)
 g.cash -= eStats.devCost
 console.log('engine', eStats.hp, 'hp dev', eStats.devCost, eStats.devMonths, 'mo unit', eStats.unitCost)
 
-const bBase = { id: uid(), name: 'B1', category: 'cafe' as const, engineId: engine.id, frame: 'cradle' as const, frameMaterial: 'steel' as const, fork: 'telescopic' as const, shock: 'dual' as const, frontBrake: 'drum' as const, rearDisc: false, abs: 'none' as const, wheels: 'spoke' as const, tires: 'commuter' as const, fairing: 'none' as const, gearbox: '4' as const, electronics: [], quality: 2, paint: '#c00', accent: '#fff', finish: 'gloss' as const, status: 'developing' as const, devMonthsLeft: 0, generation: 1, launchedYear: 1960, price: 0, unitsSold: 0, revenue: 0, inventory: 0, review: null, lastMonthSales: 0, recallCount: 0 }
+const bBase = { id: uid(), name: 'B1', category: 'cafe' as const, engineId: engine.id, frame: 'cradle' as const, frameMaterial: 'steel' as const, fork: 'telescopic' as const, shock: 'dual' as const, frontBrake: 'drum' as const, rearDisc: false, abs: 'none' as const, wheels: 'spoke' as const, tires: 'commuter' as const, fairing: 'none' as const, exhaust: 'stock' as const, gearbox: '4' as const, electronics: [], quality: 2, paint: '#c00', accent: '#fff', finish: 'gloss' as const, status: 'developing' as const, devMonthsLeft: 0, generation: 1, launchedYear: 1960, price: 0, unitsSold: 0, revenue: 0, inventory: 0, review: null, lastMonthSales: 0, recallCount: 0 }
 const bStats = calcBikeStats(bBase, engine, { ...ctx, designers: 1, designerSkill: 1 })
 const fair = fairPrice('cafe', bStats.overall, 1960)
 const bike: BikeDesign = { ...bBase, stats: bStats, devMonthsLeft: bStats.devMonths, price: fair }

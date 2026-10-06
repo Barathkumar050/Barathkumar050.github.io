@@ -6,23 +6,25 @@ import { useGame } from '@/lib/game/store'
 import { calcBikeStats, defaultBikeName, fairPrice } from '@/lib/game/sim/bike'
 import { layoutLabel } from '@/lib/game/sim/engine'
 import { formatMoney, uid } from '@/lib/game/sim/tick'
-import { ABS_OPTIONS, ELECTRONICS, FAIRINGS, FORKS, FRAMES, FRAME_MATERIALS, FRONT_BRAKES, GEARBOXES, PAINT_COLORS, QUALITY_TIERS, SHOCKS, TIRES, WHEELS, optionAvailable, type PartOption } from '@/lib/game/data/parts'
+import { ABS_OPTIONS, ELECTRONICS, EXHAUSTS, FAIRINGS, FORKS, FRAMES, FRAME_MATERIALS, FRONT_BRAKES, GEARBOXES, PAINT_COLORS, QUALITY_TIERS, SHOCKS, TIRES, WHEELS, optionAvailable, type PartOption } from '@/lib/game/data/parts'
 import { CATEGORIES, CATEGORY_MAP, CUSTOMER_GROUPS, REGIONS, interpolateCurve } from '@/lib/game/data/world'
 import { TECH_MAP } from '@/lib/game/data/tech'
-import type { AbsType, BikeCategory, BikeDesign, Fairing, Finish, ForkType, FrameMaterial, FrameType, FrontBrake, Gearbox, ShockType, TireType, WheelType } from '@/lib/game/types'
+import { BUILD_STAGES, FULL_BUILD, type BuildStage } from '@/lib/game/spec'
+import type { AbsType, BikeCategory, BikeDesign, ExhaustType, Fairing, Finish, ForkType, FrameMaterial, FrameType, FrontBrake, Gearbox, ShockType, TireType, WheelType } from '@/lib/game/types'
 import { CashIcon, GButton, IconRail, PartRow, Pill, Segmented, Stepper, type PartCardData } from '../ui'
 import { DesignerStage } from './designer-stage'
 import { DesignerSpecs } from './designer-specs'
 import { sfx } from '@/lib/game/audio'
-import { Check, Cog, Cpu, Disc3, Frame, Lock, MoveVertical, Palette, CircleDot, Wind, Zap } from 'lucide-react'
+import { Check, Cog, Cpu, Disc3, Flame, Frame, Lock, MoveVertical, Palette, CircleDot, Wind, Zap } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type Draft = Omit<BikeDesign, 'stats' | 'id' | 'status' | 'devMonthsLeft' | 'launchedYear' | 'price' | 'unitsSold' | 'revenue' | 'inventory' | 'review' | 'lastMonthSales' | 'recallCount'>
 
-type Section = 'engine' | 'chassis' | 'suspension' | 'brakes' | 'wheels' | 'body' | 'electronics' | 'paint'
+type Section = BuildStage
 
 const SECTIONS: { id: Section; label: string; icon: ReactNode }[] = [
   { id: 'engine', label: 'Engine & category', icon: <Cog className="size-5" /> },
+  { id: 'exhaust', label: 'Exhaust', icon: <Flame className="size-5" /> },
   { id: 'chassis', label: 'Frame', icon: <Frame className="size-5" /> },
   { id: 'suspension', label: 'Suspension', icon: <MoveVertical className="size-5" /> },
   { id: 'brakes', label: 'Brakes', icon: <Disc3 className="size-5" /> },
@@ -34,6 +36,7 @@ const SECTIONS: { id: Section; label: string; icon: ReactNode }[] = [
 
 const SECTION_TITLES: Record<Section, string> = {
   engine: 'Choose a platform',
+  exhaust: 'Exhaust system',
   chassis: 'Frame',
   suspension: 'Suspension',
   brakes: 'Brakes',
@@ -51,12 +54,18 @@ export function BikeDesigner({ baseId, mode, onClose }: { baseId?: string; mode?
   const base = baseId ? game.bikes.find((b) => b.id === baseId) : undefined
   const isTrim = mode === 'trim' && !!base
 
-  const [section, setSection] = useState<Section>(isTrim ? 'body' : 'engine')
+  const [section, setSectionRaw] = useState<Section>(isTrim ? 'body' : 'engine')
+  // Furthest section the player has opened: the 3D stage builds the bike up to here, CCT-style.
+  const [reached, setReached] = useState(() => (base ? FULL_BUILD : 0))
+  const setSection = (s: Section) => {
+    setSectionRaw(s)
+    setReached((r) => Math.max(r, BUILD_STAGES.indexOf(s)))
+  }
   const [draft, setDraft] = useState<Draft>(() =>
     base
       ? isTrim
-        ? { ...structuredClone(base), name: `${base.name.replace(/ (S|R|GT|X)$/, '')} ${['S', 'R', 'GT', 'X'][game.bikes.filter((b) => b.name.startsWith(base.name.split(' ')[0])).length % 4]}` }
-        : { ...structuredClone(base), name: base.name.replace(/ Gen \d+$/, '') + ` Gen ${base.generation + 1}`, generation: base.generation + 1 }
+        ? { ...structuredClone(base), exhaust: base.exhaust ?? 'stock', name: `${base.name.replace(/ (S|R|GT|X)$/, '')} ${['S', 'R', 'GT', 'X'][game.bikes.filter((b) => b.name.startsWith(base.name.split(' ')[0])).length % 4]}` }
+        : { ...structuredClone(base), exhaust: base.exhaust ?? 'stock', name: base.name.replace(/ Gen \d+$/, '') + ` Gen ${base.generation + 1}`, generation: base.generation + 1 }
       : {
           name: '',
           category: CATEGORIES.find((c) => game.year >= c.unlockYear && (!c.requiresTech || game.unlockedTech.includes(c.requiresTech)))?.id ?? 'scooter',
@@ -71,6 +80,7 @@ export function BikeDesigner({ baseId, mode, onClose }: { baseId?: string; mode?
           wheels: 'spoke',
           tires: 'commuter',
           fairing: 'none',
+          exhaust: 'stock',
           gearbox: '4',
           electronics: [],
           quality: 2,
@@ -181,8 +191,9 @@ export function BikeDesigner({ baseId, mode, onClose }: { baseId?: string; mode?
     )
   }
 
-  const swapKey = [draft.category, draft.fairing, draft.wheels, draft.tires, draft.frame, draft.fork, draft.shock, draft.frontBrake, draft.paint, draft.finish].join('|')
+  const swapKey = [draft.engineId, draft.exhaust, draft.category, draft.fairing, draft.wheels, draft.tires, draft.frame, draft.frameMaterial, draft.fork, draft.shock, draft.frontBrake, draft.rearDisc, draft.electronics.join('.'), draft.paint, draft.accent, draft.finish, reached].join('|')
   const canAfford = game.cash >= stats.devCost
+  const nextSection = SECTIONS[BUILD_STAGES.indexOf(section) + 1]?.id
 
   return (
     <div className="-m-4 flex min-h-full flex-col gap-3 p-3 sm:-m-5 sm:p-4 lg:h-[calc(100%+2.5rem)] lg:min-h-0">
@@ -196,6 +207,8 @@ export function BikeDesigner({ baseId, mode, onClose }: { baseId?: string; mode?
             finish={draft.finish}
             stats={stats}
             swapKey={swapKey}
+            buildStage={reached}
+            stageLabel={reached < FULL_BUILD ? `${SECTIONS[reached].label} · step ${reached + 1} of ${SECTIONS.length}` : undefined}
             className="h-72 shrink-0 sm:h-80 lg:min-h-0 lg:flex-1"
             spec3d={{
               category: draft.category,
@@ -203,6 +216,7 @@ export function BikeDesigner({ baseId, mode, onClose }: { baseId?: string; mode?
               accent: draft.accent,
               finish: draft.finish,
               fairing: draft.fairing,
+              exhaust: draft.exhaust,
               wheels: draft.wheels,
               tires: draft.tires,
               frame: draft.frame,
@@ -283,6 +297,19 @@ export function BikeDesigner({ baseId, mode, onClose }: { baseId?: string; mode?
                         .join(', ') || 'none in particular'}
                       .
                     </p>
+                  </>
+                )}
+
+                {section === 'exhaust' && (
+                  <>
+                    {isEv ? (
+                      <p className="text-sm leading-relaxed text-foreground/70">Electric drivetrains have no exhaust. Spend the budget elsewhere.</p>
+                    ) : (
+                      <>
+                        <PartRow label="Exhaust" parts={cards(EXHAUSTS, 'exhausts')} value={draft.exhaust} onChange={(v) => set('exhaust', v as ExhaustType)} />
+                        <p className="text-xs leading-relaxed text-foreground/70">The exhaust shapes the sound of the bike as much as its power. Open systems add style and horsepower but cost comfort and annoy the neighbours.</p>
+                      </>
+                    )}
                   </>
                 )}
 
@@ -399,6 +426,19 @@ export function BikeDesigner({ baseId, mode, onClose }: { baseId?: string; mode?
                 )}
               </motion.div>
             </AnimatePresence>
+            {nextSection && (
+              <div className="flex justify-end">
+                <GButton
+                  variant="secondary"
+                  onClick={() => {
+                    sfx.tap()
+                    setSection(nextSection)
+                  }}
+                >
+                  Next: {SECTION_TITLES[nextSection]}
+                </GButton>
+              </div>
+            )}
           </section>
         </div>
 

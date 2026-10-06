@@ -28,6 +28,8 @@ export function DesignerStage({
   spec3d,
   stats,
   swapKey,
+  buildStage,
+  stageLabel,
   overlayTop,
   overlayBottom,
   className,
@@ -38,11 +40,13 @@ export function DesignerStage({
   spec3d: Bike3DSpec
   stats: BikeStats
   swapKey: string
+  buildStage?: number
+  stageLabel?: string
   overlayTop?: ReactNode
   overlayBottom?: ReactNode
   className?: string
 }) {
-  const [view, setView] = useState<'2d' | '3d'>('2d')
+  const [view, setView] = useState<'2d' | '3d'>('3d')
   const [bounce, setBounce] = useState(0)
   const firstRender = useRef(true)
 
@@ -86,9 +90,16 @@ export function DesignerStage({
         </div>
       </div>
 
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-6 pt-14 pb-12">
+      <div className={cn('relative flex min-h-0 flex-1 items-center justify-center', view === '3d' ? 'p-0' : 'px-6 pt-14 pb-12')}>
         {view === '3d' ? (
-          <Bike3D className="h-full w-full overflow-hidden rounded-2xl" spec={spec3d} />
+          <>
+            <Bike3D className="h-full w-full" spec={spec3d} stage={buildStage} swapKey={swapKey} />
+            {stageLabel && (
+              <div className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-black/35 px-3 py-1 text-[11px] uppercase tracking-widest text-foreground/80 backdrop-blur">
+                Building: {stageLabel}
+              </div>
+            )}
+          </>
         ) : (
           <motion.div
             key={bounce}

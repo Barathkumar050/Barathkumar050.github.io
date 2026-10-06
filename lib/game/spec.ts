@@ -1,7 +1,7 @@
 import type { BikeCategory, BikeDesign, Cooling, EngineDesign, EngineLayout, ExhaustType, Fairing, Finish, ForkType, FrameMaterial, FrameType, FrontBrake, ShockType, TireType, WheelType } from './types'
 
 /** Order in which the 3D stage assembles a motorcycle, CCT-style. */
-export const BUILD_STAGES = ['engine', 'chassis', 'suspension', 'brakes', 'wheels', 'body', 'electronics', 'paint'] as const
+export const BUILD_STAGES = ['engine', 'exhaust', 'chassis', 'suspension', 'brakes', 'wheels', 'body', 'electronics', 'paint'] as const
 export type BuildStage = (typeof BUILD_STAGES)[number]
 export const FULL_BUILD = BUILD_STAGES.length - 1
 
