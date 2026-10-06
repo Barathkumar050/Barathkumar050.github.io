@@ -22,8 +22,8 @@ export function AchievementsScreen() {
         {sorted.map((a) => {
           const done = unlocked.has(a.id)
           return (
-            <li key={a.id} className={cn('flex items-center gap-3 rounded-xl border p-3', done ? 'border-primary/40 bg-primary/5' : 'border-border bg-card opacity-70')}>
-              <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-lg', done ? 'bg-primary text-primary-foreground' : 'bg-surface text-muted-foreground')}>{done ? <Trophy className="size-5" /> : <Lock className="size-4" />}</div>
+            <li key={a.id} className={cn('flex items-center gap-3 rounded-xl p-3', done ? 'glass-strong ring-2 ring-accent/80' : 'glass opacity-70')}>
+              <div className={cn('flex size-10 shrink-0 items-center justify-center rounded-lg', done ? 'bg-primary text-primary-foreground' : 'glass-inset text-muted-foreground')}>{done ? <Trophy className="size-5" /> : <Lock className="size-4" />}</div>
               <div className="flex min-w-0 flex-col">
                 <span className="font-heading text-base font-bold uppercase leading-tight">{a.name}</span>
                 <span className="text-xs text-muted-foreground">{a.description}</span>

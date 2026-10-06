@@ -45,8 +45,8 @@ export function NewsScreen() {
       ) : (
         <ul className="flex flex-col gap-2">
           {items.map((n) => (
-            <li key={n.id} className="flex gap-3 rounded-xl border border-border bg-card p-3">
-              <div className="flex w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-surface py-1 font-heading leading-none">
+            <li key={n.id} className="flex gap-3 glass rounded-2xl p-3">
+              <div className="flex w-12 shrink-0 flex-col items-center justify-center rounded-lg glass-inset py-1 font-heading leading-none">
                 <span className="text-xs uppercase text-muted-foreground">{MONTH_NAMES[n.month - 1]}</span>
                 <span className="text-base font-bold">{n.year}</span>
               </div>

@@ -55,7 +55,7 @@ export function DesignScreen() {
             <ul className="flex flex-col gap-3">
               {activeBikes.map((b) => (
                 <li key={b.id}>
-                  <button type="button" onClick={() => setDetail(b.id)} className="flex w-full flex-col gap-2 rounded-xl border border-border bg-card p-3 text-left transition-colors hover:border-muted-foreground/40">
+                  <button type="button" onClick={() => setDetail(b.id)} className="flex w-full flex-col gap-2 glass rounded-2xl p-3 text-left transition-colors hover:border-muted-foreground/40">
                     <BikeSprite category={b.category} paint={b.paint} accent={b.accent} finish={b.finish} size="sm" />
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex min-w-0 flex-col">
@@ -96,7 +96,7 @@ export function DesignScreen() {
           ) : (
             <ul className="flex flex-col gap-2">
               {game.engines.map((e) => (
-                <li key={e.id} className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
+                <li key={e.id} className="flex items-center gap-3 glass rounded-2xl p-3">
                   <div className={`flex size-11 shrink-0 items-center justify-center rounded-lg ${e.type === 'electric' ? 'bg-accent/15 text-accent' : 'bg-primary/15 text-primary'}`}>
                     {e.type === 'electric' ? <Zap className="size-5" /> : <span className="font-heading text-sm font-bold">{e.stats.displacement}</span>}
                   </div>

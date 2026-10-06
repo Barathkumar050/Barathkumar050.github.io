@@ -45,7 +45,7 @@ export function BikeDetailModal({ bikeId, onClose }: { bikeId: string | null; on
         </div>
 
         {bike.review && (
-          <div className="rounded-xl border border-border bg-surface p-3">
+          <div className="rounded-xl glass-inset p-3">
             <div className="mb-2 flex items-center justify-between">
               <span className="font-heading text-base font-bold uppercase tracking-wide">Press review</span>
               <span className="font-heading text-2xl font-bold text-primary">{bike.review.overall.toFixed(1)}/10</span>
@@ -73,7 +73,7 @@ export function BikeDetailModal({ bikeId, onClose }: { bikeId: string | null; on
         </p>
 
         {bike.status !== 'developing' && bike.status !== 'retired' && (
-          <div className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-3">
+          <div className="flex flex-col gap-2 rounded-xl glass-inset p-3">
             <Slider label="Retail price" value={bike.price} min={Math.round(bike.stats.unitCost * 0.8)} max={Math.round(fair * 2.2)} step={10} onChange={(v) => setBikePrice(bike.id, v)} format={(v) => formatMoney(v)} />
             <div className="flex justify-between text-xs">
               <span className="text-muted-foreground">

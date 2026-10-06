@@ -75,7 +75,7 @@ export function FinanceScreen() {
                   <dd className={`font-mono tabular-nums ${r.kind === 'in' ? 'text-accent' : 'text-foreground'}`}>{formatMoney(r.value)}</dd>
                 </div>
               ))}
-            <div className="mt-1 flex justify-between border-t border-border pt-1 font-semibold">
+            <div className="mt-1 flex justify-between border-t pt-1 font-semibold">
               <dt>Net profit</dt>
               <dd className={`font-mono tabular-nums ${last.profit >= 0 ? 'text-accent' : 'text-destructive'}`}>{formatMoney(last.profit)}</dd>
             </div>

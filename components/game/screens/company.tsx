@@ -64,7 +64,7 @@ export function CompanyScreen() {
           {roles.map((r) => {
             const count = game.staff[r.key]
             return (
-              <li key={r.key} className="flex flex-col gap-2 rounded-xl bg-surface p-3">
+              <li key={r.key} className="flex flex-col gap-2 rounded-xl glass-inset p-3">
                 <div className="flex items-center justify-between">
                   <div className="flex flex-col">
                     <span className="font-heading text-base font-bold uppercase">{r.name}</span>

@@ -27,7 +27,7 @@ export function Panel({ children, className, title, action, inset }: { children:
 export function SectionTitle({ children, hint, className }: { children: ReactNode; hint?: string; className?: string }) {
   return (
     <div className={cn('flex items-center gap-2', className)}>
-      <h2 className="text-[28px] font-light leading-none tracking-tight text-foreground sm:text-[32px]">{children}</h2>
+      <h2 className="font-display text-[26px] leading-none uppercase tracking-wide text-foreground sm:text-[30px]">{children}</h2>
       {hint && <Hint text={hint} />}
     </div>
   )
@@ -483,7 +483,7 @@ export function Modal({ open, onClose, title, children, dismissible = true, wide
           >
             {(title || dismissible) && (
               <header className="mb-3 flex items-start justify-between gap-3">
-                {title && <h2 className="text-2xl font-light tracking-tight">{title}</h2>}
+                {title && <h2 className="font-display text-2xl uppercase tracking-wide">{title}</h2>}
                 {dismissible && (
                   <button type="button" aria-label="Close" onClick={onClose} className="glass rounded-lg p-1.5 text-foreground/80 hover:text-foreground">
                     <X className="size-5" />

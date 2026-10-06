@@ -85,7 +85,7 @@ export function Hub() {
           >
             <t.icon className="size-6 text-foreground/90" />
             <div className="flex flex-col gap-0.5">
-              <span className={cn('font-semibold leading-tight', t.big ? 'text-xl' : 'text-[15px]')}>{t.label}</span>
+              <span className={cn('font-display leading-tight tracking-wide', t.big ? 'text-2xl' : 'text-[17px]')}>{t.label}</span>
               {t.sub && <span className="truncate text-[12px] text-muted-foreground">{t.sub}</span>}
             </div>
             {t.art && <img src={t.art} alt="" className={cn('pointer-events-none absolute right-2 object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.45)]', t.big ? 'top-1/2 h-32 -translate-y-1/2 sm:right-6' : 'top-2 h-16 opacity-90')} />}

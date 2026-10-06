@@ -112,9 +112,80 @@
     font-family: var(--font-heading);
     letter-spacing: -0.01em;
   }
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
   input[type='range'] {
     accent-color: var(--accent);
   }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-page-in {
+  animation: page-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility animate-pop-in {
+  animation: pop-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes part-bounce {
+  0% {
+    transform: translateY(-18px) scale(0.96);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(4px) scale(1.01);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@utility animate-part-bounce {
+  animation: part-bounce 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@utility hex {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+@utility blueprint {
+  background-image:
+    linear-gradient(180deg, rgba(37, 110, 230, 0.55) 0%, rgba(11, 45, 122, 0) 45%, rgba(4, 18, 56, 0.55) 100%),
+    url('/art/blueprint-bg.webp');
+  background-size: cover;
+  background-position: center;
 }
 
 /* Glass panel: the signature CCT surface */

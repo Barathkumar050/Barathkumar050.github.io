@@ -28,7 +28,7 @@ export function SettingsScreen() {
         <ul className="flex flex-col gap-2">
           {toggles.map((t) => (
             <li key={t.key}>
-              <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg bg-surface px-3 py-2.5">
+              <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg glass-inset px-3 py-2.5">
                 <span className="flex flex-col">
                   <span className="font-semibold">{t.label}</span>
                   <span className="text-xs text-muted-foreground">{t.hint}</span>

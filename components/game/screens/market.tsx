@@ -61,7 +61,7 @@ export function MarketScreen() {
                 const share = game.categoryShare[b.category] ?? 0
                 return (
                   <li key={b.id}>
-                    <button type="button" onClick={() => setDetail(b.id)} className="flex w-full flex-col gap-2 rounded-xl border border-border bg-card p-3 text-left hover:border-muted-foreground/40">
+                    <button type="button" onClick={() => setDetail(b.id)} className="flex w-full flex-col gap-2 glass rounded-2xl p-3 text-left hover:border-muted-foreground/40">
                       <div className="flex gap-3">
                         <div className="w-28 shrink-0">
                           <BikeSprite category={b.category} paint={b.paint} accent={b.accent} finish={b.finish} size="sm" />
@@ -99,7 +99,7 @@ export function MarketScreen() {
               .map((c) => c.name)
               .join(', ')
             return (
-              <li key={r.id} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-3">
+              <li key={r.id} className="flex flex-col gap-2 glass rounded-2xl p-3">
                 <div className="flex items-center justify-between">
                   <span className="font-heading text-lg font-bold uppercase">{r.name}</span>
                   <span className="text-xs text-muted-foreground">{formatNumber(regionMarketUnits(r.id, game.year))} bikes/mo market</span>
@@ -150,7 +150,7 @@ export function MarketScreen() {
           </Panel>
           <ul className="flex flex-col gap-2">
             {game.competitors.map((c) => (
-              <li key={c.id} className={`rounded-xl border border-border bg-card p-3 ${c.alive ? '' : 'opacity-50'}`}>
+              <li key={c.id} className={`glass rounded-2xl p-3 ${c.alive ? '' : 'opacity-50'}`}>
                 <div className="mb-1 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="size-3 rounded-full" style={{ backgroundColor: c.color }} />
@@ -161,7 +161,7 @@ export function MarketScreen() {
                 </div>
                 <ul className="flex flex-wrap gap-1">
                   {c.lineup.slice(0, 6).map((b) => (
-                    <li key={b.id} className="rounded-md bg-surface px-2 py-0.5 text-[11px]">
+                    <li key={b.id} className="rounded-md glass-inset px-2 py-0.5 text-[11px]">
                       {b.name} <span className="text-muted-foreground">({CATEGORY_MAP[b.category].name}, {Math.round(b.score)}, {formatMoney(b.price)})</span>
                     </li>
                   ))}
@@ -228,7 +228,7 @@ function CampaignModal({ region, onClose }: { region: RegionId; onClose: () => v
         <p className="text-sm text-muted-foreground">Campaigns raise awareness each month. Marketers ({game.staff.marketers}) multiply the effect ×{marketerBoost.toFixed(2)}.</p>
         <Slider label="Monthly budget" value={budget} min={5000} max={300000} step={5000} onChange={setBudget} format={(v) => formatMoney(v)} />
         <Slider label="Duration" value={months} min={1} max={24} onChange={setMonths} format={(v) => `${v} months`} />
-        <div className="rounded-lg bg-surface p-3 text-sm">
+        <div className="rounded-lg glass-inset p-3 text-sm">
           Total commitment <span className="font-heading font-bold">{formatMoney(budget * months)}</span>
         </div>
         <div className="grid grid-cols-2 gap-2">
@@ -276,7 +276,7 @@ function DealerRow({ region }: { region: RegionId }) {
   const max = 2 + game.company.level * 2
   const reach = dealerReach(count)
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg bg-surface px-3 py-2">
+    <div className="flex items-center justify-between gap-3 rounded-lg glass-inset px-3 py-2">
       <div className="flex min-w-0 flex-col gap-1">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           <Store className="size-3.5" /> Dealerships

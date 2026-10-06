@@ -102,7 +102,7 @@ export function GameShell() {
           <div className="flex min-w-0 flex-col leading-tight">
             <span className="truncate text-[11px] font-medium tracking-wider text-foreground/60 uppercase">{screen !== 'home' && <span aria-hidden="true">‹ </span>}{eyebrow}</span>
             <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span key={title} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -8, opacity: 0 }} transition={{ duration: 0.2 }} className="truncate text-lg font-semibold sm:text-xl">
+              <motion.span key={title} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -8, opacity: 0 }} transition={{ duration: 0.2 }} className="font-display truncate text-2xl uppercase tracking-wide sm:text-[26px]">
                 {title}
               </motion.span>
             </AnimatePresence>

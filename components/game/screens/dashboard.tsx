@@ -69,7 +69,7 @@ export function Dashboard() {
       )}
 
       <Item className="lg:grid lg:grid-cols-5 lg:gap-4">
-        <div className="relative overflow-hidden rounded-2xl border border-border lg:col-span-3">
+        <div className="relative overflow-hidden rounded-2xl border lg:col-span-3">
           {flagship ? (
             <>
               <Bike3D spec={bikeToSpec(flagship, flagshipEngine)} interactive={false} className="h-64 w-full sm:h-72" />
@@ -92,7 +92,7 @@ export function Dashboard() {
               <button type="button" aria-label={`Open ${flagship.name}`} onClick={() => setScreen('market')} className="absolute inset-0" />
             </>
           ) : (
-            <div className="flex h-full min-h-64 flex-col items-center justify-center gap-3 bg-surface p-6 text-center sm:min-h-72">
+            <div className="flex h-full min-h-64 flex-col items-center justify-center gap-3 glass-inset p-6 text-center sm:min-h-72">
               <Bike className="size-10 text-muted-foreground" />
               <p className="max-w-xs text-sm text-muted-foreground text-pretty">Your showroom is empty. Design an engine, then a motorcycle, and watch it come to life here.</p>
               <GButton
@@ -188,7 +188,7 @@ export function Dashboard() {
             ) : (
               <ul className="flex flex-col gap-2">
                 {developing.map((d) => (
-                  <li key={d.kind + d.name} className="flex flex-col gap-1.5 rounded-lg bg-surface px-3 py-2">
+                  <li key={d.kind + d.name} className="flex flex-col gap-1.5 rounded-lg glass-inset px-3 py-2">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <Pill>{d.kind}</Pill>
@@ -196,7 +196,7 @@ export function Dashboard() {
                       </div>
                       <span className="text-xs text-muted-foreground tabular-nums">{d.left} mo left</span>
                     </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-steel">
+                    <div className="h-1.5 overflow-hidden rounded-full bg-white/16">
                       <motion.div className="h-full rounded-full bg-primary" initial={false} animate={{ width: `${Math.round(((d.total - d.left) / Math.max(1, d.total)) * 100)}%` }} transition={{ type: 'spring', stiffness: 160, damping: 24 }} />
                     </div>
                   </li>
@@ -252,7 +252,7 @@ export function Dashboard() {
 function Kpi({ label, value, format, delta = 0, sub, tone }: { label: string; value: number; format: (n: number) => string; delta?: number; sub?: string; tone?: 'good' | 'bad' }) {
   const Trend = delta >= 0 ? TrendingUp : TrendingDown
   return (
-    <div className="flex flex-col gap-0.5 rounded-xl border border-border bg-card p-3">
+    <div className="flex flex-col gap-0.5 glass rounded-2xl p-3">
       <span className="text-[11px] uppercase tracking-widest text-muted-foreground">{label}</span>
       <AnimatedNumber value={value} format={format} className={cn('font-heading text-xl font-bold tabular-nums', tone === 'good' && 'text-accent', tone === 'bad' && 'text-destructive')} />
       <span className="flex items-center gap-1 text-[11px] text-muted-foreground tabular-nums">
@@ -265,7 +265,7 @@ function Kpi({ label, value, format, delta = 0, sub, tone }: { label: string; va
 
 function Quick({ icon: Icon, label, badge, onClick }: { icon: typeof Bike; label: string; badge?: number; onClick: () => void }) {
   return (
-    <motion.button type="button" whileHover={{ y: -2 }} whileTap={{ scale: 0.95 }} onClick={onClick} className="relative flex flex-col items-center gap-1.5 rounded-xl border border-border bg-card px-1 py-3 text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground">
+    <motion.button type="button" whileHover={{ y: -2 }} whileTap={{ scale: 0.95 }} onClick={onClick} className="relative flex flex-col items-center gap-1.5 glass rounded-2xl px-1 py-3 text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground">
       <Icon className="size-5" />
       <span className="font-heading text-[11px] font-semibold uppercase leading-none tracking-wide">{label}</span>
       {badge ? <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 font-mono text-[10px] font-bold text-primary-foreground">{badge}</span> : null}
@@ -275,7 +275,7 @@ function Quick({ icon: Icon, label, badge, onClick }: { icon: typeof Bike; label
 
 function Mini({ value, label }: { value: string | number; label: string }) {
   return (
-    <div className="rounded-lg bg-surface p-2">
+    <div className="rounded-lg glass-inset p-2">
       <div className="font-heading text-lg font-bold tabular-nums">{value}</div>
       <div className="text-muted-foreground">{label}</div>
     </div>

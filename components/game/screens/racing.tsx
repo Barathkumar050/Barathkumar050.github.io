@@ -51,7 +51,7 @@ export function RacingScreen() {
             const yearOk = game.year >= s.year
             const locked = !techOk || !yearOk
             return (
-              <li key={s.id} className={cn('flex flex-col gap-2 rounded-xl border p-3', entry ? 'border-primary/50 bg-primary/5' : 'border-border bg-card', locked && 'opacity-60')}>
+              <li key={s.id} className={cn('flex flex-col gap-2 rounded-xl p-3', entry ? 'glass-strong ring-2 ring-white/80' : 'glass', locked && 'opacity-60')}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex flex-col">
                     <span className="font-heading text-lg font-bold uppercase leading-tight">{s.name}</span>
@@ -65,7 +65,7 @@ export function RacingScreen() {
                   <span>Season 12 months</span>
                 </div>
                 {entry && bike ? (
-                  <div className="flex items-center justify-between rounded-lg bg-surface p-2">
+                  <div className="flex items-center justify-between rounded-lg glass-inset p-2">
                     <div className="flex flex-col text-sm">
                       <span className="font-semibold">{bike.name}</span>
                       <span className="text-xs text-muted-foreground">
@@ -111,9 +111,9 @@ export function RacingScreen() {
                       sfx.confirm()
                       setEntering(null)
                     }}
-                    className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface p-3 text-left hover:border-primary disabled:opacity-40"
+                    className="flex w-full items-center gap-3 rounded-xl glass-inset p-3 text-left disabled:opacity-40"
                   >
-                    <span className="size-8 shrink-0 rounded-full border-2 border-border" style={{ backgroundColor: b.paint }} />
+                    <span className="size-8 shrink-0 rounded-full border-2" style={{ backgroundColor: b.paint }} />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate font-semibold">{b.name}</span>
                       <span className="text-xs text-muted-foreground">

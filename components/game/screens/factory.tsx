@@ -55,19 +55,19 @@ export function FactoryScreen() {
             const cap = Math.round(lineCapacity(game, line.automation) * staffing)
             const nextAuto = line.automation + 1
             return (
-              <li key={line.id} className="flex flex-col gap-2 rounded-xl border border-border bg-surface p-3">
+              <li key={line.id} className="flex flex-col gap-2 rounded-xl glass-inset p-3">
                 <div className="flex items-center justify-between">
                   <span className="font-heading text-base font-bold uppercase">Line {i + 1}</span>
                   <div className="flex items-center gap-1">
                     {[0, 1, 2].map((n) => (
-                      <span key={n} className={cn('h-1.5 w-5 rounded-full', n < line.automation ? 'bg-accent' : 'bg-steel')} />
+                      <span key={n} className={cn('h-1.5 w-5 rounded-full', n < line.automation ? 'bg-accent' : 'bg-white/16')} />
                     ))}
                     <span className="ml-1 text-[11px] text-muted-foreground">auto</span>
                   </div>
                 </div>
                 {bike ? (
-                  <button type="button" onClick={() => setDetail(bike.id)} className="flex items-center gap-3 rounded-lg bg-card p-2 text-left">
-                    <span className="size-8 shrink-0 rounded-full border-2 border-border" style={{ backgroundColor: bike.paint }} />
+                  <button type="button" onClick={() => setDetail(bike.id)} className="flex items-center gap-3 rounded-lg glass p-2 text-left">
+                    <span className="size-8 shrink-0 rounded-full border-2" style={{ backgroundColor: bike.paint }} />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate font-semibold">{bike.name}</span>
                       <span className="text-xs text-muted-foreground">
@@ -77,7 +77,7 @@ export function FactoryScreen() {
                     <Pill tone={bike.inventory > cap * 3 ? 'warning' : 'ev'}>{bike.inventory > cap * 3 ? 'Overstock' : 'Building'}</Pill>
                   </button>
                 ) : (
-                  <p className="rounded-lg border border-dashed border-border p-2 text-center text-xs text-muted-foreground">Idle — assign a model</p>
+                  <p className="rounded-lg border border-dashed p-2 text-center text-xs text-muted-foreground">Idle — assign a model</p>
                 )}
                 <div className="grid grid-cols-2 gap-2">
                   <GButton size="sm" variant="secondary" onClick={() => setAssigning(line.id)}>
@@ -152,7 +152,7 @@ function AssignModal({ lineId, onClose, onPick }: { lineId: string; onClose: () 
   const candidates = game.bikes.filter((b) => b.status === 'ready' || b.status === 'production')
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-background/80 p-3 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true">
-      <div className="w-full max-w-lg rounded-2xl border border-border bg-popover p-5 shadow-2xl">
+      <div className="w-full max-w-lg rounded-2xl border bg-popover p-5 shadow-2xl">
         <h2 className="mb-3 font-heading text-2xl font-bold uppercase tracking-wide">Assign model</h2>
         {candidates.length === 0 ? (
           <p className="text-sm text-muted-foreground">No finished models. Wait for a prototype to complete.</p>
@@ -162,8 +162,8 @@ function AssignModal({ lineId, onClose, onPick }: { lineId: string; onClose: () 
               const onLines = game.factory.lines.filter((l) => l.bikeId === b.id).length
               return (
                 <li key={b.id}>
-                  <button type="button" onClick={() => onPick(b.id)} className={cn('flex w-full items-center gap-3 rounded-xl border p-3 text-left', line?.bikeId === b.id ? 'border-primary bg-primary/10' : 'border-border bg-surface')}>
-                    <span className="size-8 shrink-0 rounded-full border-2 border-border" style={{ backgroundColor: b.paint }} />
+                  <button type="button" onClick={() => onPick(b.id)} className={cn('flex w-full items-center gap-3 rounded-xl p-3 text-left', line?.bikeId === b.id ? 'glass-strong ring-2 ring-white/80' : 'glass-inset')}>
+                    <span className="size-8 shrink-0 rounded-full border-2" style={{ backgroundColor: b.paint }} />
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate font-semibold">{b.name}</span>
                       <span className="text-xs text-muted-foreground">

@@ -93,17 +93,17 @@ export function NewCompanyWizard({ slot, onCancel }: { slot: number; onCancel: (
 
       <ol className="flex gap-1.5" aria-label="Progress">
         {STEPS.map((s, i) => (
-          <li key={s} className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-steel">
+          <li key={s} className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/16">
             <motion.span className="absolute inset-y-0 left-0 rounded-full bg-primary" initial={false} animate={{ width: i < step ? '100%' : i === step ? '55%' : '0%' }} transition={{ duration: 0.4, ease: 'easeOut' }} />
           </li>
         ))}
       </ol>
 
       {/* live brand card */}
-      <motion.div layout className="relative overflow-hidden rounded-2xl border border-border bg-card p-4" style={{ boxShadow: `inset 0 0 0 1px ${logoColor}22` }}>
+      <motion.div layout className="relative overflow-hidden glass rounded-2xl p-4" style={{ boxShadow: `inset 0 0 0 1px ${logoColor}22` }}>
         <div className="pointer-events-none absolute -top-10 -right-10 size-40 rounded-full opacity-20 blur-3xl" style={{ background: logoColor }} />
         <div className="relative flex items-center gap-4">
-          <motion.div key={`${logoShape}-${logoColor}-${logoSecondary}`} initial={{ scale: 0.7, rotate: -8, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 320, damping: 20 }} className="shrink-0 rounded-2xl bg-surface p-2">
+          <motion.div key={`${logoShape}-${logoColor}-${logoSecondary}`} initial={{ scale: 0.7, rotate: -8, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 320, damping: 20 }} className="shrink-0 rounded-2xl glass-inset p-2">
             <Logo shape={logoShape} color={logoColor} secondary={logoSecondary} initial={initial} size={72} />
           </motion.div>
           <div className="flex min-w-0 flex-col">
@@ -128,14 +128,14 @@ export function NewCompanyWizard({ slot, onCancel }: { slot: number; onCancel: (
                   <Dices className="size-3.5" /> Suggest
                 </button>
               </span>
-              <input value={name} onChange={(e) => setName(e.target.value.slice(0, 24))} placeholder="e.g. Meridian Motor Works" autoFocus className="h-12 rounded-lg border border-input bg-surface px-3 font-heading text-lg font-semibold outline-none transition-colors focus:border-primary" />
+              <input value={name} onChange={(e) => setName(e.target.value.slice(0, 24))} placeholder="e.g. Meridian Motor Works" autoFocus className="h-12 rounded-lg border border-input glass-inset px-3 font-heading text-lg font-semibold outline-none transition-colors focus:border-primary" />
             </label>
 
             <div className="flex flex-col gap-2">
               <span className="text-xs uppercase tracking-wider text-muted-foreground">Home country</span>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {COUNTRIES.map((c) => (
-                  <button key={c} type="button" aria-pressed={country === c} onClick={() => { sfx.tap(); setCountry(c) }} className={cn('rounded-lg border px-3 py-2 text-left font-heading text-sm font-bold uppercase tracking-wide transition-colors', country === c ? 'border-primary bg-primary/10 text-foreground' : 'border-border bg-surface text-muted-foreground hover:text-foreground')}>
+                  <button key={c} type="button" aria-pressed={country === c} onClick={() => { sfx.tap(); setCountry(c) }} className={cn('rounded-lg px-3 py-2 text-left font-heading text-sm font-bold uppercase tracking-wide transition-colors', country === c ? 'glass-strong ring-2 ring-white/80 text-foreground' : 'glass-inset text-muted-foreground hover:text-foreground')}>
                     {c}
                   </button>
                 ))}
@@ -149,7 +149,7 @@ export function NewCompanyWizard({ slot, onCancel }: { slot: number; onCancel: (
           <motion.div key="brand" {...slide} className="flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <Segmented options={[{ id: 'all' as const, label: 'All' }, ...LOGO_FAMILIES.map((f) => ({ id: f.id, label: f.name }))]} value={family} onChange={setFamily} className="min-w-0 flex-1" />
-              <button type="button" onClick={randomize} aria-label="Randomize logo" className="ml-2 inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-primary transition-colors hover:bg-steel">
+              <button type="button" onClick={randomize} aria-label="Randomize logo" className="ml-2 inline-flex size-10 shrink-0 items-center justify-center rounded-lg glass-inset text-primary transition-colors hover:bg-white/16">
                 <Dices className="size-5" />
               </button>
             </div>
@@ -172,7 +172,7 @@ export function NewCompanyWizard({ slot, onCancel }: { slot: number; onCancel: (
                       aria-checked={selected}
                       aria-label={l.name}
                       onClick={() => { sfx.tap(); setLogoShape(l.id) }}
-                      className={cn('relative flex aspect-square items-center justify-center rounded-xl border p-1.5 transition-colors', selected ? 'border-primary bg-primary/10' : 'border-border bg-surface hover:border-muted-foreground/40')}
+                      className={cn('relative flex aspect-square items-center justify-center rounded-xl p-1.5 transition-colors', selected ? 'glass-strong ring-2 ring-white/80' : 'glass-inset')}
                     >
                       <Logo shape={l.id} color={logoColor} secondary={logoSecondary} initial={initial} size={40} />
                       {selected && (
@@ -203,7 +203,7 @@ export function NewCompanyWizard({ slot, onCancel }: { slot: number; onCancel: (
           <motion.div key="difficulty" {...slide} className="flex flex-col gap-4">
             <div className="grid gap-2">
               {DIFFICULTIES.map((d) => (
-                <button key={d.id} type="button" aria-pressed={difficulty === d.id} onClick={() => { sfx.tap(); setDifficulty(d.id) }} className={cn('flex items-center justify-between gap-3 rounded-xl border p-3 text-left transition-colors', difficulty === d.id ? 'border-primary bg-primary/10' : 'border-border bg-surface')}>
+                <button key={d.id} type="button" aria-pressed={difficulty === d.id} onClick={() => { sfx.tap(); setDifficulty(d.id) }} className={cn('flex items-center justify-between gap-3 rounded-xl p-3 text-left transition-colors', difficulty === d.id ? 'glass-strong ring-2 ring-white/80' : 'glass-inset')}>
                   <div className="flex flex-col">
                     <span className="font-heading text-lg font-bold uppercase tracking-wide">{d.name}</span>
                     <span className="text-xs leading-relaxed text-muted-foreground">{d.description}</span>
@@ -212,7 +212,7 @@ export function NewCompanyWizard({ slot, onCancel }: { slot: number; onCancel: (
                 </button>
               ))}
             </div>
-            <div className="rounded-xl border border-border bg-card p-4">
+            <div className="glass rounded-2xl p-4">
               <h2 className="mb-2 font-heading text-lg font-bold uppercase tracking-wide">Articles of incorporation</h2>
               <dl className="grid grid-cols-2 gap-y-1 text-sm">
                 <dt className="text-muted-foreground">Company</dt>
