@@ -114,7 +114,7 @@ function BikeModel({ shape, paint, accent, finish, fairing, wheels, autoRotate }
   const spin = useRef(0)
   useFrame((_, dt) => {
     spin.current += dt * 0.6
-    if (autoRotate && group.current) group.current.rotation.y += dt * 0.35
+    if (autoRotate && group.current) group.current.rotation.y += dt * 0.2
   })
   const paintMat = useMemo(
     () => ({
@@ -211,14 +211,14 @@ function BikeModel({ shape, paint, accent, finish, fairing, wheels, autoRotate }
         <meshStandardMaterial {...paintMat} />
       </mesh>
       {/* rear fender */}
-      <mesh position={[rearX, shape.wheelR + 0.04, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[shape.wheelR + 0.03, 0.02, 8, 24, Math.PI * 0.6]} />
+      <mesh position={[rearX, shape.wheelR, 0]} rotation={[0, 0, Math.PI * 0.2]}>
+        <torusGeometry args={[shape.wheelR + 0.04, 0.02, 8, 24, Math.PI * 0.6]} />
         <meshStandardMaterial {...paintMat} />
       </mesh>
       {/* front fender */}
       {shape.fenderFront && (
-        <mesh position={[frontX, shape.wheelR + 0.02, 0]} rotation={[Math.PI / 2, 0, Math.PI * 0.2]}>
-          <torusGeometry args={[shape.wheelR + 0.03, 0.02, 8, 24, Math.PI * 0.5]} />
+        <mesh position={[frontX, shape.wheelR, 0]} rotation={[0, 0, Math.PI * 0.3]}>
+          <torusGeometry args={[shape.wheelR + 0.04, 0.02, 8, 24, Math.PI * 0.5]} />
           <meshStandardMaterial {...paintMat} />
         </mesh>
       )}
@@ -325,7 +325,7 @@ export function Bike3D({
   const shape = useMemo(() => shapeFor(category, cylinders, electric), [category, cylinders, electric])
   return (
     <div className={className}>
-      <Canvas shadows dpr={[1, 1.5]} camera={{ position: [2.4, 1.1, 2.6], fov: 32 }} gl={{ antialias: true, alpha: true }} style={{ background: 'transparent' }}>
+      <Canvas shadows dpr={[1, 1.5]} camera={{ position: [1.1, 0.7, 2.6], fov: 30 }} gl={{ antialias: true, alpha: true }} style={{ background: 'transparent' }}>
         <Suspense fallback={null}>
           <ambientLight intensity={0.4} />
           <directionalLight position={[3, 5, 2]} intensity={1.6} castShadow shadow-mapSize={[1024, 1024]} />
