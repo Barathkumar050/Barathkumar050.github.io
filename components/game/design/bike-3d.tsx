@@ -5,7 +5,6 @@ import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial, OrbitC
 import { Suspense, useMemo, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
 
-type GroupProps = ThreeElements['group']
 import type { BikeCategory, Cooling, EngineLayout, Finish, FrameMaterial, FrameType, FrontBrake, ShockType, TireType, WheelType } from '@/lib/game/types'
 import type { BikeSpec } from '@/lib/game/spec'
 
@@ -790,7 +789,7 @@ function Scene({ spec, autoRotate, interactive }: { spec: BikeSpec; autoRotate: 
           <meshBasicMaterial color="#ff6a1a" transparent opacity={0.35} />
         </mesh>
       </group>
-      <OrbitControls enablePan={false} enableZoom={interactive} enableRotate={interactive} enableDamping dampingFactor={0.08} autoRotate={autoRotate} autoRotateSpeed={interactive ? 0.7 : 1.1} minDistance={1.6} maxDistance={4.5} maxPolarAngle={Math.PI / 2.03} target={[0, 0.08, 0]} />
+      <OrbitControls enablePan={false} enableZoom={interactive} enableRotate={interactive} enableDamping dampingFactor={0.08} autoRotate={autoRotate} autoRotateSpeed={interactive ? 0.7 : 1.1} minDistance={2.2} maxDistance={5} maxPolarAngle={Math.PI / 2.03} target={[0, 0.08, 0]} />
     </>
   )
 }
@@ -798,7 +797,7 @@ function Scene({ spec, autoRotate, interactive }: { spec: BikeSpec; autoRotate: 
 export function Bike3D({ spec, autoRotate = true, interactive = true, className }: { spec: BikeSpec; autoRotate?: boolean; interactive?: boolean; className?: string }) {
   return (
     <div className={className} style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 60%, #1c2630 0%, #0f141a 70%)' }}>
-      <Canvas shadows dpr={[1, 1.75]} camera={{ position: [1.3, 0.75, 2.5], fov: 30 }} gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }} style={{ background: 'transparent' }}>
+      <Canvas shadows dpr={[1, 1.75]} camera={{ position: [1.7, 0.85, 3.3], fov: 30 }} gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }} style={{ background: 'transparent' }}>
         <Suspense fallback={null}>
           <Scene spec={spec} autoRotate={autoRotate} interactive={interactive} />
         </Suspense>

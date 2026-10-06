@@ -95,7 +95,7 @@ export function GameShell() {
   const inMore = MORE_NAV.some((n) => n.id === screen)
 
   return (
-    <div className="mx-auto flex h-dvh w-full max-w-3xl flex-col bg-background">
+    <div className="mx-auto flex h-dvh w-full max-w-3xl flex-col bg-background lg:max-w-5xl lg:border-x lg:border-border">
       <header className="flex shrink-0 flex-col gap-2 border-b border-border bg-card/80 px-4 pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 backdrop-blur">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">

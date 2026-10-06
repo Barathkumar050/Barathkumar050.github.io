@@ -2,6 +2,7 @@
 
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type HTMLMotionProps } from 'motion/react'
 import { useEffect, useRef, type ReactNode } from 'react'
+import { cn } from '@/lib/utils'
 
 export const EASE = [0.2, 0.8, 0.2, 1] as const
 export const SPRING = { type: 'spring', stiffness: 380, damping: 30, mass: 0.8 } as const
@@ -62,9 +63,8 @@ export function Pressable({ children, className, ...rest }: HTMLMotionProps<'but
 
 export function PulseDot({ className }: { className?: string }) {
   return (
-    <span className={className}>
-      <motion.span className="absolute inset-0 rounded-full bg-current" animate={{ scale: [1, 2.2], opacity: [0.6, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeOut' }} />
-      <span className="absolute inset-0 rounded-full bg-current" />
+    <span className={cn('relative inline-block size-2 shrink-0 rounded-full', className)} aria-hidden="true">
+      <motion.span className="absolute inset-0 rounded-full bg-inherit" animate={{ scale: [1, 2.4], opacity: [0.6, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeOut' }} />
     </span>
   )
 }
