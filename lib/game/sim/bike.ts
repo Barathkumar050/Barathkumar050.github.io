@@ -128,9 +128,9 @@ export function calcBikeStats(b: Omit<BikeDesign, 'stats'>, engine: EngineDesign
   const partCost = parts.reduce((a, p) => a + p.cost, 0)
   const leanMult = ctx.unlockedTech.includes('lean') ? 0.9 : 1
   const philoCost = ctx.philosophy === 'affordable' ? 0.94 : ctx.philosophy === 'luxury' ? 1.05 : 1
-  const unitCost = Math.round((engine.stats.unitCost + 420 + base.cost + partCost) * quality.costMult * leanMult * philoCost)
+  const unitCost = Math.round((engine.stats.unitCost + 420 + base.cost + partCost + cat.typicalPrice * 0.2) * quality.costMult * leanMult * philoCost)
   const complexity = parts.filter((p) => p.tech).length
-  const devCost = Math.round(60000 + unitCost * 22 + complexity * 15000 + (b.quality - 2) * 20000)
+  const devCost = Math.round(40000 + unitCost * 15 + complexity * 12000 + (b.quality - 2) * 20000)
   const devMonths = Math.max(2, Math.round((4 + complexity * 0.35) / (1 + ctx.engineers * 0.03 * ctx.engineerSkill + ctx.designers * 0.02)))
 
   const perf = performanceScore(topSpeed, accel)

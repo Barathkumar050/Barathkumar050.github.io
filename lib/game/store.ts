@@ -313,7 +313,7 @@ export const useGame = create<Store>((set, get) => ({
       if (g.cash < cost) return `Need ${formatPrice(cost)}`
       g.cash -= cost
       g.factory.lines.push({ id: uid(), bikeId: null, automation: 0, baseCapacity: LINE_BASE_CAPACITY })
-      g.factory.workers += 25
+      g.factory.workers += 15
       pushNews(g, `New production line commissioned. Capacity now ${g.factory.lines.reduce((a, l) => a + lineCapacity(g, l.automation), 0)} units/month.`, 'good')
     }),
   upgradeAutomation: (lineId) =>

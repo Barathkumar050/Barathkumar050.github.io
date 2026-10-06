@@ -22,7 +22,7 @@ export const SAVE_VERSION = 1
 export const START_YEAR = 1960
 export const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-export const SALARIES = { engineer: 4200, designer: 3800, marketer: 3400, worker: 2600 }
+export const SALARIES = { engineer: 3000, designer: 2600, marketer: 2400, worker: 1500 }
 export const LINE_BASE_CAPACITY = 150
 export const LOAN_RATE = 0.0075
 export const DEALER_MARGIN = 0.12
@@ -42,7 +42,7 @@ export function createNewGame(opts: {
   logoColor: string
   difficulty: Difficulty
 }): GameState {
-  const cash = opts.difficulty === 'easy' ? 600000 : opts.difficulty === 'hard' ? 160000 : 320000
+  const cash = opts.difficulty === 'easy' ? 900000 : opts.difficulty === 'hard' ? 400000 : 650000
   const base: GameState = {
     version: SAVE_VERSION,
     slot: opts.slot,
@@ -71,9 +71,9 @@ export function createNewGame(opts: {
     factory: {
       level: 1,
       lines: [{ id: uid(), bikeId: null, automation: 0, baseCapacity: LINE_BASE_CAPACITY }],
-      workers: 20,
+      workers: 15,
       qualityControl: 0,
-      upkeep: 12000,
+      upkeep: 6000,
     },
     staff: { engineers: 3, designers: 1, marketers: 1, engineerSkill: 1, designerSkill: 1, marketerSkill: 1 },
     campaigns: [],
@@ -141,7 +141,7 @@ export function lineCapacity(s: GameState, automation: number) {
 }
 
 export function workersNeeded(s: GameState) {
-  return s.factory.lines.reduce((a, l) => a + Math.round(25 * (1 - l.automation * 0.3)), 0)
+  return s.factory.lines.reduce((a, l) => a + Math.round(15 * (1 - l.automation * 0.3)), 0)
 }
 
 export function defectRate(s: GameState) {
