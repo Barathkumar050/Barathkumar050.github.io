@@ -28,7 +28,23 @@ export const ENGINE_LAYOUTS: PartOption[] = [
   { id: 'parallel', name: 'Parallel Twin', tech: 'parallel_twin', description: 'Compact and versatile.', cost: 200, weight: 8, mods: { smoothness: 0 } },
   { id: 'v', name: 'V Configuration', tech: 'v_twin', description: 'Narrow, torquey, characterful.', cost: 350, weight: 10, mods: { smoothness: 5, style: 8 } },
   { id: 'boxer', name: 'Boxer', tech: 'boxer', description: 'Low centre of gravity, perfect primary balance.', cost: 400, weight: 12, mods: { smoothness: 15, handling: 3, style: 4 } },
-  { id: 'inline', name: 'Inline', tech: 'inline_four', description: 'Smooth, high-revving.', cost: 500, weight: 14, mods: { smoothness: 18 } },
+  { id: 'inline3', name: 'Inline Triple', tech: 'inline_triple', description: 'Torque of a twin, top end of a four. Howls.', cost: 430, weight: 11, mods: { smoothness: 10, power: 0.03, style: 6 } },
+  { id: 'inline', name: 'Inline Four', tech: 'inline_four', description: 'Smooth, high-revving.', cost: 500, weight: 14, mods: { smoothness: 18 } },
+]
+
+export interface ExhaustOption extends PartOption {
+  /** Audio shaping applied on top of the recorded engine sample. */
+  sound: { gain: number; lowpass: number; bass: number; rate: number }
+}
+
+export const EXHAUSTS: ExhaustOption[] = [
+  { id: 'stock', name: 'Stock Muffler', description: 'Quiet, heavy, legal everywhere.', cost: 0, weight: 0, mods: { reliability: 2 }, sound: { gain: 0.55, lowpass: 1400, bass: 0, rate: 1 } },
+  { id: 'twin', name: 'Twin Pipes', description: 'A silencer each side. Classic look.', cost: 140, weight: 3, mods: { style: 5, comfort: 1 }, sound: { gain: 0.7, lowpass: 2200, bass: 3, rate: 0.98 } },
+  { id: 'megaphone', name: 'Megaphone', tech: 'performance_exhaust', description: 'Open cone. Loud, light and raw.', cost: 220, weight: -4, mods: { power: 0.04, style: 7, comfort: -4, reliability: -1 }, sound: { gain: 1, lowpass: 5200, bass: 6, rate: 1.03 } },
+  { id: 'slipon', name: 'Slip-on Can', tech: 'performance_exhaust', description: 'Aftermarket style silencer.', cost: 260, weight: -2, mods: { power: 0.03, style: 4 }, sound: { gain: 0.85, lowpass: 3400, bass: 2, rate: 1 } },
+  { id: 'full', name: 'Full System', tech: 'performance_exhaust', year: 1975, description: 'Tuned headers and collector. Real power.', cost: 480, weight: -5, mods: { power: 0.07, style: 4, tech: 3 }, sound: { gain: 0.9, lowpass: 4200, bass: 4, rate: 1.02 } },
+  { id: 'underseat', name: 'Under-seat Exhaust', tech: 'full_fairing', year: 1994, description: 'Pipes routed under the tail. Sharp looks.', cost: 620, weight: 1, mods: { style: 10, handling: 1, comfort: -3, tech: 4 }, sound: { gain: 0.8, lowpass: 3800, bass: 1, rate: 1.05 } },
+  { id: 'titanium', name: 'Titanium Race System', tech: 'titanium_exhaust', description: 'Featherweight, ear-splitting, expensive.', cost: 1500, weight: -9, mods: { power: 0.09, style: 8, tech: 8, comfort: -5 }, sound: { gain: 1, lowpass: 6500, bass: 5, rate: 1.06 } },
 ]
 
 export const CAM_TYPES: PartOption[] = [

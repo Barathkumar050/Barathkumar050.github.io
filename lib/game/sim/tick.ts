@@ -14,6 +14,7 @@ import { TECH_MAP } from '../data/tech'
 import { competitorBaseScore, competitorCategories, createCompetitors, makeCompetitorBike, seedFor } from '../data/competitors'
 import { EVENTS } from '../data/events'
 import { ACHIEVEMENTS, RACE_SERIES } from '../data/achievements'
+import { manufacturingCapacityMult, manufacturingCostMult, manufacturingDefectMult, officeUpkeep, rndResearchMult } from '../data/offices'
 import { fairPrice, performanceScore } from './bike'
 import { clamp } from './engine'
 import { generateReview } from './review'
@@ -77,6 +78,7 @@ export function createNewGame(opts: {
       qualityControl: 0,
       upkeep: 6000,
     },
+    offices: { rnd: 1, manufacturing: 1 },
     staff: { engineers: 3, designers: 1, marketers: 1, engineerSkill: 1, designerSkill: 1, marketerSkill: 1 },
     campaigns: [],
     competitors: createCompetitors(START_YEAR, opts.difficulty, Math.random),
@@ -145,17 +147,18 @@ export function pushNews(s: GameState, text: string, kind: NewsItem['kind'] = 'i
 
 export function researchSpeed(s: GameState) {
   const philo = s.company.philosophy === 'innovation' ? 1.15 : 1
-  return clamp(0.6 + s.staff.engineers * 0.06 * s.staff.engineerSkill, 0.6, 2.5) * philo
+  return clamp(0.6 + s.staff.engineers * 0.06 * s.staff.engineerSkill, 0.6, 2.5) * philo * rndResearchMult(s)
 }
 
 export function monthlyResearchPoints(s: GameState) {
   const philo = s.company.philosophy === 'innovation' ? 1.15 : 1
   const racing = s.races.length > 0 ? 1 + s.races.length * 0.1 : 1
-  return Math.round(s.staff.engineers * 2.2 * s.staff.engineerSkill * philo * racing + 2)
+  const office = ((s.offices?.rnd ?? 1) - 1) * 2
+  return Math.round(s.staff.engineers * 2.2 * s.staff.engineerSkill * philo * racing + 2 + office)
 }
 
 export function lineCapacity(s: GameState, automation: number) {
-  let mult = 1
+  let mult = manufacturingCapacityMult(s)
   if (s.unlockedTech.includes('assembly_line')) mult *= 1.2
   if (s.unlockedTech.includes('robotics')) mult *= 1.25
   if (s.unlockedTech.includes('digital_factory')) mult *= 1.3
@@ -167,7 +170,7 @@ export function workersNeeded(s: GameState) {
 }
 
 export function defectRate(s: GameState) {
-  let rate = 0.06 * (1 - s.factory.qualityControl * 0.22)
+  let rate = 0.06 * (1 - s.factory.qualityControl * 0.22) * manufacturingDefectMult(s)
   if (s.unlockedTech.includes('quality_circles')) rate *= 0.7
   if (s.unlockedTech.includes('digital_factory')) rate *= 0.6
   return rate
@@ -278,7 +281,7 @@ export function tickMonth(input: GameState): GameState {
     if (!bike || bike.status !== 'production') continue
     if (haltMonths) continue
     const units = Math.round(lineCapacity(s, line.automation) * workerFactor)
-    const cost = units * bike.stats.unitCost * s.modifiers.cost
+    const cost = units * bike.stats.unitCost * s.modifiers.cost * manufacturingCostMult(s)
     bike.inventory += units
     rec.cogs += cost
   }
@@ -382,7 +385,7 @@ export function tickMonth(input: GameState): GameState {
   rec.salaries = monthlySalaries(s)
   const salaryMult = (s.modifiers as { salaryMult?: number }).salaryMult ?? 1
   rec.salaries = Math.round(rec.salaries * salaryMult)
-  rec.upkeep += s.factory.upkeep + s.factory.lines.length * 4000 + s.factory.lines.reduce((a, l) => a + l.automation * 3000, 0)
+  rec.upkeep += s.factory.upkeep + s.factory.lines.length * 4000 + s.factory.lines.reduce((a, l) => a + l.automation * 3000, 0) + officeUpkeep(s)
   for (const camp of s.campaigns) {
     rec.marketing += camp.monthlyBudget
     const eff = 1 + s.staff.marketers * 0.08 * s.staff.marketerSkill

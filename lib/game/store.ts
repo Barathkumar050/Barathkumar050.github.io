@@ -1,7 +1,8 @@
 'use client'
 
 import { create } from 'zustand'
-import type { BikeDesign, Difficulty, EngineDesign, GameState, Philosophy, RegionId } from './types'
+import type { BikeDesign, Difficulty, EngineDesign, GameState, OfficeKind, Philosophy, RegionId } from './types'
+import { OFFICE_MAX_LEVEL, OFFICE_META, officeTier, officesOf } from './data/offices'
 import {
   applyEventChoice,
   createNewGame,
@@ -77,6 +78,13 @@ function writeJSON(key: string, value: unknown) {
   }
 }
 
+/** Fills in fields added after a save was written so older saves keep working. */
+function migrateSave(game: GameState): GameState {
+  if (!game.offices) game.offices = { rnd: 1, manufacturing: 1 }
+  for (const b of game.bikes) if (!b.exhaust) b.exhaust = 'stock'
+  return game
+}
+
 export function listSaves(): SaveMeta[] {
   return readJSON<SaveMeta[]>(metaKey) ?? []
 }
@@ -134,6 +142,7 @@ interface Store {
   addLine: () => string | null
   upgradeAutomation: (lineId: string) => string | null
   upgradeQC: () => string | null
+  upgradeOffice: (kind: OfficeKind) => string | null
   setWorkers: (n: number) => void
   setStaff: (kind: 'engineers' | 'designers' | 'marketers', n: number) => void
   startCampaign: (region: RegionId, monthlyBudget: number, months: number) => string | null
@@ -190,7 +199,7 @@ export const useGame = create<Store>((set, get) => ({
   loadGame: (slot) => {
     const game = readJSON<GameState>(slotKey(slot))
     if (!game || game.version !== SAVE_VERSION) return false
-    set({ game, screen: 'home', speed: 0 })
+    set({ game: migrateSave(game), screen: 'home', speed: 0 })
     return true
   },
   deleteSave: (slot) => {
@@ -335,6 +344,17 @@ export const useGame = create<Store>((set, get) => ({
       if (g.cash < cost) return `Need ${formatPrice(cost)}`
       g.cash -= cost
       line.automation = next
+    }),
+  upgradeOffice: (kind) =>
+    update(set, (g) => {
+      const current = officesOf(g)[kind]
+      if (current >= OFFICE_MAX_LEVEL) return 'Office is fully upgraded'
+      const next = officeTier(kind, current + 1)
+      if (g.company.level < next.companyLevel) return `Requires company level ${next.companyLevel} (${COMPANY_LEVELS[next.companyLevel - 1].name})`
+      if (g.cash < next.cost) return `Need ${formatPrice(next.cost)}`
+      g.cash -= next.cost
+      g.offices = { ...officesOf(g), [kind]: current + 1 }
+      pushNews(g, `${OFFICE_META[kind].title} upgraded to ${next.name}.`, 'good')
     }),
   upgradeQC: () =>
     update(set, (g) => {

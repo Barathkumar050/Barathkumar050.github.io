@@ -19,6 +19,7 @@ export interface EngineContext {
   philosophy: Philosophy
   engineers: number
   engineerSkill: number
+  rndLevel?: number
 }
 
 export function displacementCc(bore: number, stroke: number, cylinders: number) {
@@ -35,8 +36,10 @@ export function cylindersForLayout(layout: string): number[] {
       return [2, 4]
     case 'boxer':
       return [2]
+    case 'inline3':
+      return [3]
     case 'inline':
-      return [3, 4, 6]
+      return [4, 6]
     default:
       return [1]
   }
@@ -47,8 +50,20 @@ export function layoutLabel(layout: string, cylinders: number) {
   if (layout === 'parallel') return 'Parallel Twin'
   if (layout === 'boxer') return 'Boxer Twin'
   if (layout === 'v') return cylinders === 4 ? 'V4' : 'V-Twin'
+  if (layout === 'inline3') return 'Inline Triple'
   if (layout === 'inline') return `Inline-${cylinders}`
   return layout
+}
+
+/** Which recorded engine sample best matches a layout. */
+export function engineSoundFor(e: Pick<EngineDesign, 'type' | 'layout' | 'cylinders'> & { stats?: { displacement?: number } }) {
+  if (e.type === 'electric') return 'electric'
+  if (e.layout === 'single') return (e.stats?.displacement ?? 200) < 125 ? 'moped' : 'single'
+  if (e.layout === 'parallel') return 'parallel'
+  if (e.layout === 'v') return 'v'
+  if (e.layout === 'boxer') return 'boxer'
+  if (e.layout === 'inline3') return 'triple'
+  return 'inline'
 }
 
 export function calcEngineStats(e: Omit<EngineDesign, 'stats'>, ctx: EngineContext): EngineStats {
@@ -106,7 +121,8 @@ export function calcEngineStats(e: Omit<EngineDesign, 'stats'>, ctx: EngineConte
   const unitCost = Math.round((180 + disp * 1.1 + e.cylinders * 120 + partCost + hp * 3) * costMult)
   const complexity = parts.filter((p) => p.tech).length
   const devCost = Math.round(40000 + disp * 60 + e.cylinders * 15000 + partCost * 25 + complexity * 12000)
-  const devMonths = Math.max(2, Math.round((3 + e.cylinders * 0.5 + complexity * 0.4) / (1 + ctx.engineers * 0.04 * ctx.engineerSkill)))
+  const rndSpeed = 1 + ((ctx.rndLevel ?? 1) - 1) * 0.12
+  const devMonths = Math.max(2, Math.round((3 + e.cylinders * 0.5 + complexity * 0.4) / ((1 + ctx.engineers * 0.04 * ctx.engineerSkill) * rndSpeed)))
 
   const character =
     hpPerLiter > 130 ? 'Screaming high-revver' : torque / hp > 1.1 ? 'Torque monster' : economy > 40 ? 'Frugal workhorse' : smoothness > 75 ? 'Silky smooth' : 'Honest all-rounder'

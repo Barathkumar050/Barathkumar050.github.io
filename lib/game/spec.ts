@@ -1,4 +1,9 @@
-import type { BikeCategory, BikeDesign, Cooling, EngineDesign, EngineLayout, Fairing, Finish, ForkType, FrameMaterial, FrameType, FrontBrake, ShockType, TireType, WheelType } from './types'
+import type { BikeCategory, BikeDesign, Cooling, EngineDesign, EngineLayout, ExhaustType, Fairing, Finish, ForkType, FrameMaterial, FrameType, FrontBrake, ShockType, TireType, WheelType } from './types'
+
+/** Order in which the 3D stage assembles a motorcycle, CCT-style. */
+export const BUILD_STAGES = ['engine', 'chassis', 'suspension', 'brakes', 'wheels', 'body', 'electronics', 'paint'] as const
+export type BuildStage = (typeof BUILD_STAGES)[number]
+export const FULL_BUILD = BUILD_STAGES.length - 1
 
 export interface BikeSpec {
   category: BikeCategory
@@ -6,6 +11,7 @@ export interface BikeSpec {
   accent: string
   finish: Finish
   fairing: Fairing
+  exhaust: ExhaustType
   wheels: WheelType
   tires: TireType
   frame: FrameType
@@ -19,13 +25,14 @@ export interface BikeSpec {
   engine: { layout: EngineLayout; cylinders: number; cooling: Cooling; electric: boolean; motorType?: string }
 }
 
-export function bikeToSpec(b: Pick<BikeDesign, 'category' | 'paint' | 'accent' | 'finish' | 'fairing' | 'wheels' | 'tires' | 'frame' | 'frameMaterial' | 'fork' | 'shock' | 'frontBrake' | 'rearDisc' | 'electronics' | 'quality'>, engine?: EngineDesign): BikeSpec {
+export function bikeToSpec(b: Pick<BikeDesign, 'category' | 'paint' | 'accent' | 'finish' | 'fairing' | 'wheels' | 'tires' | 'frame' | 'frameMaterial' | 'fork' | 'shock' | 'frontBrake' | 'rearDisc' | 'electronics' | 'quality'> & { exhaust?: ExhaustType }, engine?: EngineDesign): BikeSpec {
   return {
     category: b.category,
     paint: b.paint,
     accent: b.accent,
     finish: b.finish,
     fairing: b.fairing,
+    exhaust: b.exhaust ?? 'stock',
     wheels: b.wheels,
     tires: b.tires,
     frame: b.frame,

@@ -24,7 +24,7 @@ export type Philosophy =
   | 'adventure'
 
 export type EngineType = 'ice' | 'electric'
-export type EngineLayout = 'single' | 'parallel' | 'v' | 'inline' | 'boxer'
+export type EngineLayout = 'single' | 'parallel' | 'v' | 'inline3' | 'inline' | 'boxer'
 export type CamType = 'ohv' | 'sohc' | 'dohc' | 'vvt'
 export type Cooling = 'air' | 'oil' | 'liquid'
 export type FuelSystem = 'carb' | 'multicarb' | 'efi' | 'efi2'
@@ -94,7 +94,8 @@ export type WheelType = 'spoke' | 'steel' | 'alloy' | 'forged' | 'carbon'
 export type TireType = 'commuter' | 'touring' | 'sport' | 'track' | 'offroad'
 export type Fairing = 'none' | 'half' | 'full' | 'touring' | 'winglets'
 export type Gearbox = '4' | '5' | '6' | 'cvt' | 'dct' | 'single'
-export type Finish = 'gloss' | 'matte' | 'metallic'
+export type Finish = 'gloss' | 'matte' | 'metallic' | 'satin' | 'chrome'
+export type ExhaustType = 'stock' | 'twin' | 'slipon' | 'full' | 'megaphone' | 'underseat' | 'titanium'
 
 export interface BikeStats {
   weight: number
@@ -145,6 +146,7 @@ export interface BikeDesign {
   wheels: WheelType
   tires: TireType
   fairing: Fairing
+  exhaust: ExhaustType
   gearbox: Gearbox
   electronics: string[]
   quality: number
@@ -178,6 +180,14 @@ export interface Factory {
   workers: number
   qualityControl: number
   upkeep: number
+}
+
+export type OfficeKind = 'rnd' | 'manufacturing'
+
+/** Office levels 1-5. R&D speeds research and development; Manufacturing boosts capacity and quality. */
+export interface Offices {
+  rnd: number
+  manufacturing: number
 }
 
 export interface Staff {
@@ -305,6 +315,7 @@ export interface GameState {
   engines: EngineDesign[]
   bikes: BikeDesign[]
   factory: Factory
+  offices: Offices
   staff: Staff
   campaigns: MarketingCampaign[]
   competitors: Competitor[]

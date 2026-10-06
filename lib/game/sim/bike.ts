@@ -3,6 +3,7 @@ import { CATEGORY_MAP } from '../data/world'
 import {
   ABS_OPTIONS,
   ELECTRONICS,
+  EXHAUSTS,
   FAIRINGS,
   FORKS,
   FRAMES,
@@ -24,6 +25,7 @@ export interface BikeContext {
   engineerSkill: number
   designers: number
   designerSkill: number
+  rndLevel?: number
 }
 
 const CATEGORY_BASE: Record<BikeCategory, { weight: number; cost: number; handling: number; comfort: number; style: number }> = {
@@ -59,10 +61,11 @@ export function calcBikeStats(b: Omit<BikeDesign, 'stats'>, engine: EngineDesign
   const wheels = findOpt(WHEELS, b.wheels)
   const tires = findOpt(TIRES, b.tires)
   const fairing = findOpt(FAIRINGS, b.fairing)
+  const exhaust = findOpt(EXHAUSTS, b.exhaust ?? 'stock')
   const gearbox = findOpt(GEARBOXES, b.gearbox)
   const elec = b.electronics.map((id) => findOpt(ELECTRONICS, id))
   const quality = QUALITY_TIERS[clamp(b.quality, 1, 5) - 1]
-  const parts = [frame, frameMat, fork, shock, fb, abs, wheels, tires, fairing, gearbox, ...elec]
+  const parts = [frame, frameMat, fork, shock, fb, abs, wheels, tires, fairing, exhaust, gearbox, ...elec]
   const sum = (key: string) => parts.reduce((a, p) => a + ((p.mods as Record<string, number> | undefined)?.[key] ?? 0), 0)
   const isEv = engine.type === 'electric'
 
@@ -70,7 +73,7 @@ export function calcBikeStats(b: Omit<BikeDesign, 'stats'>, engine: EngineDesign
     engine.stats.weight + 62 + base.weight + parts.reduce((a, p) => a + p.weight, 0) + (b.quality >= 4 ? 4 : 0),
   )
 
-  const hp = engine.stats.hp * (1 + (gearbox.mods?.power ?? 0))
+  const hp = engine.stats.hp * (1 + (gearbox.mods?.power ?? 0) + (isEv ? 0 : exhaust.mods?.power ?? 0))
   const pw = hp / (weight + 80)
   const tireAccel = b.tires === 'track' ? 0.93 : b.tires === 'sport' ? 0.96 : b.tires === 'commuter' ? 1.05 : 1
   const accel = clamp((2.1 / Math.pow(pw, 0.85)) * tireAccel * (isEv ? 0.9 : 1), 2.4, 30)
@@ -122,8 +125,8 @@ export function calcBikeStats(b: Omit<BikeDesign, 'stats'>, engine: EngineDesign
   if (b.category === 'touring') styleFit += b.fairing === 'touring' ? 8 : -8
   if (b.category === 'naked') styleFit += b.fairing === 'none' ? 4 : -4
   if (b.category === 'offroad' || b.category === 'adventure') styleFit += b.tires === 'offroad' ? 4 : -3
-  const finishBonus = b.finish === 'metallic' ? 3 : b.finish === 'matte' ? 2 : 0
-  const style = clamp(46 + sum('style') + base.style + quality.style + designerBonus + styleFit + finishBonus + (engine.layout === 'v' ? 3 : 0), 5, 100)
+  const finishBonus = b.finish === 'chrome' ? 5 : b.finish === 'metallic' ? 3 : b.finish === 'satin' ? 3 : b.finish === 'matte' ? 2 : 0
+  const style = clamp(46 + sum('style') + base.style + quality.style + designerBonus + styleFit + finishBonus + (engine.layout === 'v' ? 3 : 0) + (engine.layout === 'inline3' ? 2 : 0), 5, 100)
 
   const partCost = parts.reduce((a, p) => a + p.cost, 0)
   const leanMult = ctx.unlockedTech.includes('lean') ? 0.9 : 1
@@ -131,7 +134,8 @@ export function calcBikeStats(b: Omit<BikeDesign, 'stats'>, engine: EngineDesign
   const unitCost = Math.round((engine.stats.unitCost + 420 + base.cost + partCost + cat.typicalPrice * 0.2) * quality.costMult * leanMult * philoCost)
   const complexity = parts.filter((p) => p.tech).length
   const devCost = Math.round(40000 + unitCost * 15 + complexity * 12000 + (b.quality - 2) * 20000)
-  const devMonths = Math.max(2, Math.round((4 + complexity * 0.35) / (1 + ctx.engineers * 0.03 * ctx.engineerSkill + ctx.designers * 0.02)))
+  const rndSpeed = 1 + ((ctx.rndLevel ?? 1) - 1) * 0.12
+  const devMonths = Math.max(2, Math.round((4 + complexity * 0.35) / ((1 + ctx.engineers * 0.03 * ctx.engineerSkill + ctx.designers * 0.02) * rndSpeed)))
 
   const perf = performanceScore(topSpeed, accel)
   const econ = economyScore({ economy, range }, isEv)
