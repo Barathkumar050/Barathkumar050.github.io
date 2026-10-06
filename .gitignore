@@ -17,3 +17,6 @@ node_modules
 /out
 /android
 /ios
+# distribution staging (scripts/make-offline.sh)
+/dist
+/public/offline-test
