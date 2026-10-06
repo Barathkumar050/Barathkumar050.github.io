@@ -21,6 +21,9 @@ import { clamp } from './sim/engine'
 
 export type Screen =
   | 'home'
+  | 'hq'
+  | 'rating'
+  | 'reviews'
   | 'design'
   | 'research'
   | 'factory'

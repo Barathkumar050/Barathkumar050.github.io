@@ -3,82 +3,84 @@
 import { CATEGORY_MAP } from '@/lib/game/data/world'
 import type { BikeCategory, Finish } from '@/lib/game/types'
 import { cn } from '@/lib/utils'
+import { motion } from 'motion/react'
 
 /**
- * 2D bike render. The generated art is neutral silver on a flat #141a22 background.
- * We tint the paint with a masked colour layer (screen blend keeps the shading),
- * which gives the player real-time colour feedback without a dozen asset variants.
+ * The bike renders are pre-rendered with red bodywork and neutral grey/chrome/black mechanicals.
+ * Hue rotation only moves saturated pixels, so rotating from red recolours the bodywork while the
+ * frame, tyres and engine stay neutral: one asset per category, any paint colour at runtime.
  */
-export function BikeSprite({
+const BASE = { h: 0, s: 0.86, l: 0.46 }
+
+function hexToHsl(hex: string) {
+  const n = parseInt(hex.replace('#', ''), 16)
+  const r = ((n >> 16) & 255) / 255
+  const g = ((n >> 8) & 255) / 255
+  const b = (n & 255) / 255
+  const max = Math.max(r, g, b)
+  const min = Math.min(r, g, b)
+  const l = (max + min) / 2
+  if (max === min) return { h: 0, s: 0, l }
+  const d = max - min
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
+  let h = 0
+  if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6
+  else if (max === g) h = ((b - r) / d + 2) / 6
+  else h = ((r - g) / d + 4) / 6
+  return { h: h * 360, s, l }
+}
+
+export function paintFilter(paint: string, finish: Finish = 'gloss') {
+  const { h, s, l } = hexToHsl(paint)
+  const sat = Math.max(0, Math.min(1.6, s / BASE.s))
+  const bright = Math.max(0.7, Math.min(1.45, 0.55 + l / BASE.l / 1.1))
+  const contrast = finish === 'matte' ? 0.92 : finish === 'metallic' ? 1.08 : 1
+  return `hue-rotate(${Math.round(h - BASE.h)}deg) saturate(${sat.toFixed(2)}) brightness(${bright.toFixed(2)}) contrast(${contrast})`
+}
+
+export function bikeImage(category: BikeCategory) {
+  return CATEGORY_MAP[category].image
+}
+
+export function BikeRender({
   category,
   paint,
-  accent,
   finish = 'gloss',
   className,
-  size = 'md',
+  animateKey,
+  shadow = true,
 }: {
   category: BikeCategory
   paint: string
-  accent?: string
   finish?: Finish
   className?: string
-  size?: 'sm' | 'md' | 'lg'
+  animateKey?: string | number
+  shadow?: boolean
 }) {
-  const img = CATEGORY_MAP[category].image
-  const h = size === 'sm' ? 'h-20' : size === 'md' ? 'h-40' : 'h-56'
   return (
-    <div className={cn('relative w-full overflow-hidden rounded-xl bg-[#141a22]', h, className)}>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          background: `radial-gradient(ellipse at 50% 85%, ${paint}33 0%, transparent 60%)`,
-        }}
+    <div className={cn('relative flex w-full items-center justify-center', className)}>
+      {shadow && <span aria-hidden="true" className="absolute bottom-[6%] left-1/2 h-[10%] w-[78%] -translate-x-1/2 rounded-[100%] bg-black/45 blur-md" />}
+      <motion.img
+        key={animateKey ?? category}
+        src={bikeImage(category)}
+        alt={`${CATEGORY_MAP[category].name} motorcycle`}
+        draggable={false}
+        initial={{ opacity: 0, x: 48, scale: 0.96 }}
+        animate={{ opacity: 1, x: 0, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 220, damping: 26 }}
+        style={{ filter: paintFilter(paint, finish) }}
+        className="relative max-h-full max-w-full object-contain"
       />
-      {/* base art */}
-      <img src={img} alt={`${CATEGORY_MAP[category].name} motorcycle`} className="absolute inset-0 h-full w-full object-contain" draggable={false} />
-      {/* paint tint: masked to the bike silhouette using the image itself as the mask */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0"
-        style={{
-          backgroundColor: paint,
-          opacity: finish === 'matte' ? 0.55 : finish === 'metallic' ? 0.5 : 0.6,
-          mixBlendMode: 'color',
-          WebkitMaskImage: `url(${img})`,
-          maskImage: `url(${img})`,
-          WebkitMaskSize: 'contain',
-          maskSize: 'contain',
-          WebkitMaskRepeat: 'no-repeat',
-          maskRepeat: 'no-repeat',
-          WebkitMaskPosition: 'center',
-          maskPosition: 'center',
-        }}
-      />
-      {finish === 'metallic' && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background: 'linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.18) 50%, transparent 65%)',
-            WebkitMaskImage: `url(${img})`,
-            maskImage: `url(${img})`,
-            WebkitMaskSize: 'contain',
-            maskSize: 'contain',
-            WebkitMaskRepeat: 'no-repeat',
-            maskRepeat: 'no-repeat',
-            WebkitMaskPosition: 'center',
-            maskPosition: 'center',
-          }}
-        />
-      )}
-      {accent && (
-        <div
-          aria-hidden="true"
-          className="absolute bottom-2 left-1/2 h-1 w-1/2 -translate-x-1/2 rounded-full"
-          style={{ backgroundColor: accent, opacity: 0.9 }}
-        />
-      )}
+    </div>
+  )
+}
+
+/** Compact framed render used in lists and cards. */
+export function BikeSprite({ category, paint, finish = 'gloss', className, size = 'md' }: { category: BikeCategory; paint: string; accent?: string; finish?: Finish; className?: string; size?: 'sm' | 'md' | 'lg' }) {
+  const h = size === 'sm' ? 'h-24' : size === 'md' ? 'h-40' : 'h-56'
+  return (
+    <div className={cn('glass-inset relative w-full overflow-hidden rounded-xl p-2', h, className)}>
+      <BikeRender category={category} paint={paint} finish={finish} className="h-full" />
     </div>
   )
 }

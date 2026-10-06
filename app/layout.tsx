@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import { Barlow, Barlow_Condensed } from 'next/font/google'
+import { Inter, Lilita_One } from 'next/font/google'
 import './globals.css'
 
-const barlow = Barlow({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-barlow',
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-inter',
   display: 'swap',
 })
 
-const barlowCondensed = Barlow_Condensed({
+const lilita = Lilita_One({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-barlow-condensed',
+  weight: '400',
+  variable: '--font-lilita',
   display: 'swap',
 })
 
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0f1419',
+  themeColor: '#0b2d7a',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
@@ -48,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`bg-background ${barlow.variable} ${barlowCondensed.variable}`}>
+    <html lang="en" className={`bg-background ${inter.variable} ${lilita.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   )
