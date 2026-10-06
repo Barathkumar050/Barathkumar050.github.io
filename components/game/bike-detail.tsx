@@ -5,6 +5,7 @@ import { useGame } from '@/lib/game/store'
 import { fairPrice } from '@/lib/game/sim/bike'
 import { formatMoney, formatNumber } from '@/lib/game/sim/tick'
 import { CATEGORY_MAP } from '@/lib/game/data/world'
+import { bikeToSpec } from '@/lib/game/spec'
 import { GButton, Modal, Pill, Slider, Stat, StatBar } from './ui'
 import { BikeSprite } from './bike-sprite'
 import { sfx } from '@/lib/game/audio'
@@ -30,7 +31,7 @@ export function BikeDetailModal({ bikeId, onClose }: { bikeId: string | null; on
   return (
     <Modal open onClose={onClose} title={bike.name}>
       <div className="flex flex-col gap-4">
-        <BikeSprite category={bike.category} paint={bike.paint} accent={bike.accent} finish={bike.finish} size="md" />
+        <BikeSprite category={bike.category} paint={bike.paint} accent={bike.accent} finish={bike.finish} spec={bikeToSpec(bike, engine)} size="md" />
         <div className="flex flex-wrap items-center gap-2">
           <Pill tone="primary">{CATEGORY_MAP[bike.category].name}</Pill>
           <Pill>{engine?.name}</Pill>

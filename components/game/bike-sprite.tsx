@@ -2,8 +2,10 @@
 
 import { CATEGORY_MAP } from '@/lib/game/data/world'
 import type { BikeCategory, Finish } from '@/lib/game/types'
+import type { BikeSpec } from '@/lib/game/spec'
 import { cn } from '@/lib/utils'
 import { motion } from 'motion/react'
+import { Bike2D } from './design/bike-2d'
 
 /**
  * The bike renders are pre-rendered with red bodywork and neutral grey/chrome/black mechanicals.
@@ -46,6 +48,8 @@ export function BikeRender({
   category,
   paint,
   finish = 'gloss',
+  spec,
+  stage,
   className,
   animateKey,
   shadow = true,
@@ -53,10 +57,28 @@ export function BikeRender({
   category: BikeCategory
   paint: string
   finish?: Finish
+  /** When provided, draws the exact parts of this bike instead of the generic category artwork. */
+  spec?: BikeSpec
+  stage?: number
   className?: string
   animateKey?: string | number
   shadow?: boolean
 }) {
+  if (spec) {
+    return (
+      <div className={cn('relative flex w-full items-center justify-center', className)}>
+        <motion.div
+          key={animateKey ?? spec.category}
+          initial={{ opacity: 0, x: 48, scale: 0.96 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 26 }}
+          className="relative h-full w-full"
+        >
+          <Bike2D spec={spec} stage={stage} animate={false} />
+        </motion.div>
+      </div>
+    )
+  }
   return (
     <div className={cn('relative flex w-full items-center justify-center', className)}>
       {shadow && <span aria-hidden="true" className="absolute bottom-[6%] left-1/2 h-[10%] w-[78%] -translate-x-1/2 rounded-[100%] bg-black/45 blur-md" />}
@@ -76,11 +98,11 @@ export function BikeRender({
 }
 
 /** Compact framed render used in lists and cards. */
-export function BikeSprite({ category, paint, finish = 'gloss', className, size = 'md' }: { category: BikeCategory; paint: string; accent?: string; finish?: Finish; className?: string; size?: 'sm' | 'md' | 'lg' }) {
+export function BikeSprite({ category, paint, finish = 'gloss', spec, className, size = 'md' }: { category: BikeCategory; paint: string; accent?: string; finish?: Finish; spec?: BikeSpec; className?: string; size?: 'sm' | 'md' | 'lg' }) {
   const h = size === 'sm' ? 'h-24' : size === 'md' ? 'h-40' : 'h-56'
   return (
     <div className={cn('glass-inset relative w-full overflow-hidden rounded-xl p-2', h, className)}>
-      <BikeRender category={category} paint={paint} finish={finish} className="h-full" />
+      <BikeRender category={category} paint={paint} finish={finish} spec={spec} className="h-full" />
     </div>
   )
 }

@@ -202,9 +202,6 @@ export function BikeDesigner({ baseId, mode, onClose }: { baseId?: string; mode?
 
         <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3">
           <DesignerStage
-            category={draft.category}
-            paint={draft.paint}
-            finish={draft.finish}
             stats={stats}
             swapKey={swapKey}
             buildStage={reached}

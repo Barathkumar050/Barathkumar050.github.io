@@ -4,8 +4,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 import { AnimatePresence, motion } from 'motion/react'
 import { Box, Image as ImageIcon } from 'lucide-react'
-import { BikeRender } from '../bike-sprite'
-import type { BikeCategory, BikeStats, Finish } from '@/lib/game/types'
+import { Bike2D } from './bike-2d'
+import type { BikeStats } from '@/lib/game/types'
 import type { BikeSpec } from '@/lib/game/spec'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/game/audio'
@@ -22,9 +22,6 @@ type Bike3DSpec = BikeSpec
  * part-swap bounce animation, a 2D/3D toggle and floating stat deltas.
  */
 export function DesignerStage({
-  category,
-  paint,
-  finish,
   spec3d,
   stats,
   swapKey,
@@ -34,9 +31,6 @@ export function DesignerStage({
   overlayBottom,
   className,
 }: {
-  category: BikeCategory
-  paint: string
-  finish: Finish
   spec3d: Bike3DSpec
   stats: BikeStats
   swapKey: string
@@ -92,24 +86,22 @@ export function DesignerStage({
 
       <div className={cn('relative flex min-h-0 flex-1 items-center justify-center', view === '3d' ? 'p-0' : 'px-6 pt-14 pb-12')}>
         {view === '3d' ? (
-          <>
-            <Bike3D className="h-full w-full" spec={spec3d} stage={buildStage} swapKey={swapKey} />
-            {stageLabel && (
-              <div className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-black/35 px-3 py-1 text-[11px] uppercase tracking-widest text-foreground/80 backdrop-blur">
-                Building: {stageLabel}
-              </div>
-            )}
-          </>
+          <Bike3D className="h-full w-full" spec={spec3d} stage={buildStage} swapKey={swapKey} />
         ) : (
           <motion.div
             key={bounce}
-            initial={bounce === 0 ? false : { y: -22, scale: 0.97 }}
+            initial={bounce === 0 ? false : { y: -10, scale: 0.985 }}
             animate={{ y: 0, scale: 1 }}
             transition={{ type: 'spring', stiffness: 420, damping: 18, mass: 0.9 }}
             className="flex h-full w-full items-center justify-center"
           >
-            <BikeRender category={category} paint={paint} finish={finish} className="h-full" />
+            <Bike2D spec={spec3d} stage={buildStage} swapKey={swapKey} className="drop-shadow-[0_18px_24px_rgba(0,0,0,0.45)]" />
           </motion.div>
+        )}
+        {stageLabel && (
+          <div className="pointer-events-none absolute right-3 bottom-3 rounded-full bg-black/35 px-3 py-1 text-[11px] uppercase tracking-widest text-foreground/80 backdrop-blur">
+            Building: {stageLabel}
+          </div>
         )}
         <div className="pointer-events-none absolute top-14 left-3 flex flex-col gap-1">
           <DeltaBadges stats={stats} />

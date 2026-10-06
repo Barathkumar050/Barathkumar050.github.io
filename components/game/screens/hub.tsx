@@ -4,6 +4,7 @@ import { useGame, type Screen } from '@/lib/game/store'
 import { formatMoney, monthlySalaries } from '@/lib/game/sim/tick'
 import { COMPANY_LEVELS } from '@/lib/game/data/world'
 import { CATEGORY_MAP } from '@/lib/game/data/world'
+import { bikeToSpec } from '@/lib/game/spec'
 import { BikeRender } from '../bike-sprite'
 import { CompanyLogo, Pill } from '../ui'
 import { motion } from 'motion/react'
@@ -55,7 +56,7 @@ export function Hub() {
         <div className="relative my-2 flex flex-1 items-center justify-center">
           {flagship ? (
             <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 24 }} className="w-full max-w-md">
-              <BikeRender category={flagship.category} paint={flagship.paint} finish={flagship.finish} className="h-40 sm:h-48" />
+              <BikeRender category={flagship.category} paint={flagship.paint} finish={flagship.finish} spec={bikeToSpec(flagship, game.engines.find((e) => e.id === flagship.engineId))} animateKey={flagship.id} className="h-40 sm:h-48" />
             </motion.div>
           ) : (
             <motion.button type="button" onClick={() => setDesignTarget({ kind: 'engine' })} whileTap={{ scale: 0.97 }} className="dashed-stage flex h-40 w-full max-w-md flex-col items-center justify-center gap-2 rounded-2xl text-center">

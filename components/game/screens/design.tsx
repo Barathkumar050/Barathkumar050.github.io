@@ -5,6 +5,7 @@ import { useGame } from '@/lib/game/store'
 import { formatMoney } from '@/lib/game/sim/tick'
 import { layoutLabel } from '@/lib/game/sim/engine'
 import { COMPANY_LEVELS, CATEGORY_MAP } from '@/lib/game/data/world'
+import { bikeToSpec } from '@/lib/game/spec'
 import { Empty, GButton, Panel, Pill, SectionTitle, Segmented } from '../ui'
 import { BikeSprite } from '../bike-sprite'
 import { EngineDesigner } from '../design/engine-designer'
@@ -56,7 +57,7 @@ export function DesignScreen() {
               {activeBikes.map((b) => (
                 <li key={b.id}>
                   <button type="button" onClick={() => setDetail(b.id)} className="flex w-full flex-col gap-2 glass rounded-2xl p-3 text-left transition-colors hover:border-muted-foreground/40">
-                    <BikeSprite category={b.category} paint={b.paint} accent={b.accent} finish={b.finish} size="sm" />
+                    <BikeSprite category={b.category} paint={b.paint} accent={b.accent} finish={b.finish} spec={bikeToSpec(b, game.engines.find((e) => e.id === b.engineId))} size="sm" />
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex min-w-0 flex-col">
                         <span className="truncate font-heading text-lg font-bold uppercase leading-tight">{b.name}</span>

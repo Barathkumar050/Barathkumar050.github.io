@@ -8,6 +8,7 @@ import { Store } from 'lucide-react'
 import { CATEGORIES, CATEGORY_MAP, REGIONS, interpolateCurve } from '@/lib/game/data/world'
 import { categoryBenchmark } from '@/lib/game/sim/review'
 import type { RegionId } from '@/lib/game/types'
+import { bikeToSpec } from '@/lib/game/spec'
 import { Empty, GButton, Modal, Panel, Pill, SectionTitle, Segmented, Slider, Stat, StatBar } from '../ui'
 import { BikeDetailModal } from '../bike-detail'
 import { BikeSprite } from '../bike-sprite'
@@ -64,7 +65,7 @@ export function MarketScreen() {
                     <button type="button" onClick={() => setDetail(b.id)} className="flex w-full flex-col gap-2 glass rounded-2xl p-3 text-left hover:border-muted-foreground/40">
                       <div className="flex gap-3">
                         <div className="w-28 shrink-0">
-                          <BikeSprite category={b.category} paint={b.paint} accent={b.accent} finish={b.finish} size="sm" />
+                          <BikeSprite category={b.category} paint={b.paint} accent={b.accent} finish={b.finish} spec={bikeToSpec(b, game.engines.find((e) => e.id === b.engineId))} size="sm" />
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col gap-1">
                           <span className="truncate font-heading text-lg font-bold uppercase leading-tight">{b.name}</span>

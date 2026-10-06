@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { useGame } from '@/lib/game/store'
 import type { BikeDesign, Review } from '@/lib/game/types'
 import { CATEGORY_MAP } from '@/lib/game/data/world'
+import { bikeToSpec } from '@/lib/game/spec'
 import { Empty, GButton, Segmented } from '../ui'
 import { BikeRender } from '../bike-sprite'
 import { AnimatePresence, motion } from 'motion/react'
@@ -138,7 +139,7 @@ export function ReviewsScreen() {
             <span className="text-lg font-semibold">{bike.name}</span>
             <span className="text-xs text-muted-foreground">{CATEGORY_MAP[bike.category].name} · {bike.launchedYear}</span>
           </div>
-          <BikeRender category={bike.category} paint={bike.paint} finish={bike.finish} className="h-36" />
+              <BikeRender category={bike.category} paint={bike.paint} finish={bike.finish} spec={bikeToSpec(bike, game.engines.find((e) => e.id === bike.engineId))} animateKey={bike.id} className="h-36" />
           <ul className="flex flex-col gap-1.5 text-[13px]">
             {(
               [
