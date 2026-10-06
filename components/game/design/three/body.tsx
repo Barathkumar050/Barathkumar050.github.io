@@ -217,10 +217,10 @@ export function Controls({ spec, mats, geo }: { spec: BikeSpec; mats: Mats; geo:
           {/* mirrors */}
           {c !== 'offroad' && c !== 'sport' && (
             <group>
-              <Bar from={[end[0] + 0.01, end[1], end[2] + s * 0.03]} to={[end[0] - 0.02, end[1] + 0.14, end[2] + s * 0.07]} r={0.006} material={mats.chrome} />
-              <mesh material={mats.black} position={[end[0] - 0.02, end[1] + 0.16, end[2] + s * 0.07]} rotation={[0, 0.4, 0]}>
-                <cylinderGeometry args={[0.04, 0.04, 0.012, 24]} />
-              </mesh>
+  {/* stalk leans out and forward; the head is a thin slab facing the rider, toed out slightly */}
+  <Bar from={[end[0] + 0.01, end[1], end[2] + s * 0.02]} to={[end[0] + 0.03, end[1] + 0.1, end[2] + s * 0.11]} r={0.006} material={c === 'cruiser' ? mats.chrome : mats.black} />
+  <Blob size={[0.014, 0.055, 0.085]} radius={0.006} material={mats.black} position={[end[0] + 0.03, end[1] + 0.12, end[2] + s * 0.13]} rotation={[0, s * 0.25, -0.1]} />
+  <Blob size={[0.004, 0.045, 0.075]} radius={0.004} material={mats.chrome} position={[end[0] + 0.022, end[1] + 0.12, end[2] + s * 0.132]} rotation={[0, s * 0.25, -0.1]} />
             </group>
           )}
         </group>
@@ -290,6 +290,26 @@ export function Fairing({ spec, mats, geo }: { spec: BikeSpec; mats: Mats; geo: 
   const touring = f === 'touring'
   const halfW = touring ? 0.3 : 0.26
   const yc = cy + 0.06
+  // forward edge of the side panels follows the front tyre with clearance, so the bodywork never reads as covering the wheel
+  const R = geo.rf + geo.tyreF + 0.06
+  const edge = (y: number) => geo.fx - Math.sqrt(Math.max(0.01, R * R - (y - geo.rf) ** 2))
+  const upper: [number, number][] = [
+    [edge(hy - 0.12), hy - 0.12 - yc],
+    [edge(hy - 0.26), hy - 0.26 - yc],
+    [edge(yc), 0],
+    [px - 0.02, 0],
+    [px - 0.04, py + 0.08 - yc],
+    [cx, hy - 0.2 - yc],
+  ]
+  const lower: [number, number][] = [
+    [edge(yc), 0],
+    [edge(yc - 0.1), -0.1],
+    [edge(cy - 0.14) + 0.04, cy - 0.14 - yc],
+    [cx - 0.02, cy - 0.18 - yc],
+    [px - 0.02, cy - 0.08 - yc],
+    [px - 0.02, 0],
+  ]
+  const ix = edge(yc - 0.05) + 0.02
   return (
     <group>
       {/* nose: a lathed teardrop pointing forward, squashed in height and widened */}
@@ -306,17 +326,18 @@ export function Fairing({ spec, mats, geo }: { spec: BikeSpec; mats: Mats; geo: 
         <group key={s} position={[0, yc, s * (halfW + 0.03)]} rotation={[0, -s * 0.08, 0]}>
           {/* upper panel leans in under the tank; both hinge on the crease line at y = yc */}
           <group rotation={[-s * 0.38, 0, 0]}>
-            <Panel outline={[[hx - 0.06, hy - 0.16 - yc], [hx + 0.08, hy - 0.28 - yc], [hx + 0.12, 0], [px - 0.02, 0], [px - 0.05, py + 0.1 - yc], [cx + 0.02, hy - 0.2 - yc]]} depth={0.02} material={mats.body} bevel={0.012} />
+            <Panel outline={upper} depth={0.02} material={mats.body} bevel={0.012} />
           </group>
           <group rotation={[s * 0.1, 0, 0]}>
-            <Panel outline={[[hx + 0.12, 0], [hx + 0.06, -0.12], [cx + 0.26, cy - 0.12 - yc], [cx + 0.2, cy - 0.25 - yc], [cx - 0.08, cy - 0.29 - yc], [px - 0.04, cy - 0.2 - yc], [px - 0.02, 0]]} depth={0.02} material={mats.body} bevel={0.012} />
+            {/* lower cowl carries the accent colour so the flank reads as two pieces, as on a real fairing kit */}
+            <Panel outline={lower} depth={0.02} material={mats.trim} bevel={0.012} />
             {/* ram-air intake */}
-            <Panel outline={[[hx + 0.02, -0.02], [hx + 0.1, -0.05], [hx + 0.07, -0.11], [hx - 0.01, -0.08]]} depth={0.012} material={mats.black} bevel={0.004} position={[0, 0, 0.012]} />
+            <Panel outline={[[ix, -0.02], [ix + 0.08, -0.04], [ix + 0.06, -0.1], [ix - 0.02, -0.08]]} depth={0.012} material={mats.black} bevel={0.004} position={[0, 0, 0.012]} />
           </group>
         </group>
       ))}
       {/* belly pan */}
-      <Blob size={[0.56, 0.05, halfW * 2 - 0.08]} radius={0.02} material={mats.body} position={[cx + 0.06, cy - 0.26, 0]} />
+      <Blob size={[0.5, 0.04, halfW * 2 - 0.1]} radius={0.02} material={mats.trim} position={[cx + 0.04, cy - 0.19, 0]} />
       {f === 'winglets' &&
         [1, -1].map((s) => (
           <group key={s} position={[hx + 0.16, hy - 0.22, s * 0.2]}>
