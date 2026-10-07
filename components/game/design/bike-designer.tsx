@@ -250,7 +250,7 @@ export function BikeDesigner({ baseId, mode, onClose }: { baseId?: string; mode?
               {section === 'exhaust' ? (
                 <EngineExhaustStage layout={engine.layout} exhaust={draft.exhaust} electric={isEv} />
               ) : (
-                <BikeStage category={draft.category} stage={renderStage} paint={draft.paint} finish={draft.finish} stands={renderStage !== 'painted'} swapKey={swapKey} label={section === 'engine' ? catDef.name : undefined} />
+                <BikeStage category={draft.category} stage={renderStage} paint={draft.paint} finish={draft.finish} stands={renderStage !== 'painted'} swapKey={swapKey} label={section === 'engine' ? catDef.name : section === 'production' ? `${name}` : undefined} />
               )}
             </motion.div>
           </AnimatePresence>

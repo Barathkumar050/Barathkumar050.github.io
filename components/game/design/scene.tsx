@@ -90,7 +90,7 @@ export function BikeStage({
   return (
     <div className={cn('relative flex h-full w-full items-end justify-center', className)}>
       {label && (
-        <span aria-hidden="true" className="font-display pointer-events-none absolute top-[14%] left-1/2 -translate-x-1/2 text-[clamp(2rem,6vw,4.5rem)] whitespace-nowrap uppercase tracking-wide text-white/90 drop-shadow-[0_6px_18px_rgba(0,0,0,0.55)]">
+        <span aria-hidden="true" className="font-display pointer-events-none absolute bottom-[38%] left-1/2 -translate-x-1/2 text-[clamp(2rem,7vw,5rem)] whitespace-nowrap uppercase text-white/80 drop-shadow-[0_6px_18px_rgba(0,0,0,0.5)]">
           {label}
         </span>
       )}
