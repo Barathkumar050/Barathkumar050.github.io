@@ -64,9 +64,6 @@ export function SettingsScreen() {
         <p className="text-xs leading-relaxed text-muted-foreground">
           Bike Company Tycoon. A single-player motorcycle manufacturing simulation spanning 1960 to 2040. All data stays on this device.
         </p>
-        <a href="/gdd" target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs text-foreground underline underline-offset-4 hover:text-gold">
-          Open the Game Design Document
-        </a>
       </Panel>
 
       <Modal open={confirmQuit} onClose={() => setConfirmQuit(false)} title="Quit to menu?">
