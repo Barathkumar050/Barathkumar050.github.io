@@ -1,0 +1,66 @@
+/* The GDD is a printed document, not a game screen: engineering-paper palette,
+   blueprint-blue primary, the game's money-green as the single accent. */
+.gdd {
+  color-scheme: light;
+  --background: #f7f8f5;
+  --foreground: #14213d;
+  --card: #ffffff;
+  --card-foreground: #14213d;
+  --popover: #ffffff;
+  --popover-foreground: #14213d;
+  --primary: #0b2d7a;
+  --primary-foreground: #ffffff;
+  --secondary: #e6e9e2;
+  --secondary-foreground: #14213d;
+  --muted: #eceee8;
+  --muted-foreground: #5a6473;
+  --accent: #1f8a3a;
+  --accent-foreground: #ffffff;
+  --warning: #b7791f;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #d6dad0;
+  --input: #d6dad0;
+  --ring: #0b2d7a;
+}
+
+.gdd .glass,
+.gdd .glass-inset {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+  .gdd {
+    background: #fff;
+  }
+  .gdd-no-print {
+    display: none !important;
+  }
+  .gdd-section {
+    break-before: page;
+  }
+  .gdd-section:first-of-type,
+  .gdd-cover + .gdd-section {
+    break-before: auto;
+  }
+  .gdd-sub,
+  table,
+  figure,
+  article,
+  aside {
+    break-inside: avoid;
+  }
+  a[href^='#']::after {
+    content: '';
+  }
+  .gdd img {
+    max-height: 70mm;
+  }
+}
