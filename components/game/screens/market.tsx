@@ -133,22 +133,32 @@ export function MarketScreen() {
 
       {tab === 'rivals' && (
         <>
-          <Panel title="Market share">
-            <div className="h-44">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={[{ name: game.company.name, share: (last?.marketShare ?? 0) * 100, color: game.company.logoColor }, ...game.competitors.filter((c) => c.alive).map((c) => ({ name: c.name, share: c.marketShare * 100, color: c.color }))].sort((a, b) => b.share - a.share)} layout="vertical" margin={{ left: 0, right: 16, top: 0, bottom: 0 }}>
-                  <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 11, fill: 'var(--foreground)' }} axisLine={false} tickLine={false} />
-                  <Tooltip cursor={{ fill: 'transparent' }} contentStyle={{ background: 'var(--popover)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12 }} formatter={(v) => `${Number(v).toFixed(1)}%`} />
-                  <Bar dataKey="share" radius={4}>
-                    {[{ color: game.company.logoColor }, ...game.competitors.filter((c) => c.alive)].map((c, i) => (
-                      <Cell key={i} fill={c.color} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </Panel>
+            <Panel title="Market share">
+              {(() => {
+                const rows = [{ name: game.company.name, share: (last?.marketShare ?? 0) * 100, color: game.company.logoColor }, ...game.competitors.filter((c) => c.alive).map((c) => ({ name: c.name, share: c.marketShare * 100, color: c.color }))]
+                  .sort((a, b) => b.share - a.share)
+                  .slice(0, 12)
+                if (rows.every((r) => r.share <= 0)) {
+                  return <p className="py-6 text-center text-sm text-muted-foreground">Share figures arrive after the first month of trading.</p>
+                }
+                return (
+                  <div style={{ height: rows.length * 26 + 8 }}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={rows} layout="vertical" margin={{ left: 0, right: 16, top: 0, bottom: 0 }} barCategoryGap={4}>
+                        <XAxis type="number" hide />
+                        <YAxis type="category" dataKey="name" width={120} interval={0} tick={{ fontSize: 11, fill: 'var(--foreground)' }} axisLine={false} tickLine={false} />
+                        <Tooltip cursor={{ fill: 'transparent' }} contentStyle={{ background: 'var(--popover)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12 }} formatter={(v) => `${Number(v).toFixed(1)}%`} />
+                        <Bar dataKey="share" radius={4}>
+                          {rows.map((r) => (
+                            <Cell key={r.name} fill={r.color} />
+                          ))}
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                )
+              })()}
+            </Panel>
           <ul className="flex flex-col gap-2">
             {game.competitors.map((c) => (
               <li key={c.id} className={`glass rounded-2xl p-3 ${c.alive ? '' : 'opacity-50'}`}>
