@@ -25,6 +25,14 @@ find "$DEST" \( -name "*.html" -o -name "*.js" -o -name "*.css" -o -name "*.txt"
 find "$DEST/_next/static/chunks" -name "*.css" -print0 \
   | xargs -0 sed -i -E 's#url\(\./(art|parts|bikes|icons)#url(../../../\1#g'
 
+# Chromium (Chrome, Edge, Brave) gives every file:// document the opaque origin
+# "null", so a <script crossorigin> is fetched in CORS mode and blocked. The app
+# bundles carry that attribute, which left the page stuck on the loading screen.
+# Drop it from the tags and from the matching flight-payload entries so React
+# does not re-inject the scripts in CORS mode.
+find "$DEST" -name "*.html" -print0 \
+  | xargs -0 sed -i -E 's# crossorigin=""##g; s#crossOrigin\\":\\"\\"#crossOrigin\\":\\"$undefined\\"#g'
+
 # Next's client bootstrap derives the asset base from document.currentScript.src
 # and asserts it contains "/_next/". The resolved src is absolute, so this one
 # literal must stay root-form; it then yields a correct absolute base under file://.
