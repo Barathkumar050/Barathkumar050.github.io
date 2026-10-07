@@ -55,7 +55,7 @@ export function Hint({ text }: { text: string }) {
 /* ---------- Buttons ---------- */
 
 type GButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'ev' | 'cta' | 'light' | 'dark'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'ev'
   size?: 'sm' | 'md' | 'lg'
   block?: boolean
   silent?: boolean
@@ -81,9 +81,6 @@ export function GButton({ className, variant = 'primary', size = 'md', block, si
         variant === 'ghost' && 'bg-transparent text-foreground hover:bg-white/10',
         variant === 'danger' && 'bg-destructive/20 text-destructive border border-destructive/40 hover:bg-destructive/30',
         variant === 'ev' && 'money-fill text-foreground hover:brightness-105',
-        variant === 'cta' && 'cta-fill rounded-lg font-heading font-bold uppercase tracking-wide text-foreground hover:brightness-110',
-        variant === 'light' && 'light-fill rounded-lg font-heading font-bold uppercase tracking-wide text-[#0b2d7a] hover:brightness-95',
-        variant === 'dark' && 'panel-dark rounded-lg font-heading font-bold uppercase tracking-wide text-foreground hover:bg-white/10',
         block && 'w-full',
         className,
       )}

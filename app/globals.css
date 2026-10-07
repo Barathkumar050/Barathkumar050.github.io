@@ -36,7 +36,6 @@
   --color-gold: var(--gold);
   --color-navy: var(--navy);
   --color-warning: var(--warning);
-  --color-cta: var(--cta);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -74,7 +73,6 @@
   --money: #3ccb4f;
   --gold: #ffd43b;
   --warning: #ffd43b;
-  --cta: #1a8ef0;
   --destructive: #ff5c5c;
   --destructive-foreground: #ffffff;
   --border: rgba(255, 255, 255, 0.18);
@@ -221,31 +219,6 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 2px 6px rgba(20, 120, 40, 0.45);
-}
-
-/* CCT's bright blue primary action button (CONTINUE / START CREATION) */
-@utility cta-fill {
-  background: linear-gradient(180deg, #3aa3ff 0%, #1a8ef0 55%, #1177d6 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 6px 18px rgba(20, 110, 220, 0.45);
-}
-
-/* Dark translucent panel used over scene backgrounds (specs, option cards) */
-@utility panel-dark {
-  background: linear-gradient(180deg, rgba(10, 22, 48, 0.78) 0%, rgba(8, 18, 40, 0.7) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-/* Light button sitting on dark panels (CCT's white "SPECIFICATIONS"/"CREATE ENGINE" buttons) */
-@utility light-fill {
-  background: linear-gradient(180deg, #ffffff 0%, #e6ebf2 100%);
-  box-shadow:
-    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
-    0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 @utility gold-fill {

@@ -5,6 +5,7 @@ import type { BikeCategory, Finish } from '@/lib/game/types'
 import type { BikeSpec } from '@/lib/game/spec'
 import { cn } from '@/lib/utils'
 import { motion } from 'motion/react'
+import { Bike2D } from './design/bike-2d'
 
 /**
  * The bike renders are pre-rendered with red bodywork and neutral grey/chrome/black mechanicals.
@@ -63,21 +64,33 @@ export function BikeRender({
   animateKey?: string | number
   shadow?: boolean
 }) {
-  // Build-stage previews use the pre-rendered chassis / primer plates; the finished bike is the painted render.
-  const src = spec && stage !== undefined && stage < 6 ? `/bikes/stages/${category}-chassis.webp` : spec && stage !== undefined && stage < 8 ? `/bikes/stages/${category}-primer.webp` : bikeImage(category)
-  const painted = src === bikeImage(category)
+  if (spec) {
+    return (
+      <div className={cn('relative flex w-full items-center justify-center', className)}>
+        <motion.div
+          key={animateKey ?? spec.category}
+          initial={{ opacity: 0, x: 48, scale: 0.96 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 26 }}
+          className="relative h-full w-full"
+        >
+          <Bike2D spec={spec} stage={stage} animate={false} />
+        </motion.div>
+      </div>
+    )
+  }
   return (
     <div className={cn('relative flex w-full items-center justify-center', className)}>
       {shadow && <span aria-hidden="true" className="absolute bottom-[6%] left-1/2 h-[10%] w-[78%] -translate-x-1/2 rounded-[100%] bg-black/45 blur-md" />}
       <motion.img
-        key={`${animateKey ?? category}-${src}`}
-        src={src}
+        key={animateKey ?? category}
+        src={bikeImage(category)}
         alt={`${CATEGORY_MAP[category].name} motorcycle`}
         draggable={false}
         initial={{ opacity: 0, x: 48, scale: 0.96 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
         transition={{ type: 'spring', stiffness: 220, damping: 26 }}
-        style={painted ? { filter: paintFilter(paint, finish) } : undefined}
+        style={{ filter: paintFilter(paint, finish) }}
         className="relative max-h-full max-w-full object-contain"
       />
     </div>
