@@ -18,7 +18,9 @@ import {
 import { TECH_MAP } from './data/tech'
 import { COMPANY_LEVELS, REGIONS } from './data/world'
 import { RACE_SERIES } from './data/achievements'
-import { clamp } from './sim/engine'
+import { calcEngineStats, clamp } from './sim/engine'
+import { calcBikeStats, fairPrice } from './sim/bike'
+import { AD_BONUS_GOLD, SHOP_ITEMS, STARTING_GOLD, type EnginePreset } from './data/shop'
 
 export type Screen =
   | 'home'
@@ -35,6 +37,7 @@ export type Screen =
   | 'news'
   | 'achievements'
   | 'settings'
+  | 'shop'
 
 export type Speed = 0 | 1 | 2 | 3
 
@@ -82,7 +85,12 @@ function writeJSON(key: string, value: unknown) {
 function migrateSave(game: GameState): GameState {
   if (!game.offices) game.offices = { rnd: 1, manufacturing: 1 }
   for (const b of game.bikes) if (!b.exhaust) b.exhaust = 'stock'
+  if (!game.shop) game.shop = { gold: STARTING_GOLD, owned: [], adsFree: false, lastBonusMonth: 0 }
   return game
+}
+
+export function shopOf(game: GameState) {
+  return game.shop ?? { gold: STARTING_GOLD, owned: [], adsFree: false, lastBonusMonth: 0 }
 }
 
 export function listSaves(): SaveMeta[] {
@@ -155,6 +163,8 @@ interface Store {
   resolveEvent: (effectId: string) => void
   advanceTutorial: () => void
   dismissTutorial: () => void
+  buyShopItem: (id: string) => string | null
+  claimAdBonus: () => string | null
 }
 
 function update(set: (fn: (s: Store) => Partial<Store>) => void, mutate: (g: GameState) => string | null | void): string | null {
@@ -441,6 +451,80 @@ export const useGame = create<Store>((set, get) => ({
   dismissTutorial: () =>
     update(set, (g) => {
       g.tutorialStep = 99
+    }),
+  buyShopItem: (id) =>
+    update(set, (g) => {
+      const item = SHOP_ITEMS.find((i) => i.id === id)
+      if (!item) return 'Unknown item'
+      const shop = shopOf(g)
+      if (item.once && shop.owned.includes(id)) return 'Already owned'
+      if (item.gold && shop.gold < item.gold) return `Need ${item.gold} gold`
+      if (item.gold) shop.gold -= item.gold
+      const ctx = { unlockedTech: g.unlockedTech, philosophy: g.company.philosophy, engineers: g.staff.engineers, engineerSkill: g.staff.engineerSkill, designers: g.staff.designers, designerSkill: g.staff.designerSkill }
+      const readyEngine = (preset: EnginePreset): EngineDesign => {
+        const base = { ...preset, id: uid(), createdYear: g.year, status: 'ready' as const, devMonthsLeft: 0 }
+        const stats = calcEngineStats(base, ctx)
+        stats.reliability = Math.max(stats.reliability, 80)
+        return { ...base, stats }
+      }
+      const p = item.payload
+      switch (p.type) {
+        case 'engine': {
+          g.engines.push(readyEngine(p.engine))
+          g.lifetime.enginesCreated++
+          pushNews(g, `${item.name} delivered to the workshop, fully developed.`, 'good')
+          break
+        }
+        case 'bike': {
+          const lvl = COMPANY_LEVELS[g.company.level - 1]
+          const active = g.bikes.filter((x) => x.status !== 'retired').length
+          if (active >= lvl.slots) {
+            if (item.gold) shop.gold += item.gold
+            return `Model limit reached (${lvl.slots}). Retire a model first.`
+          }
+          const engine = readyEngine(p.engine)
+          g.engines.push(engine)
+          const draft: BikeDesign = { ...p.bike, id: uid(), engineId: engine.id, status: 'ready', devMonthsLeft: 0, launchedYear: g.year, price: 0, unitsSold: 0, revenue: 0, inventory: 0, review: null, lastMonthSales: 0, recallCount: 0, stats: null as unknown as BikeDesign['stats'] }
+          const stats = calcBikeStats(draft, engine, ctx)
+          stats.overall = Math.max(stats.overall, 72)
+          stats.reliability = Math.max(stats.reliability, 78)
+          draft.stats = stats
+          draft.price = fairPrice(p.category, stats.overall, g.year)
+          g.bikes.push(draft)
+          g.lifetime.modelsCreated++
+          g.lifetime.enginesCreated++
+          pushNews(g, `${item.name} joins the range as the ${draft.name}. Ready for production.`, 'good')
+          break
+        }
+        case 'tech':
+          for (const t of p.techs) if (!g.unlockedTech.includes(t)) g.unlockedTech.push(t)
+          pushNews(g, `${item.name}: ${p.techs.length} technologies unlocked instantly.`, 'good')
+          break
+        case 'cash':
+          g.cash += p.amount
+          break
+        case 'rp':
+          g.researchPoints += p.amount
+          break
+        case 'adsFree':
+          shop.adsFree = true
+          break
+        case 'gold':
+          shop.gold += p.amount
+          break
+      }
+      if (item.once) shop.owned.push(id)
+      g.shop = shop
+    }),
+  claimAdBonus: () =>
+    update(set, (g) => {
+      const shop = shopOf(g)
+      const now = g.year * 12 + g.month
+      if (shop.lastBonusMonth === now) return 'Bonus already claimed this month. Advance time to earn another.'
+      shop.lastBonusMonth = now
+      shop.gold += AD_BONUS_GOLD
+      g.cash += Math.round(25_000 + g.company.level * 15_000)
+      g.shop = shop
     }),
 }))
 

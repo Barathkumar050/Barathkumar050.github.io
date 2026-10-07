@@ -11,7 +11,9 @@ import type {
 } from '../types'
 import { CATEGORIES, CATEGORY_MAP, COMPANY_LEVELS, REGIONS, interpolateCurve } from '../data/world'
 import { TECH_MAP } from '../data/tech'
-import { competitorBaseScore, competitorCategories, createCompetitors, makeCompetitorBike, seedFor } from '../data/competitors'
+import { competitorBaseScore, competitorCategories, createCompetitors, makeCompetitorBike, seedFor, COMPETITOR_SEEDS } from '../data/competitors'
+
+const COMPETITOR_FIELD_SCALE = 6 / COMPETITOR_SEEDS.length
 import { EVENTS } from '../data/events'
 import { ACHIEVEMENTS, RACE_SERIES } from '../data/achievements'
 import { manufacturingCapacityMult, manufacturingCostMult, manufacturingDefectMult, officeUpkeep, rndResearchMult } from '../data/offices'
@@ -104,6 +106,7 @@ export function createNewGame(opts: {
     lastSalesByRegion: { na: 0, eu: 0, asia: 0, india: 0, latam: 0 },
     categoryShare: {},
     seenEvents: [],
+    shop: { gold: 60, owned: [], adsFree: false, lastBonusMonth: 0 },
   }
   // Home-region awareness head start.
   const home = homeRegion(opts.country)
@@ -330,7 +333,9 @@ export function tickMonth(input: GameState): GameState {
           const brand = 0.35 + c.reputation / 100 + 0.25
           const age = Math.max(0, s.year - cb.year)
           const freshness = clamp(1.1 - age * 0.04, 0.6, 1.1)
-          const attract = Math.exp((cb.score - 50) / 12) * priceFactor * brand * freshness
+          // The field was balanced around six rivals; scale each brand down so a 22-brand
+          // grid competes for the same slice of demand instead of burying the player.
+          const attract = Math.exp((cb.score - 50) / 12) * priceFactor * brand * freshness * COMPETITOR_FIELD_SCALE
           entrants.push({ owner: c.id, bikeId: cb.id, score: cb.score, price: cb.price, attract })
         }
       }

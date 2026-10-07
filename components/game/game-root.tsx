@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useGame } from '@/lib/game/store'
-import { setAudioEnabled } from '@/lib/game/audio'
+import { setAudioEnabled, setMusicEnabled, startMusic } from '@/lib/game/audio'
 import { MainMenu } from './screens/main-menu'
 import { GameShell } from './game-shell'
 
@@ -18,6 +18,25 @@ export function GameRoot() {
   useEffect(() => {
     setAudioEnabled(settings.sound)
   }, [settings.sound])
+
+  useEffect(() => {
+    setMusicEnabled(settings.music)
+  }, [settings.music])
+
+  // Browsers only allow audio after a gesture: the first tap anywhere starts the workshop radio.
+  useEffect(() => {
+    const kick = () => {
+      startMusic()
+      window.removeEventListener('pointerdown', kick)
+      window.removeEventListener('keydown', kick)
+    }
+    window.addEventListener('pointerdown', kick)
+    window.addEventListener('keydown', kick)
+    return () => {
+      window.removeEventListener('pointerdown', kick)
+      window.removeEventListener('keydown', kick)
+    }
+  }, [])
 
   useEffect(() => {
     document.documentElement.classList.toggle('reduced-motion', settings.reducedMotion)

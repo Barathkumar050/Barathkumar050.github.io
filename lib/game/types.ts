@@ -342,4 +342,15 @@ export interface GameState {
   categoryShare: Partial<Record<BikeCategory, number>>
   seenEvents: string[]
   dealers?: Record<RegionId, number>
+  shop?: ShopState
+}
+
+export interface ShopState {
+  /** Premium currency. */
+  gold: number
+  /** Ids of one-off shop items already bought. */
+  owned: string[]
+  adsFree: boolean
+  /** Absolute month index (year * 12 + month) of the last claimed ad bonus. */
+  lastBonusMonth: number
 }

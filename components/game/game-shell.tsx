@@ -1,14 +1,15 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { useGame, type Screen } from '@/lib/game/store'
+import { shopOf, useGame, type Screen } from '@/lib/game/store'
 import { dateLabel, formatMoney } from '@/lib/game/sim/tick'
 import { sfx } from '@/lib/game/audio'
 import { cn } from '@/lib/utils'
-import { BackButton, CashIcon, GButton, HudChip, Modal, RpIcon } from './ui'
+import { CashIcon, GButton, Modal, RpIcon } from './ui'
 import { AnimatedNumber } from './motion'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronsRight, FastForward, Pause, Play, Plus, X } from 'lucide-react'
+import { ArrowLeft, ChevronsRight, Crown, FastForward, Home, Pause, Play, ShoppingCart, Users, X } from 'lucide-react'
+import { ShopScreen } from './screens/shop'
 
 import { Hub } from './screens/hub'
 import { Dashboard } from './screens/dashboard'
@@ -43,6 +44,7 @@ const TITLES: Record<Screen, string> = {
   settings: 'Settings',
   rating: 'Rating',
   reviews: 'Reviews',
+  shop: 'Shop',
 }
 
 export function GameShell() {
@@ -59,6 +61,7 @@ export function GameShell() {
   const resolveEvent = useGame((s) => s.resolveEvent)
   const settings = useGame((s) => s.settings)
   const prevAchievements = useRef(game.achievements.length)
+  const shop = shopOf(game)
 
   useEffect(() => {
     if (speed === 0 || game.activeEvent) return
@@ -96,31 +99,57 @@ export function GameShell() {
 
   return (
     <div className="mx-auto flex h-dvh w-full max-w-[1400px] flex-col">
-      <header className="flex shrink-0 items-center justify-between gap-3 px-3 pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 sm:px-5">
+      <header className="flex shrink-0 items-center justify-between gap-2 px-3 pt-[calc(env(safe-area-inset-top)+0.5rem)] pb-2 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
-          {screen !== 'home' && <BackButton onClick={goBack} label={inDesigner ? 'Back to design studio' : 'Back to menu'} />}
-          <div className="flex min-w-0 flex-col leading-tight">
-            <span className="truncate text-[11px] font-medium tracking-wider text-foreground/60 uppercase">{screen !== 'home' && <span aria-hidden="true">‹ </span>}{eyebrow}</span>
+          {screen !== 'home' && (
+            <button type="button" aria-label={inDesigner ? 'Back to design studio' : 'Back to menu'} onClick={() => { sfx.tap(); goBack() }} className="light-fill flex size-11 shrink-0 items-center justify-center rounded-md text-[#0b2d7a]">
+              <ArrowLeft className="size-5" />
+            </button>
+          )}
+          <div className="hidden min-w-0 flex-col leading-tight sm:flex">
+            <span className="truncate text-[11px] font-medium tracking-wider text-foreground/60">{eyebrow}</span>
             <AnimatePresence mode="popLayout" initial={false}>
-              <motion.span key={title} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -8, opacity: 0 }} transition={{ duration: 0.2 }} className="font-display truncate text-2xl uppercase tracking-wide sm:text-[26px]">
+              <motion.span key={title} initial={{ y: 8, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -8, opacity: 0 }} transition={{ duration: 0.2 }} className="font-heading truncate text-[17px] font-bold uppercase tracking-wide">
                 {title}
               </motion.span>
             </AnimatePresence>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <HudChip onClick={() => setScreen('research')} ariaLabel={`${game.researchPoints} research points`}>
-            <RpIcon />
-            <AnimatedNumber value={game.researchPoints} />
-          </HudChip>
-          <HudChip onClick={() => setScreen('finance')} ariaLabel={`Cash ${formatMoney(game.cash)}`} className={cn(game.cash < 0 && 'text-destructive')}>
-            <CashIcon />
-            <AnimatedNumber value={game.cash} format={(v) => Math.round(v).toLocaleString('en-US').replace(/,/g, ' ')} />
-            <span className="ml-1 flex size-6 items-center justify-center rounded-md text-gold">
-              <Plus className="size-4" />
+        {/* CCT stat strip: reputation · fans · level · YEAR · month · cash · RP */}
+        <div className="flex min-w-0 items-stretch gap-1 overflow-x-auto scrollbar-none sm:gap-1.5">
+          <HudStat icon={<Crown className="size-3.5 text-gold" />} label="Reputation" onClick={() => setScreen('rating')}>
+            {Math.round(game.reputation)}%
+          </HudStat>
+          <HudStat icon={<Users className="size-3.5 text-[#ffb347]" />} label="Bikes sold" onClick={() => setScreen('market')}>
+            {compact(game.lifetime.unitsSold)}
+          </HudStat>
+          <HudStat label="Company level" onClick={() => setScreen('hq')}>
+            {game.company.level}
+          </HudStat>
+          <div className="relative flex shrink-0 flex-col items-center justify-center rounded-md bg-gradient-to-b from-white/20 to-white/5 px-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]">
+            <span className="font-heading text-[15px] font-bold tabular-nums leading-none">{game.year}</span>
+            <span className="pointer-events-none absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center justify-center rounded-full bg-cta p-0.5 shadow">
+              {speed === 0 ? <Pause className="size-2.5" /> : <Play className="size-2.5" />}
             </span>
-          </HudChip>
+          </div>
+          <HudStat label="Month">{MONTHS[game.month - 1] ?? game.month}</HudStat>
+          <HudStat icon={<CashIcon />} label={`Cash ${formatMoney(game.cash)}`} onClick={() => setScreen('finance')} className={cn(game.cash < 0 && 'text-destructive')}>
+            <AnimatedNumber value={game.cash} format={compact} />
+          </HudStat>
+          <HudStat icon={<RpIcon className="size-3.5" />} label={`${game.researchPoints} research points`} onClick={() => setScreen('research')}>
+            <AnimatedNumber value={game.researchPoints} />
+          </HudStat>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button type="button" aria-label="Shop" onClick={() => { sfx.tap(); setDesignTarget(null); setScreen('shop') }} className={cn('gold-fill relative flex size-11 items-center justify-center rounded-md text-[#3a2a00]', screen === 'shop' && 'ring-2 ring-white')}>
+            <ShoppingCart className="size-5" />
+            {shop.gold > 0 && <span className="absolute -top-1.5 -right-1.5 rounded-full bg-[#0b2d7a] px-1.5 text-[10px] font-bold text-gold ring-1 ring-gold/60">{shop.gold}</span>}
+          </button>
+          <button type="button" aria-label="Home" onClick={() => { sfx.tap(); setDesignTarget(null); setScreen('home') }} className="light-fill flex size-11 items-center justify-center rounded-md text-[#0b2d7a]">
+            <Home className="size-5" />
+          </button>
         </div>
       </header>
 
@@ -149,6 +178,7 @@ export function GameShell() {
               {screen === 'settings' && <SettingsScreen />}
               {screen === 'rating' && <RatingScreen />}
               {screen === 'reviews' && <ReviewsScreen />}
+              {screen === 'shop' && <ShopScreen />}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -234,6 +264,33 @@ export function GameShell() {
         </Modal>
       )}
     </div>
+  )
+}
+
+const MONTHS = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.']
+
+function compact(v: number) {
+  const a = Math.abs(v)
+  const sign = v < 0 ? '-' : ''
+  if (a >= 1e9) return `${sign}${(a / 1e9).toFixed(1)} B`
+  if (a >= 1e6) return `${sign}${(a / 1e6).toFixed(1)} M`
+  if (a >= 1e4) return `${sign}${(a / 1e3).toFixed(1)} K`
+  return `${sign}${Math.round(a).toLocaleString('en-US')}`
+}
+
+function HudStat({ icon, label, onClick, className, children }: { icon?: React.ReactNode; label: string; onClick?: () => void; className?: string; children: React.ReactNode }) {
+  const Comp = onClick ? 'button' : 'div'
+  return (
+    <Comp
+      type={onClick ? 'button' : undefined}
+      aria-label={label}
+      title={label}
+      onClick={onClick ? () => { sfx.tap(); onClick() } : undefined}
+      className={cn('flex h-11 shrink-0 items-center gap-1.5 rounded-md bg-gradient-to-b from-white/16 to-white/5 px-2.5 text-[13px] font-bold tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] sm:px-3 sm:text-[14px]', onClick && 'hover:from-white/24', className)}
+    >
+      {icon}
+      {children}
+    </Comp>
   )
 }
 
