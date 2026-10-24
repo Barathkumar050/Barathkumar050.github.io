@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, Phone, MapPin, Briefcase as Linkedin, Palette } from 'lucide-react'
+import { ArrowUpRight, Mail, Phone, MapPin, Briefcase as Linkedin, Globe } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { Magnetic } from '@/components/magnetic'
 import { SpotlightCard } from '@/components/spotlight-card'
@@ -8,7 +8,7 @@ const channels = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, Icon: Mail, tone: 'p1' as const },
   { label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}`, Icon: Phone, tone: 'p2' as const },
   { label: 'LinkedIn', value: 'linkedin.com/in/barathkumarbbk', href: profile.linkedin, Icon: Linkedin, tone: 'p2' as const },
-  { label: 'ArtStation', value: 'artstation.com/bbk_005', href: profile.artstation, Icon: Palette, tone: 'p1' as const },
+  { label: 'Website', value: 'barathportfolio-mauve.vercel.app', href: profile.website, Icon: Globe, tone: 'p1' as const },
 ]
 
 export function Contact() {
@@ -81,7 +81,7 @@ export function Contact() {
                     </span>
                     <span className="flex flex-col gap-0.5">
                       <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{label}</span>
-                      <span className="truncate font-display text-sm font-bold tracking-tight">{value}</span>
+                      <span className="font-display text-sm font-bold tracking-tight [overflow-wrap:anywhere]">{value}</span>
                     </span>
                   </a>
                 </SpotlightCard>

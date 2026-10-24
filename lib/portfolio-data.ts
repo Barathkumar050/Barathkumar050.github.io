@@ -7,6 +7,7 @@ export const profile = {
   phone: '+91 93808 30442',
   linkedin: 'https://www.linkedin.com/in/barathkumarbbk',
   artstation: 'https://www.artstation.com/bbk_005',
+  website: 'https://barathportfolio-mauve.vercel.app',
   itch: 'https://faircow.itch.io',
   resumeUrl: '/resume',
   summary:
