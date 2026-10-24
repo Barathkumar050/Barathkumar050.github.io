@@ -1,0 +1,36 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { animate, useInView, useReducedMotion } from 'motion/react'
+
+/** Animates the leading number in a stat like "69+" or "4.5k" while preserving prefix/suffix text. */
+export function CountUp({ value, className }: { value: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-10% 0px' })
+  const reduce = useReducedMotion()
+  const match = value.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/)
+  const [display, setDisplay] = useState(match && !reduce ? '0' : match?.[2] ?? value)
+
+  const numeric = match?.[2]
+
+  useEffect(() => {
+    if (!numeric || reduce || !inView) return
+    const target = Number(numeric)
+    const decimals = numeric.includes('.') ? numeric.split('.')[1].length : 0
+    const controls = animate(0, target, {
+      duration: 1.4,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => setDisplay(v.toFixed(decimals)),
+    })
+    return () => controls.stop()
+  }, [inView, reduce, numeric])
+
+  if (!match) return <span className={className}>{value}</span>
+  return (
+    <span ref={ref} className={className}>
+      {match[1]}
+      <span className="tabular-nums">{display}</span>
+      {match[3]}
+    </span>
+  )
+}

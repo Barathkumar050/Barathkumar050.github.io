@@ -24,8 +24,7 @@ export function Hero() {
     <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24" aria-labelledby="hero-title">
       <div className="bg-grid mask-fade-b pointer-events-none absolute inset-0" aria-hidden />
       <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full opacity-60 blur-3xl"
-        style={{ background: 'radial-gradient(closest-side, color-mix(in oklab, var(--cyan) 18%, transparent), transparent)' }}
+        className="ambient-glow pointer-events-none absolute -top-40 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full"
         aria-hidden
       />
 

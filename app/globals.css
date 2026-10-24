@@ -155,10 +155,20 @@
       0 0 32px -8px color-mix(in oklab, var(--amber) 60%, transparent);
   }
 
+  /* No backdrop-filter here on purpose: dozens of these panels are on screen at once and
+     per-element blur was the main source of scroll jank. The page background is solid anyway. */
   .surface-panel {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)), var(--card);
     border: 1px solid var(--border);
-    backdrop-filter: blur(12px);
+  }
+
+  .ambient-glow {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--glow, var(--cyan)) 16%, transparent),
+      color-mix(in oklab, var(--glow, var(--cyan)) 6%, transparent) 55%,
+      transparent
+    );
   }
 
   .corner-marks {
@@ -257,6 +267,19 @@
   .animate-sweep {
     animation: sweep 9s linear infinite;
     transform-origin: center;
+    will-change: transform;
+  }
+
+  .spotlight-card {
+    transition:
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 300ms ease;
+  }
+  @media (hover: hover) {
+    .spotlight-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in oklab, var(--spot, var(--cyan)) 45%, var(--border));
+    }
   }
 
   @keyframes dash-flow {

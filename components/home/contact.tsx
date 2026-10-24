@@ -14,8 +14,8 @@ export function Contact() {
     <section id="contact" className="relative scroll-mt-20 overflow-hidden border-t border-border py-20 md:py-32" aria-labelledby="contact-title">
       <div className="bg-grid mask-fade-radial pointer-events-none absolute inset-0" aria-hidden />
       <div
-        className="pointer-events-none absolute right-0 bottom-0 h-[420px] w-[620px] translate-x-1/4 translate-y-1/3 rounded-full opacity-50 blur-3xl"
-        style={{ background: 'radial-gradient(closest-side, color-mix(in oklab, var(--amber) 16%, transparent), transparent)' }}
+        className="ambient-glow pointer-events-none absolute right-0 bottom-0 h-[520px] w-[760px] translate-x-1/4 translate-y-1/3 rounded-full"
+        style={{ ['--glow' as string]: 'var(--amber)' }}
         aria-hidden
       />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-2 lg:items-center">

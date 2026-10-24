@@ -1,13 +1,17 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Gamepad2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
+import { CountUp } from '@/components/count-up'
+import { ScrollProgress } from '@/components/scroll-progress'
 import { VideoEmbed } from '@/components/video-embed'
 import { ScreenshotGallery } from '@/components/work/screenshot-gallery'
+import { ProjectHero } from '@/components/work/project-hero'
+import { GddReader } from '@/components/work/gdd-reader'
 import { SpotlightCard } from '@/components/spotlight-card'
 import { getProject, projects } from '@/lib/portfolio-data'
+import { loadGdd } from '@/lib/gdd'
 import { cn } from '@/lib/utils'
 
 type Params = { slug: string }
@@ -37,71 +41,21 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const prev = projects[(index - 1 + projects.length) % projects.length]
   const accentText = project.accent === 'amber' ? 'text-accent' : 'text-primary'
 
+  const gddDoc = project.gdd?.kind === 'text' ? await loadGdd(project.gdd.file) : undefined
+  const gddReader = project.gdd ? (
+    <GddReader
+      key="gdd"
+      title={project.title}
+      accent={project.accent}
+      doc={gddDoc}
+      pdfUrl={project.gdd.kind === 'pdf' ? project.gdd.url : undefined}
+    />
+  ) : undefined
+
   return (
     <article className="pb-24">
-      {/* Cover */}
-      <header className="relative flex min-h-[70vh] items-end overflow-hidden pt-24">
-        <Image
-          src={project.cover}
-          alt={`${project.title} key art`}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[center_30%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/30" aria-hidden />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/30 to-transparent" aria-hidden />
-        <div className="bg-grid-fine pointer-events-none absolute inset-0 opacity-40" aria-hidden />
-        <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 pb-12 md:px-8 md:pb-16">
-          <Link href="/work" className="inline-flex w-fit items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground">
-            <ArrowLeft className="size-3.5" aria-hidden />
-            Back to library
-          </Link>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={cn('rounded-sm px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em]', project.category === 'Shipped' ? 'bg-accent text-accent-foreground' : 'border border-border bg-background/70 backdrop-blur-sm')}>
-              {project.category}
-            </span>
-            <span className="rounded-sm border border-border bg-background/70 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur-sm">
-              {project.genre}
-            </span>
-            <span className="rounded-sm border border-border bg-background/70 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground backdrop-blur-sm">
-              {project.engine}
-            </span>
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className={cn('font-mono text-xs uppercase tracking-[0.25em]', accentText)}>{project.subtitle}</p>
-            <h1 className="max-w-4xl font-display text-4xl leading-[0.95] font-bold tracking-[-0.03em] text-balance md:text-7xl">
-              {project.title}
-            </h1>
-            <p className="max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">{project.tagline}</p>
-          </div>
-          <div className="flex flex-wrap gap-3 pt-2">
-            {project.playUrl && (
-              <a
-                href={project.playUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-md bg-primary px-5 font-display text-sm font-semibold tracking-tight text-primary-foreground transition-shadow hover:shadow-[0_0_28px_-6px_var(--cyan)]"
-              >
-                <Gamepad2 className="size-4" aria-hidden />
-                {project.playLabel}
-              </a>
-            )}
-            {project.gddUrl && (
-              <a
-                href={project.gddUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-md border border-border bg-background/60 px-5 font-display text-sm font-semibold tracking-tight backdrop-blur transition-colors hover:border-primary/50"
-              >
-                <FileText className="size-4" aria-hidden />
-                Read the GDD
-                <ArrowUpRight className="size-4" aria-hidden />
-              </a>
-            )}
-          </div>
-        </div>
-      </header>
+      <ScrollProgress />
+      <ProjectHero project={project} gddReader={gddReader} />
 
       {/* Meta strip */}
       <div className="border-y border-border bg-surface">
@@ -118,16 +72,18 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <Reveal className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
           <div className="flex flex-col gap-5">
             <Label n="01">Overview</Label>
-            {project.overview.map((p) => (
-              <p key={p.slice(0, 40)} className="text-pretty leading-relaxed text-muted-foreground md:text-lg">
+            {project.overview.map((p, i) => (
+              <p key={`${i}-${p.slice(0, 24)}`} className="text-pretty leading-relaxed text-muted-foreground md:text-lg">
                 {p}
               </p>
             ))}
           </div>
           <dl className="grid h-fit grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border">
             {project.stats.map((s) => (
-              <div key={s.label} className="flex flex-col gap-1 bg-card p-5">
-                <dd className={cn('order-1 font-display text-3xl font-semibold tracking-tight', accentText)}>{s.value}</dd>
+              <div key={s.label} className="flex flex-col gap-1 bg-card p-5 transition-colors duration-300 hover:bg-surface-raised">
+                <dd className={cn('order-1 font-display text-3xl font-semibold tracking-tight', accentText)}>
+                  <CountUp value={s.value} />
+                </dd>
                 <dt className="order-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{s.label}</dt>
               </div>
             ))}
@@ -145,7 +101,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <Label n="03">Core loop</Label>
           <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {project.coreLoop.map((step, i) => (
-              <li key={step.title} className="relative flex flex-col gap-3 rounded-xl border border-border bg-card p-5">
+              <Reveal
+                key={step.title}
+                as="li"
+                delay={i * 0.08}
+                y={16}
+                className="relative flex flex-col gap-3 rounded-xl border border-border bg-card p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/40"
+              >
                 <span className={cn('font-display text-3xl font-bold tracking-tight opacity-40', accentText)}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -154,7 +116,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 {i < project.coreLoop.length - 1 && (
                   <ArrowRight className="absolute top-6 -right-4 hidden size-4 text-muted-foreground xl:block" aria-hidden />
                 )}
-              </li>
+              </Reveal>
             ))}
           </ol>
         </Reveal>
@@ -171,11 +133,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <Reveal className="flex flex-col gap-8">
           <Label n={project.screenshots.length > 0 ? '05' : '04'}>Key features</Label>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {project.features.map((f) => (
-              <SpotlightCard key={f.title} accent={project.accent} className="flex flex-col gap-2 p-5">
-                <h3 className="font-display text-base font-semibold tracking-tight">{f.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{f.body}</p>
-              </SpotlightCard>
+            {project.features.map((f, i) => (
+              <Reveal key={f.title} delay={(i % 3) * 0.08} y={16} className="h-full">
+                <SpotlightCard accent={project.accent} className="flex h-full flex-col gap-2 p-5">
+                  <h3 className="font-display text-base font-semibold tracking-tight">{f.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                </SpotlightCard>
+              </Reveal>
             ))}
           </div>
         </Reveal>
@@ -187,8 +151,8 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             <p className="text-sm text-muted-foreground">What I would tell another designer about this build.</p>
           </div>
           <ul className="flex flex-col gap-5">
-            {project.designNotes.map((n) => (
-              <li key={n.slice(0, 30)} className="flex gap-4">
+            {project.designNotes.map((n, i) => (
+              <li key={`${i}-${n.slice(0, 24)}`} className="flex gap-4">
                 <span className={cn('mt-2.5 size-1.5 shrink-0 rounded-full', project.accent === 'amber' ? 'bg-accent' : 'bg-primary')} aria-hidden />
                 <p className="text-pretty leading-relaxed text-foreground/90">{n}</p>
               </li>
@@ -198,14 +162,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
         {/* Prev / next */}
         <nav aria-label="More projects" className="grid gap-4 border-t border-border pt-10 sm:grid-cols-2">
-          <Link href={`/work/${prev.slug}`} className="group flex flex-col gap-2 rounded-xl border border-border p-5 transition-colors hover:border-primary/50">
+          <Link href={`/work/${prev.slug}`} className="group flex flex-col gap-2 rounded-xl border border-border p-5 transition-[border-color,background-color] duration-300 hover:border-primary/50 hover:bg-surface">
             <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" aria-hidden />
               Previous
             </span>
             <span className="font-display text-lg font-semibold tracking-tight">{prev.title}</span>
           </Link>
-          <Link href={`/work/${next.slug}`} className="group flex flex-col gap-2 rounded-xl border border-border p-5 text-right transition-colors hover:border-primary/50">
+          <Link href={`/work/${next.slug}`} className="group flex flex-col gap-2 rounded-xl border border-border p-5 text-right transition-[border-color,background-color] duration-300 hover:border-primary/50 hover:bg-surface">
             <span className="flex items-center justify-end gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Next
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />

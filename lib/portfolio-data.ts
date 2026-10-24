@@ -33,7 +33,8 @@ export type Project = {
   youtubeId: string
   playUrl?: string
   playLabel?: string
-  gddUrl?: string
+  /** Text GDDs are rendered in the in-page reader; PDF GDDs are embedded from a URL. */
+  gdd?: { kind: 'text'; file: string } | { kind: 'pdf'; url: string }
   accent: 'cyan' | 'amber'
   overview: string[]
   coreLoop: { title: string; body: string }[]
@@ -54,16 +55,16 @@ export const projects: Project[] = [
     platforms: ['Web'],
     role: 'Solo designer & developer',
     team: 'Solo',
-    cover: '/screens/mct-1.png',
+    cover: '/covers/motorcycle-company-tycoon.webp',
     screenshots: [
-      { src: '/screens/mct-1.png', alt: 'Motorcycle Company Tycoon title screen with a cafe racer blueprint' },
-      { src: '/screens/mct-2.png', alt: 'Company menu showing production, marketing, research, factory and finance tiles' },
-      { src: '/screens/mct-3.png', alt: 'Engine research tech tree with 22 engine technologies from 1960 to 2006' },
+      { src: '/screens/mct-1.webp', alt: 'Motorcycle Company Tycoon title screen with a cafe racer blueprint' },
+      { src: '/screens/mct-2.webp', alt: 'Company menu showing production, marketing, research, factory and finance tiles' },
+      { src: '/screens/mct-3.webp', alt: 'Engine research tech tree with 22 engine technologies from 1960 to 2006' },
     ],
     youtubeId: '6WxCPphAGGI',
     playUrl: 'https://faircow.itch.io/motorcycle-company-tycoon',
     playLabel: 'Play on itch.io',
-    gddUrl: '/gdd/motorcycle-company-tycoon-gdd.pdf',
+    gdd: { kind: 'text', file: 'motorcycle-company-tycoon.txt' },
     accent: 'amber',
     overview: [
       'Motorcycle Company Tycoon is a deep industrial management, engineering, and motorsport simulation spanning eight decades of two-wheeled history. Starting in a humble 1960s workshop with seed capital, a handful of engineers, and a single assembly line, the player designs groundbreaking engines, crafts motorcycles in a 2D and 3D Design Studio, manages high-volume manufacturing, hosts launch presentations, and leads a factory racing team to Grand Prix glory.',
@@ -122,17 +123,17 @@ export const projects: Project[] = [
     platforms: ['Web'],
     role: 'Solo designer & developer',
     team: 'Solo',
-    cover: '/screens/cosmo-1.png',
+    cover: '/covers/cosmo-master.webp',
     screenshots: [
-      { src: '/screens/cosmo-1.png', alt: 'Cosmo Master main menu with neon buttons on a starfield' },
-      { src: '/screens/cosmo-2.png', alt: 'Quantum Drive Spinner slot screen with bet multipliers' },
-      { src: '/screens/cosmo-3.png', alt: 'Spaceship Construction Yard showing ship module upgrades' },
-      { src: '/screens/cosmo-4.png', alt: 'Cosmic Season Pass tier rewards screen' },
+      { src: '/screens/cosmo-1.webp', alt: 'Cosmo Master main menu with neon buttons on a starfield' },
+      { src: '/screens/cosmo-2.webp', alt: 'Quantum Drive Spinner slot screen with bet multipliers' },
+      { src: '/screens/cosmo-3.webp', alt: 'Spaceship Construction Yard showing ship module upgrades' },
+      { src: '/screens/cosmo-4.webp', alt: 'Cosmic Season Pass tier rewards screen' },
     ],
     youtubeId: 'ZLfOssJ8pM0',
     playUrl: 'https://faircow.itch.io/cosmo-master',
     playLabel: 'Play on itch.io',
-    gddUrl: '/gdd/cosmo-master-gdd.pdf',
+    gdd: { kind: 'text', file: 'cosmo-master.txt' },
     accent: 'cyan',
     overview: [
       'Cosmo Master: Galactic Raiders is a high-energy sci-fi casual slot casino and infinite modular starship builder. The player commands the Quantum Drive Spinner, aligns cosmic symbols to amass Plasma Credits, constructs 25-star warships in an orbital drydock, and launches ion cannon strikes and vault breaches against rival syndicate commanders.',
@@ -175,12 +176,11 @@ export const projects: Project[] = [
     platforms: ['Web'],
     role: 'Solo designer & developer',
     team: 'Solo',
-    cover: '/covers/life-story.png',
+    cover: '/covers/life-story.webp',
     screenshots: [],
     youtubeId: '-j9zox_4kqs',
     playUrl: 'https://faircow.itch.io/life-story-ultimate-life-simulator',
     playLabel: 'Play on itch.io',
-    gddUrl: '/gdd/life-story-gdd.pdf',
     accent: 'amber',
     overview: [
       'LifeStory is a deep, text-driven life simulation and dynasty builder where every decision shapes a character from infancy to old age. Born into a procedurally generated family in one of ten countries, the player controls education, career, startups, real estate, stock and crypto trades, relationships, medical care and underworld schemes, before passing the fortune and family tree to a child to continue across endless generations.',
@@ -222,12 +222,12 @@ export const projects: Project[] = [
     role: 'Game Designer (puzzle design, level flow, mechanics)',
     period: 'Nov 2025 - May 2026',
     team: 'Studio team at HFG Entertainments',
-    cover: '/covers/doom-doors.png',
+    cover: '/covers/doom-doors.webp',
     screenshots: [],
     youtubeId: '7nq4bCXp5SU',
     playUrl: 'https://play.google.com/store/apps/details?id=com.HFG.doomdoors',
     playLabel: 'Get it on Google Play',
-    gddUrl: '/gdd/doom-doors-gdd.pdf',
+    gdd: { kind: 'text', file: 'doom-doors.txt' },
     accent: 'cyan',
     overview: [
       'Cyril, a teenage gaming prodigy, boots up a new release and is pulled through a swirling blue vortex into the game itself. A red-eyed hooded entity known as the Evil Voice issues an ultimatum: "Escape if you can, kid." Every stage is built around unlocking a sequence of mysterious doors. Choosing the wrong one can unleash wraiths, zombies, mummies and grim reapers, while solving the room opens a portal to the next dimension.',
@@ -268,12 +268,11 @@ export const projects: Project[] = [
     role: 'Game Designer (puzzle design, level flow, mechanics)',
     period: 'Nov 2025 - May 2026',
     team: 'Studio team at HFG Entertainments',
-    cover: '/covers/prison-outbreak.png',
+    cover: '/covers/prison-outbreak.webp',
     screenshots: [],
     youtubeId: 'm9e00JspWMM',
     playUrl: 'https://play.google.com/store/apps/details?id=com.hfg.PrisonoutBreak',
     playLabel: 'Get it on Google Play',
-    gddUrl: '/gdd/prison-outbreak-gdd.pdf',
     accent: 'amber',
     overview: [
       'Unlike traditional prison-break games, the player is a dedicated undercover police officer who infiltrates a maximum-security penitentiary to investigate an illegal smuggling and weapons syndicate operating from inside. Starting in Cell Block A, the officer breaks out of his own cell, subdues hostile cellmates, reads codes off a guard\'s collar with binoculars, and steals a uniform to move through restricted wings.',
@@ -314,7 +313,7 @@ export const projects: Project[] = [
     role: 'Solo designer & developer',
     period: 'May 2023 - Jul 2023',
     team: 'Solo',
-    cover: '/covers/robocop.png',
+    cover: '/covers/robocop.webp',
     screenshots: [],
     youtubeId: '95hSq-EktX0',
     accent: 'cyan',
@@ -353,7 +352,7 @@ export const projects: Project[] = [
     role: 'Solo designer & developer',
     period: 'Dec 2023 - Jul 2024',
     team: 'Solo',
-    cover: '/covers/maze-gunner.png',
+    cover: '/covers/maze-gunner.webp',
     screenshots: [],
     youtubeId: 'xmFe30ME7Gc',
     accent: 'amber',
@@ -392,7 +391,7 @@ export const projects: Project[] = [
     role: 'Level, puzzle & narrative design',
     period: 'Oct 2024 - Jan 2025',
     team: 'Student team',
-    cover: '/covers/escape-room.png',
+    cover: '/covers/escape-room.webp',
     screenshots: [],
     youtubeId: '-2Y8lzWGPD8',
     accent: 'cyan',

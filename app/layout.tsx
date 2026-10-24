@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: `${profile.name} | Game Designer`,
     description: 'Systems, puzzles and player journeys. A game design portfolio.',
     type: 'website',
-    images: [{ url: '/screens/mct-1.png', width: 2560, height: 1272, alt: 'Motorcycle Company Tycoon title screen' }],
+    images: [{ url: '/covers/motorcycle-company-tycoon.webp', width: 1280, height: 720, alt: 'Motorcycle Company Tycoon key art' }],
   },
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],

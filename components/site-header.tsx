@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { profile } from '@/lib/portfolio-data'
@@ -40,8 +41,8 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-        scrolled || open ? 'bg-background/80 backdrop-blur-xl border-b border-border' : 'bg-transparent',
+        'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300',
+        scrolled || open ? 'bg-background/85 backdrop-blur-md border-b border-border' : 'border-b border-transparent bg-transparent',
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
@@ -73,7 +74,9 @@ export function SiteHeader() {
               >
                 {l.label}
                 {active && (
-                  <span
+                  <motion.span
+                    layoutId="nav-active"
+                    transition={{ type: 'spring', stiffness: 420, damping: 36 }}
                     aria-hidden
                     className="absolute inset-x-3 -bottom-px h-px bg-primary shadow-[0_0_12px_var(--cyan)]"
                   />
