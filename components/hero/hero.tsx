@@ -25,8 +25,9 @@ const word: Variants = {
   show: { y: 0, rotate: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
 }
 
-const line1 = ['Systems', 'players', 'can', 'read.']
-const line2 = ['Progression', 'they', 'can', 'feel.']
+const line1 = ['Loops', 'worth', 'repeating.']
+const line2 = ['Games', 'worth', 'finishing.']
+const highlighted = 'finishing.'
 
 export function Hero() {
   const reduce = useReducedMotion()
@@ -74,7 +75,7 @@ export function Hero() {
             <span className="block">
               {line2.map((w) => (
                 <Word key={w} reduce={!!reduce}>
-                  {w === 'Progression' ? <span className="marker">{w}</span> : w}
+                  {w === highlighted ? <span className="marker">{w}</span> : w}
                 </Word>
               ))}
             </span>
@@ -126,11 +127,13 @@ export function Hero() {
 
 function Word({ children, reduce }: { children: React.ReactNode; reduce: boolean }) {
   return (
-    <span className="inline-block overflow-hidden pr-[0.22em] pb-[0.08em] align-bottom">
-      <motion.span variants={word} initial={reduce ? false : 'hidden'} animate="show" className="inline-block origin-bottom-left">
-        {children}
-      </motion.span>
-    </span>
+    <>
+      <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+        <motion.span variants={word} initial={reduce ? false : 'hidden'} animate="show" className="inline-block origin-bottom-left">
+          {children}
+        </motion.span>
+      </span>{' '}
+    </>
   )
 }
 
