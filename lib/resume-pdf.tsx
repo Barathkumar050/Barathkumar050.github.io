@@ -1,5 +1,5 @@
 import { Document, Font, Link, Page, StyleSheet, Text, View, renderToBuffer } from '@react-pdf/renderer'
-import { displayUrl, resume, type ResumeEntry } from './resume-content'
+import { certificationText, displayUrl, resume, type ResumeEntry } from './resume-content'
 
 // Hyphenation splits keywords like "Playtesting" across lines, which hurts ATS parsing.
 Font.registerHyphenationCallback((word) => [word])
@@ -154,12 +154,16 @@ export function ResumeDocument({ siteUrl }: { siteUrl: string }) {
             </Text>
             <Text style={s.period}>{resume.education.period}</Text>
           </View>
-          {resume.certifications.map((c) => (
-            <View key={c} style={s.bullet}>
-              <Text style={s.dot}>•</Text>
-              <Text style={s.bulletText}>{c}</Text>
-            </View>
-          ))}
+        {resume.certifications.map((c) => (
+          <View key={c.url} style={s.bullet}>
+            <Text style={s.dot}>•</Text>
+            <Text style={s.bulletText}>
+              <Link src={c.url} style={s.link}>
+                {certificationText(c)}
+              </Link>
+            </Text>
+          </View>
+        ))}
           <Text style={{ marginTop: 3 }}>
             <Text style={s.bold}>Languages: </Text>
             {resume.languages}

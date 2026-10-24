@@ -8,7 +8,7 @@ import {
   TabStopType,
   TextRun,
 } from 'docx'
-import { displayUrl, resume, type ResumeEntry } from './resume-content'
+import { certificationText, displayUrl, resume, type ResumeEntry } from './resume-content'
 
 const INK = '17171D'
 const MUTED = '4A4A55'
@@ -83,8 +83,8 @@ export function buildResumeDocx(siteUrl: string) {
 
   const doc = new Document({
     creator: resume.name,
-    title: `${resume.name} - Game Designer Resume`,
-    description: 'Game Designer Resume',
+    title: `${resume.name} - Game Designer & Producer Resume`,
+    description: 'Game Designer & Producer Resume',
     styles: { default: { document: { run: { font: FONT, size: BODY, color: INK } } } },
     sections: [
       {
@@ -136,7 +136,19 @@ export function buildResumeDocx(siteUrl: string) {
             `  |  ${resume.education.school}  ·  ${resume.education.grade}`,
             resume.education.period,
           ),
-          ...resume.certifications.map(bullet),
+          ...resume.certifications.map(
+            (c) =>
+              new Paragraph({
+                bullet: { level: 0 },
+                spacing: { after: 20 },
+                children: [
+                  new ExternalHyperlink({
+                    link: c.url,
+                    children: [new TextRun({ text: certificationText(c), font: FONT, size: BODY, color: INK })],
+                  }),
+                ],
+              }),
+          ),
           new Paragraph({
             spacing: { before: 50 },
             children: [

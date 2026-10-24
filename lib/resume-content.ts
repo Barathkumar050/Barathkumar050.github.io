@@ -8,11 +8,22 @@ export type ResumeEntry = {
   bullets: string[]
 }
 
+export type Certification = {
+  name: string
+  issuer: string
+  date: string
+  url: string
+}
+
+export function certificationText(c: Certification) {
+  return `${c.name} – ${c.issuer}, ${c.date}`
+}
+
 export const resumeFileBase = 'Barathkumar-B-Resume'
 
 export const resume = {
   name: profile.name,
-  headline: 'Game Designer  |  Systems, Level & Puzzle Design',
+  headline: 'Game Designer & Producer  |  Systems, Level & Puzzle Design  |  Production',
   location: 'Bangalore, India',
   phone: profile.phone,
   email: profile.email,
@@ -20,7 +31,7 @@ export const resume = {
   itch: profile.itch,
 
   summary:
-    'Game Designer with 1+ year of studio and internship experience and five shipped titles on Android (Google Play) and Web (itch.io). Specialises in core gameplay loops, systems design, puzzle and level design, game economy and progression balancing, and production-ready Game Design Documents (GDDs). Takes features from concept and paper prototype through playtesting and tuning to launch in Unity and Unreal Engine 5, working closely with artists, developers and QA.',
+    'Game Designer & Producer with 1+ year of studio and internship experience and five shipped titles, including two Android escape-room games with 110K+ downloads and 4.0 to 4.2 ratings. Specialises in core loops, systems, puzzle and level design, economy balancing and GDDs. Google-certified in Project Management and IBM-certified in AI Product Management: plans scope, milestones and sprints, and drives features from concept to launch in Unity and UE5.',
 
   skills: [
     {
@@ -40,27 +51,33 @@ export const resume = {
       ],
     },
     {
-      label: 'Process',
+      label: 'Production',
       items: [
-        'Game Design Documents (GDD)',
-        'Feature Specifications',
-        'Flowcharts & Wireframes',
-        'Rapid Prototyping',
-        'Playtesting & Feedback Analysis',
-        'Agile / Scrum',
-        'Cross-functional Collaboration',
-        'Project Management',
+        'Project Planning & Scheduling',
+        'Roadmaps & Milestones',
+        'Agile / Scrum & Sprint Planning',
+        'Backlog Prioritisation',
+        'Scope & Risk Management',
+        'Stakeholder Communication',
+        'Team Coordination',
+        'QA & Bug Triage',
+        'Release Management',
+        'Product Strategy',
+        'KPIs & Player Metrics',
       ],
+    },
+    {
+      label: 'Process',
+      items: ['GDDs & Feature Specs', 'Flowcharts & Wireframes', 'Rapid Prototyping', 'Playtesting & Feedback Analysis'],
     },
     {
       label: 'Tools',
       items: [
         'Unity',
         'Unreal Engine 5 (Blueprints)',
-        'HTML5 Web Builds',
         'Google Play Console',
         'itch.io',
-        'Google Sheets (balancing)',
+        'Google Sheets',
         'Miro / draw.io',
         'Jira / Trello',
       ],
@@ -74,10 +91,8 @@ export const resume = {
       meta: 'Chennai, India',
       period: 'Nov 2025 – May 2026',
       bullets: [
-        'Designed puzzles, level flow and gameplay mechanics for two shipped Android escape-room titles on Google Play, Escape Games: Doom Doors and Jail Escape: Prison Out Break (Unity).',
-        'Authored 25+ door puzzle chains and 20+ puzzle types across 15 multi-stage levels, using an anchor-and-feeder puzzle structure to keep progression logical across very different biomes.',
-        'Designed dual Easy / Timed difficulty modes, a 3-star rating and coin reward economy, and a Lucky Spin or Riddle hint choice to reduce player drop-off at stall points.',
-        'Contributed puzzle and level design to a new 2D side-scroller escape-room game; wrote GDDs and level documents and partnered with artists and developers to implement features to spec.',
+        'Designed puzzles, level flow and mechanics for two shipped Unity escape-room titles on Google Play (Doom Doors, Prison Out Break) with 110K+ combined downloads and 1,300+ player reviews.',
+        'Contributed puzzle and level design to a new 2D side-scroller escape-room game; wrote GDDs and level documents and coordinated with artists, developers and QA to deliver features to spec.',
       ],
     },
     {
@@ -86,8 +101,8 @@ export const resume = {
       meta: 'Remote',
       period: 'Oct 2024 – Mar 2025',
       bullets: [
-        "Designed core mechanics for an 18th-century real-time strategy game inspired by Age of Empires, recreating Chhatrapati Shivaji Maharaj's era with historically authentic units, resources and battles.",
-        'Built narrative-driven levels and prototyped resource, unit and combat systems; balanced learning goals, strategic depth and player engagement through iterative playtesting.',
+        "Designed core mechanics for an Age of Empires-style RTS set in Chhatrapati Shivaji Maharaj's era, with historically authentic units, resources and battles.",
+        'Built narrative-driven levels and prototyped resource, unit and combat systems, balancing them through iterative playtesting.',
       ],
     },
     {
@@ -96,20 +111,37 @@ export const resume = {
       meta: 'Remote',
       period: 'Apr 2023 – Jun 2023',
       bullets: [
-        "Designed puzzles and interactive levels for a children's educational math game, turning learning goals into age-appropriate challenges.",
-        'Prototyped and refined features from playtest feedback to improve usability, engagement and learning outcomes.',
+        "Designed puzzles and levels for a children's educational math game, refining them from playtest feedback.",
       ],
     },
   ] satisfies ResumeEntry[],
 
   projects: [
     {
+      title: 'Jail Escape: Prison Out Break',
+      org: 'HFG Entertainments',
+      meta: 'Escape Room  ·  Android',
+      period: '100K+ downloads  ·  4.2 rating',
+      bullets: [
+        'Designed 15 multi-stage levels and 20+ puzzle types around a 6-slot inventory, step-by-step hints and daily coin rewards; shipped in 26 languages with 940+ player reviews.',
+      ],
+    },
+    {
+      title: 'Escape Games: Doom Doors',
+      org: 'HFG Entertainments',
+      meta: 'Escape Room  ·  Android',
+      period: '10K+ downloads  ·  4.0 rating',
+      bullets: [
+        'Designed 25+ doors and 25+ minigame types with anchor-and-feeder puzzle chains, Easy / Timed modes, a 3-star coin economy and a Lucky Spin or Riddle hint choice at likely stall points.',
+      ],
+    },
+    {
       title: 'Motorcycle Company Tycoon',
       org: 'Solo Designer & Developer',
       meta: 'Management Sim  ·  Web (itch.io)',
       period: '',
       bullets: [
-        'Designed an eight-decade industry simulation balancing four core resources (Cash, Research, Reputation, Fans) across a 69-node tech tree, 11 engine layouts, 9 chassis types, factory scaling and 6 motorsport series, with review scores derived from actual part choices for readable cause and effect.',
+        'Eight-decade industry sim balancing Cash, Research, Reputation and Fans across a 69-node tech tree and 6 race series.',
       ],
     },
     {
@@ -118,7 +150,7 @@ export const resume = {
       meta: 'Casual Casino / Builder  ·  Web (itch.io)',
       period: '',
       bullets: [
-        'Designed a slot-casino and starship-builder hybrid where 40 ship modules directly drive slot economics; built a 7-step FTUE, a 30-tier Free / VIP season pass, live events, tournaments and 384 achievements.',
+        'Slot-casino and starship-builder hybrid: 40 ship modules drive slot economics; 7-step FTUE, 30-tier season pass.',
       ],
     },
     {
@@ -127,7 +159,7 @@ export const resume = {
       meta: 'Life Sim  ·  Web (itch.io)',
       period: '',
       bullets: [
-        'Designed a multi-generational life sim with 8 life stages, 8 core stats, 300+ branching events with delayed consequences and 40+ careers, using inheritance to turn death into a progression beat.',
+        'Multi-generational life sim: 8 life stages, 300+ branching events, 40+ careers; inheritance makes death a progression beat.',
       ],
     },
     {
@@ -136,7 +168,7 @@ export const resume = {
       meta: 'PC',
       period: '',
       bullets: [
-        'RoboCop (UE5 narrative FPS), MazeGunner (UE5 third-person shooter), 3D Escape Room (Unity team: level, puzzle & narrative design).',
+        'RoboCop (UE5 narrative FPS), MazeGunner (UE5 TPS), 3D Escape Room (Unity team: level, puzzle & narrative).',
       ],
     },
   ] satisfies ResumeEntry[],
@@ -149,9 +181,25 @@ export const resume = {
   },
 
   certifications: [
-    'Game Design and Principles – CalArts (Coursera), May 2025',
-    'Project Management – Google (Coursera), Oct 2025',
-  ],
+    {
+      name: 'Google Project Management Professional Certificate',
+      issuer: 'Google (Coursera)',
+      date: 'Oct 2025',
+      url: 'https://www.coursera.org/account/accomplishments/professional-cert/08EKBOPGK9J2',
+    },
+    {
+      name: 'IBM AI Product Manager Specialization',
+      issuer: 'IBM (Coursera)',
+      date: 'Oct 2025',
+      url: 'https://www.coursera.org/account/accomplishments/specialization/BH15TWMTTDOQ',
+    },
+    {
+      name: 'Game Design: Art and Concepts Specialization',
+      issuer: 'CalArts (Coursera)',
+      date: 'May 2025',
+      url: 'https://www.coursera.org/account/accomplishments/specialization/NL6QU7KJ9BZP',
+    },
+  ] satisfies Certification[],
 
   languages: 'Tamil (Native), English (Professional), Kannada (Intermediate)',
 }

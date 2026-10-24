@@ -1,4 +1,4 @@
-import { displayUrl, resume, type ResumeEntry } from '@/lib/resume-content'
+import { certificationText, displayUrl, resume, type ResumeEntry } from '@/lib/resume-content'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -22,13 +22,15 @@ function Entry({ e }: { e: ResumeEntry }) {
         </p>
         {e.period ? <p className="shrink-0 text-xs font-semibold text-muted-foreground">{e.period}</p> : null}
       </div>
-      <ul className="flex list-disc flex-col gap-1 pl-5 marker:text-primary">
-        {e.bullets.map((b) => (
-          <li key={b} className="text-pretty">
-            {b}
-          </li>
-        ))}
-      </ul>
+      {e.bullets.length > 0 ? (
+        <ul className="flex list-disc flex-col gap-1 pl-5 marker:text-primary">
+          {e.bullets.map((b) => (
+            <li key={b} className="text-pretty">
+              {b}
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   )
 }
@@ -101,9 +103,24 @@ export function ResumeSheet({ siteUrl }: { siteUrl: string }) {
             org: resume.education.school,
             meta: resume.education.grade,
             period: resume.education.period,
-            bullets: resume.certifications,
+            bullets: [],
           }}
         />
+        <ul className="flex list-disc flex-col gap-1 pl-5 marker:text-primary">
+          {resume.certifications.map((c) => (
+            <li key={c.url}>
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-2 hover:text-primary hover:underline"
+              >
+                {certificationText(c)}
+                <span className="sr-only"> (opens verification on Coursera)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <p>
           <span className="font-semibold">Languages: </span>
           {resume.languages}
