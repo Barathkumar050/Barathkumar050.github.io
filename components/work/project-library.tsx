@@ -1,7 +1,8 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { ProjectCard } from '@/components/project-card'
 import { cn } from '@/lib/utils'
 import type { Project, ProjectCategory, Platform } from '@/lib/portfolio-data'

@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { motion, useReducedMotion, type Variants } from 'motion/react'
+import { motion, type Variants } from 'motion/react'
+import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react'
 import { SystemsMap } from '@/components/hero/systems-map'
 import { profile, projects } from '@/lib/portfolio-data'

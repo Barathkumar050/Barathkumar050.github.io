@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { animate, useInView, useReducedMotion } from 'motion/react'
+import { animate, useInView } from 'motion/react'
+import { useReducedMotion } from '@/hooks/use-reduced-motion'
 
 /** Animates the leading number in a stat like "69+" or "4.5k" while preserving prefix/suffix text. */
 export function CountUp({ value, className }: { value: string; className?: string }) {
