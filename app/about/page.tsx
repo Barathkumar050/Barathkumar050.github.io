@@ -36,7 +36,7 @@ export default function AboutPage() {
                 className="btn btn-primary"
               >
                 <Download className="size-4" aria-hidden />
-                Download resume (PDF)
+                Resume (PDF / Word)
               </a>
               <a
                 href={profile.linkedin}

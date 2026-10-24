@@ -8,7 +8,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/barathkumarbbk',
   artstation: 'https://www.artstation.com/bbk_005',
   itch: 'https://faircow.itch.io',
-  resumeUrl: '/Barathkumar-B-Resume.pdf',
+  resumeUrl: '/resume',
   summary:
     'Game Designer focused on crafting engaging player experiences, from core mechanics to final implementation. Experienced in feature design, gameplay systems, and translating creative ideas into clear, actionable designs. Passionate about building immersive worlds, refining player journeys, and delivering polished, player-centric experiences.',
 }
