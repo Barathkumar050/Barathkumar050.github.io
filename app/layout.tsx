@@ -1,45 +1,50 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Lilita_One } from 'next/font/google'
+import { Inter, Space_Grotesk } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/site-footer'
+import { profile } from '@/lib/portfolio-data'
 import './globals.css'
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   variable: '--font-inter',
   display: 'swap',
 })
 
-const lilita = Lilita_One({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  weight: '400',
-  variable: '--font-lilita',
+  weight: ['500', '600', '700'],
+  variable: '--font-space-grotesk',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'Bike Company Tycoon',
+  title: {
+    default: `${profile.name} | Game Designer`,
+    template: `%s | ${profile.name}`,
+  },
   description:
-    'Build a motorcycle empire from a one-room workshop. Engineer engines, design bikes, run factories, race, and conquer the global market from 1960 to the electric era.',
-  applicationName: 'Bike Company Tycoon',
-  manifest: '/manifest.webmanifest',
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'Bike Tycoon',
+    'Game Designer crafting systems, puzzles and player journeys. Shipped Motorcycle Company Tycoon, Cosmo Master, Life Story, Doom Doors and Prison Out Break.',
+  applicationName: `${profile.name} Portfolio`,
+  keywords: ['game designer', 'systems design', 'puzzle design', 'Unreal Engine 5', 'Unity', 'portfolio', 'Bangalore'],
+  authors: [{ name: profile.name, url: profile.linkedin }],
+  openGraph: {
+    title: `${profile.name} | Game Designer`,
+    description: 'Systems, puzzles and player journeys. A game design portfolio.',
+    type: 'website',
+    images: [{ url: '/screens/mct-1.png', width: 2560, height: 1272, alt: 'Motorcycle Company Tycoon title screen' }],
   },
   icons: {
-    icon: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
-    apple: '/apple-icon.png',
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0b2d7a',
+  themeColor: '#090d15',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  viewportFit: 'cover',
 }
 
 export default function RootLayout({
@@ -48,8 +53,19 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`bg-background ${inter.variable} ${lilita.variable}`}>
-      <body className="antialiased">{children}</body>
+    <html lang="en" className={`bg-background ${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="min-h-dvh antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <Analytics />
+      </body>
     </html>
   )
 }

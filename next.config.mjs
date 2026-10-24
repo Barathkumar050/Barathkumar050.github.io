@@ -1,8 +1,3 @@
-// CAPACITOR_BUILD=1 produces a fully static export in ./out for the Android
-// shell. Static exports cannot set response headers, so those only apply to
-// the hosted web build.
-const isCapacitorBuild = process.env.CAPACITOR_BUILD === '1'
-
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
@@ -18,13 +13,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  ...(isCapacitorBuild
-    ? { output: 'export', trailingSlash: true }
-    : {
-        async headers() {
-          return [{ source: '/:path*', headers: securityHeaders }]
-        },
-      }),
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders }]
+  },
 }
 
 export default nextConfig

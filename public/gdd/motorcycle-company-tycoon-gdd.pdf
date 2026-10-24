@@ -1,0 +1,3433 @@
+
+
+C O N T E N T S
+01Vision & Overview02Setting & The Company
+03How the Game Starts04Core Game Loop
+05Engine Design System06Motorcycle Categories
+07Bike Design & Parts Catalogue08Research & Technology Tree
+09Manufacturing & Headquarters10Market & Game Economy
+11Reviews & Reputation12Racing
+13Decision Events14Achievements
+G A M E   D E S I G N   D O C U M E N T   ·   P R O D U C T I O N
+Bike
+Company
+Tycoon
+GDD v1.0Save version 1 ·
+uploaded bundle
+Production —
+source of truth
+Live from game
+data
+Design every engine, build every motorcycle, and
+run a manufacturer from a 1960 workshop to a global
+technology leader.
+DOCUMENTBUILD REFERENCESTATUSGENERATED
+
+15Art Direction & Audio16Monetization
+17Technical Overview
+Every table, number and image in this document is rendered from the game's own data files and
+calculators (lib/game/data, lib/game/sim). When the balance changes, the document changes
+with it. Use Export as PDF for a paginated A4 copy.
+S E C T I O N  0 1
+Vision & Overview
+Bike Company Tycoon is a business-simulation and engineering-design
+game. The player founds a motorcycle manufacturer in January 1960 and
+steers it through a century of technology, markets and rivals — designing
+every engine and every bike part by part.
+GENRE
+Tycoon / Sim
+Single-player, turn-paced (monthly tick)
+TIMELINE
+1960 → 2060+
+Open-ended; achievement at 2060
+PLATFORMS
+Web · PWA · Android
+Next.js build, installable, APK wrapper
+SESSION
+10–40 min
+Pause-anywhere, autosave every month
+High concept
+Design it. Build it. Sell it. Every motorcycle in the game is assembled from a real
+parts catalogue — bore and stroke, cam type, frame architecture, fork design,
+brake calipers, tyres, fairing, exhaust and electronics — and every choice has a
+cost, a weight and a measurable effect on the bike's stats. The market then judges
+the result against six AI manufacturers across five world regions whose tastes
+shift decade by decade.
+
+Key art. The game opens in a 1960 workshop.
+Factory art used on the production screens.
+
+Racing art for the four championship series.
+
+Design pillars
+PILLAR 1 — ENGINEERING IS THE GAMEPLAY
+Stats are not abstract sliders. Horsepower derives from displacement, compression and
+valvetrain; top speed from power, drag and frontal area; handling from frame stiffness
+and mass. Players learn real motorcycle engineering by playing.
+PILLAR 2 — A LIVING CENTURY
+Technology, categories and regional demand are era-gated. Scooters dominate
+1960, sportbikes peak in 1998, adventure bikes rise after 2005 and electric overtakes
+everything by 2050. Oil crises, ABS mandates and the 2008 crash arrive as
+decision events.
+PILLAR 3 — HONEST ECONOMICS
+Revenue = units × price × (1 − 12% dealer margin). Costs are salaries, upkeep, COGS,
+marketing, interest, warranty and racing. There is no magic currency: a bad bike at the
+wrong price loses money, visibly, in the Finance screen.
+PILLAR 4 — THE BIKE ON SCREEN IS THE BIKE YOU BUILT
+The 2D and 3D designers assemble the exact spec in nine stages (engine → exhaust →
+chassis → suspension → brakes → wheels → body → electronics → paint). Engine
+audio is the recorded sample of the chosen layout, shaped by the chosen exhaust.
+Target audience
+Core: fans of Car Company Tycoon, Automation, Game Dev Tycoon and
+Motorsport Manager — players who enjoy spreadsheets with a soul.
+Secondary: motorcycle enthusiasts who want to “build the bike they would
+buy”, aged 18–45, mobile-first.
+Tertiary: casual idle/tycoon players drawn by the fast monthly tick and short
+session loop.
+
+Content inventory (this build)
+SystemCountNotes
+Bike categories9Scooter → Electric, era-
+unlocked 1960–2008
+Engine layouts6 (+ V4, Inline-6 cylinder variants)Single, Parallel Twin, V,
+Boxer, Inline Triple, Inline
+Four
+Electric
+drivetrains
+3 motors × 4 chemistriesHub / Mid-drive / Dual; Li-
+Ion gen 1–3, Solid-state
+Chassis &
+running-gear
+parts
+7 frames · 3 materials · 4 forks · 4
+shocks · 5 brakes · 3 ABS · 5 wheels · 5
+tyres · 5 fairings · 7 exhausts · 6
+gearboxes · 8 electronics
+Every part has cost,
+weight and stat modifiers
+Research
+technologies
+6910 categories with
+prerequisites and
+feasibility years
+Regions5Each with base market,
+growth, price sensitivity
+and EV adoption year
+AI competitors6Distinct philosophies and
+category portfolios
+Decision events18Historic (1973, 1979,
+2008) and random (fires,
+strikes, recalls)
+Race series4Club, National, World,
+Electric
+Achievements58Lifetime and design
+milestones
+Company levels8Workshop → Technology
+Leader
+Founding
+philosophies
+6Permanent company-
+wide modifiers
+Founding
+countries
+15Determine the home
+region
+
+S E C T I O N  0 2
+Setting & The Company
+There is no fictional world here — the setting is the real motorcycle
+industry, 1960 onward, with fictional brands. The playerʼs company is the
+only thing that is theirs to define.
+The premise
+January 1960. A small workshop, a handful of staff and a loan-free pile of cash.
+Every month costs money; the only way to make it back is to put a motorcycle on
+sale that someone wants at a price that clears the dealerʼs margin.
+The world starts where motorcycling did: scooters are a third of all sales, cafe
+racers are the enthusiastʼs choice, cruisers rule North America and the engine of
+the day is an air-cooled pushrod single or parallel twin with drum brakes. Through
+the game the player sees the industryʼs real inflection points as either research
+options or events: the disc brake (1968), the inline four (1969), the 1973 oil crisis,
+monoshocks (1974), fuel injection (1985), ABS (1988), the 2008 financial crisis, the
+electric drivetrain (2006) and solid-state batteries (2029).
+
+Founding the company
+The New Company wizard collects five decisions. All are permanent for that save.
+DecisionOptionsEffect
+Company
+name
+Free textAppears in news, awards and the Rating
+screen
+Country15 countriesSets the home region: awareness starts at 12
+(vs 2 elsewhere) and the first dealership is
+opened there for free
+PhilosophySix philosophies (below)Company-wide stat, cost and demand
+modifiers
+LogoShape × primary colour
+× optional secondary
+colour
+Rendered as the brand mark across the UI
+DifficultyEasy / Normal / HardStarting cash $900k / $650k / $400k;
+demand ×1.25 / ×1.0 / ×0.85; event chance
+×1.3 on Hard; AI tech level −4 / 0 / +4
+FOUNDING PHILOSOPHIES
+PhilosophyPitchMechanical bonus
+PerformanceEvery bike is built to be
+fastest in class.
++8% power, racing results improved,
+-5% reliability
+ReliabilityBikes that start every
+morning for twenty years.
++10% reliability, lower warranty costs
+LuxuryPremium materials and
+premium prices.
+Customers accept +15% price, lower
+volume
+AffordableMobility for the masses.-8% unit cost, scooters & commuters
+love you
+InnovationFirst to every technology.+15% research speed, tech appeal
+improved
+AdventureBuilt for the long road and the
+hard trail.
+Adventure & dual-sport appeal +12%,
+racing off-road bonus
+
+IMPLEMENTATION DETAIL
+Philosophy modifiers are applied inside the calculators, not as UI multipliers:
+Performance gives ×1.08 hp per litre and −5 engine reliability; Reliability +10 engine / +5
+bike reliability; Affordable ×0.92 engine and ×0.94 bike unit cost plus ×1.1 commuter
+appeal; Luxury ×1.05 unit cost but ×1.15 price tolerance in the market; Innovation ×1.15
+research speed and RP, +6 tech score; Adventure ×1.12 adventurer appeal and +5
+racing score on dual-sport bikes.
+Home region mapping
+CountryHome region
+United StatesNorth America
+IndiaIndia & South
+Asia
+Japan, Taiwan, Thailand, AustraliaEast Asia
+BrazilLatin America
+United Kingdom, Germany, Italy, Spain, France, Austria, Sweden,
+Czech Republic
+Europe
+
+Starting state (Normal)
+Everything a new save contains at 1 January 1960.
+CASH
+$650k
+No loan
+REPUTATION
+12 / 100
+Reliability reputation 50
+RESEARCH POINTS
+60 RP
+Enough for one 1960 tech
+STAFF
+3 · 1 · 1
+Engineers · Designers · Marketers, skill 1.0
+FACTORY
+1 line · 15 workers
+150 units/month base, QC level 0
+OFFICES
+Level 1 · 1
+Garage Workbench, Shop Floor Desk
+MONTHLY BURN
+$49k
+$37k salaries + $13k upkeep
+RUNWAY
+13 months
+Before any development spend
+WHY THE RUNWAY MATTERS
+The reference starter bike (Section 04) costs about $164k to develop and 7 months to
+reach a prototype. A Normal player who dithers for a year will reach production with
+under -$102k in the bank. The tutorial exists to prevent exactly this.
+
+Company growth ladder
+Company level is recomputed every month from lifetime units sold and reputation.
+Each level raises the number of active models and production lines allowed.
+LvlTitleModel slotsLine capLifetime salesReputation
+1Workshop2100
+2Small Manufacturer323,00020
+3Regional Manufacturer4315,00030
+4National Manufacturer5450,00040
+5International
+Manufacturer
+66150,00050
+6Global Manufacturer88400,00060
+7Industry Leader10101,000,00072
+8Technology Leader12122,500,00085
+
+S E C T I O N  0 3
+How the Game Starts
+The first fifteen minutes are scripted by a six-step tutorial that follows the
+core loop once, end to end. Each step is tied to a screen and auto-
+advances when the player performs the action.
+Flow: title → wizard → hub
+#ScreenWhat happens
+1Main MenuShowcase bikes assemble themselves in nine stages while the
+feature list cycles. Options: Continue, New Company (3 save slots),
+Load, Settings.
+2New
+Company
+wizard
+Name, country, philosophy, logo, difficulty. Confirm creates the save
+and posts the founding news item.
+3Hub (Home)Twelve tiles: New Bike Project, Research, Factory, Market, Rating,
+Reviews, Finance, Company & Staff, Racing, Headquarters, News,
+Achievements, Settings. The top bar shows date, cash, and the
+Pause / 1× / 2× / 3× speed controls.
+4Tutorial cardAppears over the hub and walks the player through the six steps
+below. Skippable at any time.
+
+Tutorial steps (verbatim from the build)
+StepTitleGuidanceAdvances when
+0Welcome to
+the workshop
+It is January 1960. You have a small team,
+a little cash, and a lot of ambition. Every
+month costs money, so let us get a bike
+on sale quickly.
+Player taps
+Continue
+1Research your
+first
+technology
+Open R&D and start a research project.
+Research points accumulate from your
+engineers each month. Early engine tech
+unlocks better layouts and parts.
+startResearch()
+2Design an
+engine
+In Design, create an engine. Bore, stroke
+and compression decide power and
+reliability. Keep it simple for your first
+bike — a reliable single sells.
+addEngine()
+3Design a
+motorcycle
+Now wrap your engine in a chassis. Pick
+a category the market wants, choose
+parts you can afford, pick a paint colour
+and preview it in 3D.
+addBike()
+4Set a price and
+start
+production
+When the prototype is finished, set a
+price near the suggested fair price and
+assign it to a production line in the
+Factory.
+startProduction()
+5Watch the
+market
+Press play and watch sales roll in. Read
+reviews, compare rivals in Market, and
+reinvest profits into research and
+marketing. Good luck.
+Dismiss
+
+Reference first build
+What a sensible 1960 opening looks like, computed with the live calculators at
+starting staff levels under the Reliability philosophy.
+Workshop 250: 246cc single, 11.5 hp @ 6,600 rpm, 14.7 Nm, reliability 89. Unit cost $666, development $71k
+over 3 months.
+
+Clubman 250: cafe racer, cradle frame, twin shocks, drum brake, wire wheels, twin pipes. 113 kg, 109 km/h,
+0–100 in 23.1s, overall 55.5. Unit cost $3,546, fair price $4,500, development $93k over 4 months.
+ECONOMICS OF THE OPENING
+At the fair price the dealer keeps 12%, leaving $3,960 per unit against a unit cost of
+$3,546 — a gross margin of 10%. One line at 150 units/month therefore clears roughly
+$62k gross before salaries and upkeep, if the market will absorb the volume. Selling
+through is the real constraint: with reputation 12 and awareness 12 the brand factor is
+weak, so early pricing slightly under fair is the recommended opening.
+
+S E C T I O N  0 4
+Core Game Loop
+One loop, run many times across a century. The player plans in the
+pause state and watches outcomes resolve each simulated month.
+The macro loop
+01
+Research
+Spend RP + cash to unlock a technology. One project at a time.
+02
+Design engine
+Choose layout, geometry and parts. Pay dev cost, wait dev months.
+03
+Design bike
+Wrap an engine in a chassis and parts for a category. Pay dev cost, wait.
+04
+Produce
+Assign the prototype to a production line. Inventory builds monthly.
+05
+Sell
+Price vs fair price, brand, reviews and freshness decide market share.
+06
+Reinvest
+Profit funds staff, offices, dealers, marketing, racing and the next research.
+
+Time & pacing
+The simulation advances one month per tick. The player chooses the tick rate; any
+decision event or the pause button stops the clock.
+ControlReal time per monthOne game yearIntended use
+Pause——All planning, designing and
+shopping happens paused
+Normal
+(1×)
+2.6 s31 sReading news and watching a
+launch
+Fast (2×)1.3 s16 sWaiting out development
+Fastest
+(3×)
+0.55 s6.6 sSkipping quiet years
+
+The monthly tick — resolution order
+tickMonth() is deterministic apart from the random rolls noted. Order matters:
+production happens before sales, finance after sales, reputation after finance.
+#PhaseWhat resolves
+1ResearchAdd monthly RP. Decrement the active project by researchSpeed; unlock on
+completion.
+2DevelopmentEngines in development −1 month; bikes only progress once their engine is
+ready. Finished bikes receive their critic review and launch year.
+3ProductionEach assigned line builds lineCapacity × workerFactor units; COGS = units ×
+unitCost × cost modifiers. Skipped during a halt event.
+4MarketFor each region × unlocked category: compute demand, build the entrant list
+(player bikes with inventory + AI lineups), split demand by attraction share,
+sell up to inventory. Revenue = units × price × 0.88.
+4bWarranty &
+holding
+Warranty = sales × unitCost × defectRate × reliability penalty. Holding cost =
+$6 per unit of inventory.
+5CompetitorsAI tech level grows; new models launch; price wars trigger if the player holds
+>35% of a category.
+6FinanceSalaries, upkeep (factory, lines, automation, offices, dealers), marketing spend
+→ awareness, dealer awareness drift, loan interest at 0.75%/month and 2%
+auto-repayment.
+7RacingEach series entry resolves a round: position, points, prize money, DNF roll.
+—Profitprofit = revenue − COGS − salaries − marketing − upkeep − interest −
+warranty − racing; cash += profit. Below −$200k the bank forces an
+emergency loan at 110% and reputation −2.
+8ReputationReputation eases 3.5% per month toward a target built from sales-weighted
+review score, market share, awareness, awards and race wins. Company level
+may rise.
+9ModifiersTemporary event modifiers count down and reset.
+10RecordAppend the MonthRecord to history (240 months kept).
+11EventsRoll each eligible event once; the first hit pauses the game with a choice.
+12AchievementsEvaluate all unlock checks; post news for new ones.
+13DateAdvance the month; on a new year run awards, staff training (+0.02 skill, cap
+1.8) and 2% upkeep inflation.
+
+Player verbs
+Everything the player can do, grouped by the screen that exposes it.
+ScreenActions
+New Bike Project (Design)Create engine (ICE or electric), create bike, facelift an existing model
+(new generation), create a trim
+ResearchStart research, cancel research (refunds 50% RP)
+FactoryAdd line, assign/unassign a model to a line, upgrade automation (3
+levels), upgrade QC (3 levels), set worker headcount
+MarketSet price per model, start/stop a marketing campaign per region, open
+dealerships, compare against AI lineups
+Company & StaffHire/fire engineers, designers, marketers (0–500 each)
+HeadquartersUpgrade R&D office and Manufacturing office (5 tiers each)
+FinanceTake loan (to credit limit), repay loan, read the P&L history
+RacingEnter a series with a model (12-round season), withdraw
+Reviews / Rating / News /
+Achievements
+Read-only feedback surfaces
+SettingsSound, music, haptics, reduced motion; save / quit
+Feedback loops
+Positive: good reviews → higher attraction and reputation → more sales →
+more lifetime units → higher company level → more model slots and lines.
+Negative: every model loses 4% attraction per year of age (floor 60%), so a
+lineup must be refreshed; AI rivals react to dominance with 7% price cuts and
+faster launches.
+Economic brake: inventory costs $6/unit/month and warranty scales with poor
+reliability, so over-producing a bad bike is punished twice.
+Catch-up: research points flow from engineers even with no income, and the
+emergency credit line keeps a failing company alive at a cost — the game
+avoids hard game-over screens.
+
+S E C T I O N  0 5
+Engine Design System
+Engines are designed independently of bikes and can be shared across
+models and generations. An engine has a layout, geometry, and six part
+slots; the calculator turns those into horsepower, torque, weight,
+reliability, economy, emissions, noise, smoothness, cost and
+development time.
+
+Designer flow
+Choose ICE or Electric (electric requires the Electric Drivetrain technology).
+Pick a layout; it fixes the allowed cylinder counts (Single 1 · Parallel 2 · V 2/4 ·
+Boxer 2 · Inline Triple 3 · Inline 4/6).
+Set bore, stroke and compression ratio. Displacement is computed live.
+Pick 2 or 4 valves per cylinder, then cam, cooling, fuel system, ignition, casting
+material and tune.
+The live dyno chart shows torque and power from 1,000 rpm to redline (peak ×
+1.12). Pressing Develop deducts the dev cost and starts the programme.
+blockpistoncrank
+camcarbradiator
+
+Engine layouts
+The layout is the engineʼs character. Each layout has a recorded audio sample that
+plays in the designer and on the bike detail screen.
+Singlesingle
+Simple, light, cheap. Vibrates.
+Unit costbase
+Weightbase
+ModifiersSmoothness -20 ·
+Reliability +5
+UnlockAvailable from start
+Parallel Twinparallel
+Compact and versatile.
+Unit cost+$200
+Weight+8 kg
+ModifiersSmoothness 0
+UnlockResearch: Parallel
+Twin
+
+V Configurationv
+Narrow, torquey, characterful.
+Unit cost+$350
+Weight+10 kg
+ModifiersSmoothness +5 · Style
++8
+UnlockResearch: V-Twin
+Boxerboxer
+Low centre of gravity, perfect primary
+balance.
+Unit cost+$400
+Weight+12 kg
+ModifiersSmoothness +15 ·
+Handling +3 · Style +4
+UnlockResearch: Boxer Twin
+Inline Tripleinline3
+Torque of a twin, top end of a four.
+Howls.
+Unit cost+$430
+Weight+11 kg
+ModifiersSmoothness +10 ·
+Power +3% · Style +6
+UnlockResearch: Inline Triple
+Inline Fourinline
+Smooth, high-revving.
+Unit cost+$500
+Weight+14 kg
+ModifiersSmoothness +18
+UnlockResearch: Inline Four
+
+CYLINDER-COUNT VARIANTS
+V and Inline layouts unlock extra cylinder counts via research: V-Four (1982) allows a 4-
+cylinder V and Inline Six (1978) allows a 6-cylinder inline. Each extra cylinder adds +6%
+specific output, +2.5 kg, +$120 unit cost and +$15k development cost, and smooths the
+engine by +6.
+
+Valvetrain (cam type)
+Pushrod OHVohv
+Old-school and reliable, limited revs.
+Unit costbase
+Weightbase
+ModifiersReliability +6
+UnlockAvailable from start
+SOHCsohc
+Single overhead cam. Revs harder.
+Unit cost+$120
+Weight+1 kg
+ModifiersPower +8%
+UnlockResearch: Overhead
+Cam (SOHC)
+DOHCdohc
+Dual cams, direct actuation.
+Unit cost+$280
+Weight+2 kg
+ModifiersPower +16% ·
+Reliability -2
+UnlockResearch: Double
+Overhead Cam
+VVTvvt
+Variable timing. Torque everywhere.
+Unit cost+$520
+Weight+3 kg
+ModifiersPower +20% ·
+Economy +8%
+UnlockResearch: Variable
+Valve Timing
+
+
+MEAN PISTON SPEED USED FOR PEAK RPM
+CamBase piston speed (m/s)Performance tuneEconomy tune4-valve hea
+Pushrod
+OHV
+14+2.5−2.5+1
+SOHC17+2.5−2.5+1
+DOHC20+2.5−2.5+1
+VVT21+2.5−2.5+1
+
+Cooling
+Airair
+Fins and airflow. Light and simple.
+Unit costbase
+Weightbase
+ModifiersReliability -4
+UnlockAvailable from start
+Air / Oiloil
+Oil cooler keeps temperatures sane.
+Unit cost+$90
+Weight+2 kg
+ModifiersReliability +2 · Power
++4%
+UnlockResearch: Oil Cooling
+
+Liquidliquid
+Radiator and water jacket.
+Unit cost+$260
+Weight+6 kg
+ModifiersReliability +8 · Power
++12% · Smoothness
++5
+UnlockResearch: Liquid
+Cooling
+
+Fuel system
+Single Carburetorcarb
+One carb feeds everything.
+Unit costbase
+Weightbase
+Modifiers—
+UnlockAvailable from start
+Multi-Carbmulticarb
+One carb per cylinder.
+Unit cost+$150
+Weight+2 kg
+ModifiersPower +6% ·
+Economy -3%
+UnlockResearch: Multi-
+Carburetor Bank
+
+Fuel Injectionefi
+Electronic fuelling.
+Unit cost+$380
+Weight+1 kg
+ModifiersPower +8% ·
+Economy +14% ·
+Reliability +6 · Tech
++10
+UnlockResearch: Fuel
+Injection
+Ride-by-Wire EFIefi2
+Electronic throttle bodies.
+Unit cost+$560
+Weight+1 kg
+ModifiersPower +10% ·
+Economy +18% ·
+Reliability +6 · Tech
++20
+UnlockResearch: Ride-by-
+Wire
+
+Ignition
+Pointspoints
+Mechanical contact breaker.
+Unit costbase
+Weightbase
+ModifiersReliability -6
+UnlockAvailable from start
+Electronicelectronic
+Transistorised, no maintenance.
+Unit cost+$80
+Weightbase
+ModifiersReliability +6 · Power
++2%
+UnlockResearch: Electronic
+Ignition
+Digital ECUecu
+Mapped ignition timing.
+Unit cost+$160
+Weightbase
+ModifiersReliability +8 · Power
++4% · Economy +4%
+UnlockResearch: Fuel
+Injection
+
+Casting material
+Cast Ironiron
+Heavy, cheap, durable.
+Unit costbase
+Weightbase
+ModifiersReliability +4
+UnlockAvailable from start
+Aluminiumaluminum
+Light castings, better heat shedding.
+Unit cost+$180
+Weight-9 kg
+ModifiersReliability 0
+UnlockResearch: Aluminium
+Engine Castings
+Magnesiummagnesium
+Exotic weight saving.
+Unit cost+$650
+Weight-14 kg
+ModifiersReliability -3 · Tech +5
+UnlockResearch: Magnesium
+Castings
+
+Tune
+Economyeconomy
+Mild cams, low revs, long life.
+Unit costbase
+Weightbase
+ModifiersPower -12% ·
+Economy +18% ·
+Reliability +8
+UnlockAvailable from start
+Balancedbalanced
+A little of everything.
+Unit cost+$60
+Weightbase
+Modifiers—
+UnlockAvailable from start
+
+Performanceperformance
+Hot cams, high revs, hard life.
+Unit cost+$220
+Weightbase
+ModifiersPower +15% ·
+Economy -14% ·
+Reliability -8
+UnlockAvailable from start
+
+ICE calculator
+All formulas below are the shipped implementation in lib/game/sim/engine.ts. Part
+modifiers multiply (power, economy) or add (reliability, smoothness).
+DISPLACEMENT
+cc = π/4 × bore² × stroke × cylinders / 1000
+SPECIFIC OUTPUT
+hp/L = 44 × Πpower-mods × (1 + (CR − 8) × 0.035)
+       × clamp(1 + (bore/stroke − 1) × 0.5, 0.75, 1.35)
+       × (1 + (cyl − 1) × 0.06) × (4-valve ? 1.12 : 1)
+       × (Race Engineering ? 1.05 : 1) × (Performance philosophy ? 1.08 : 1)
+hp   = cc/1000 × hp/L
+PEAK RPM & TORQUE
+pistonSpeed = base(cam) + tune ± 2.5 + (4-valve ? 1 : 0)
+peakRpm = round100(pistonSpeed × 60 × 1000 / (2 × stroke))
+torque (Nm) = hp × 7121 / peakRpm × 1.18
+WEIGHT
+kg = 16 + cc × 0.072 + cyl × 2.5 + Σ part weights
+RELIABILITY
+stress = (hp/L − 80) × 0.12 + (CR − 9) × 2.5
+engineerBonus = min(10, engineers × 0.4 × skill)
+philo = Reliability +10 | Performance −5
+reliability = clamp(68 + Σrel-mods − stress + engineerBonus + philo, 20, 98)
+ECONOMY (KM/L), EMISSIONS, NOISE, SMOOTHNESS
+economy = 28 × (0.5 / (cc/1000))^0.45 × (1 + Σecon-mods) × CR term
+emissions = clamp(72 + cc/60 − EFI 28 − ECU 8 − liquid 6 − VVT 6, 5, 100)
+noise = clamp(58 + hp × 0.14 − liquid 6 + perf tune 6, 40, 100)
+smoothness = clamp(48 + cyl × 6 + Σsmooth-mods, 10, 100)
+
+COST & DEVELOPMENT
+unitCost = (180 + cc × 1.1 + cyl × 120 + Σpart cost + hp × 3) × (Affordable ? 0.92 
+: 1)
+devCost  = 40,000 + cc × 60 + cyl × 15,000 + Σpart cost × 25 + researchedParts × 
+12,000
+devMonths = max(2, (3 + cyl × 0.5 + researchedParts × 0.4)
+            / ((1 + engineers × 0.04 × skill) × (1 + (R&D level − 1) × 0.12)))
+CHARACTER LABEL
+hp/L > 130 → "Screaming high-revver"
+torque/hp > 1.1 → "Torque monster"
+economy > 40 → "Frugal workhorse"
+smoothness > 75 → "Silky smooth"
+else → "Honest all-rounder"
+DESIGN INTENT
+The two tension knobs are compression and bore/stroke ratio. Both raise power for free
+in cost terms but push stress, and stress is the only thing that pulls reliability below the
+mid-60s early on. A 1960 player who copies real-world numbers (CR 8–9, square
+bore/stroke) gets a 70-ish reliability engine; one who chases 12:1 and a 1.3 ratio gets
+120 hp/L and a warranty bill.
+
+Electric drivetrain
+Unlocked by Electric Drivetrain (2006). The designer swaps geometry for motor
+power (kW), battery capacity (kWh), chemistry and motor type.
+Hub Motorhub
+Motor in the rear wheel. Simple, heavy
+unsprung mass.
+Unit cost+$300
+Weight+6 kg
+ModifiersHandling -6
+UnlockResearch: Electric
+Drivetrain
+Mid-Drivemid
+Frame-mounted motor with belt drive.
+Unit cost+$700
+Weightbase
+ModifiersHandling +4 · Power
++8%
+UnlockResearch: Mid-Drive
+Motor
+Dual Motordual
+Two motors, torque vectoring.
+Unit cost+$1,600
+Weight+12 kg
+ModifiersHandling +6 · Power
++25% · Tech +15 ·
+Safety +8
+UnlockResearch: Dual Motor
+BATTERY CHEMISTRIES
+ChemistryUnlockWh/kg$/kWhBase reliability
+Early Li-IonElectric Drivetrain150$65062
+Improved Li-IonImproved Li-Ion Cells200$38072
+High-Density Li-IonHigh-Density Cells260$22080
+Solid-StateSolid-State Battery400$18090
+
+ELECTRIC CALCULATOR
+kW   = motorKw × (1 + motor power mod)
+hp   = kW × 1.341      torque = kW × 3.1 Nm     peak rpm fixed 9,000
+batteryKg = kWh × 1000 / Wh/kg
+weight = motorKw × 0.42 + 10 + batteryKg + motor weight
+Wh/km  = 42 + motorKw × 0.32 + batteryKg × 0.1
+range (km) = kWh × 1000 / Wh/km   (× bike weight factor)
+reliability = clamp(chem + min(8, eng × 0.3 × skill) + Reliability 6 − (kW > 120 ? 
+6 : 0), 30, 97)
+unitCost = motorKw × 26 + kWh × $/kWh + 450 + motor cost
+devCost  = 120,000 + motorKw × 1,500 + kWh × 6,000 + motor cost × 40
+devMonths = max(3, (5 + kWh × 0.15) / (1 + eng × 0.04 × skill))
+emissions 0 · noise 30 · smoothness 95
+Electric bikes get +24 tech score, +6 comfort, ×0.9 acceleration time and a top-speed cap of 110 + 1.1 × kW
+km/h.
+Character: >100 kW “Silent rocket”, >15 kWh “Long-range cruiser”, otherwise “Urban electric”.
+
+S E C T I O N  0 6
+Motorcycle Categories
+Nine categories, each with its own customer group, stat weighting,
+typical price and a demand curve across the century. The category
+decides what “good” means for a bike and how large the pie is.
+Scooterunlock 1960
+Cheap, light urban transport. Huge volume, thin margins.
+CustomerCommuters
+Typical price (1960)$1,800
+SHARE OF MARKET BY YEAR
+1960
+30%
+1980
+22%
+2000
+26%
+2020
+30%
+2040
+28%
+STAT WEIGHTS
+Performance
+0.3
+Handling
+0.6
+Comfort
+1.0
+Reliability
+1.4
+Economy
+1.6
+Style
+0.8
+Tech
+0.4
+Safety
+0.6
+
+Cafe Racerunlock 1960
+Stripped-down classic with clip-ons and a hump seat. Style sells.
+CustomerEnthusiasts
+Typical price (1960)$4,200
+SHARE OF MARKET BY YEAR
+1960
+18%
+1975
+10%
+1995
+4%
+2012
+10%
+2040
+8%
+STAT WEIGHTS
+Performance
+1.0
+Handling
+1.1
+Comfort
+0.4
+Reliability
+0.8
+Economy
+0.6
+Style
+1.8
+Tech
+0.3
+Safety
+0.4
+
+Cruiserunlock 1960
+Low, loud and laid back. Torque and chrome matter more than lap times.
+CustomerCruiser riders
+Typical price (1960)$7,000
+SHARE OF MARKET BY YEAR
+1960
+14%
+1985
+18%
+2005
+20%
+2025
+12%
+2040
+8%
+STAT WEIGHTS
+Performance
+0.7
+Handling
+0.3
+Comfort
+1.3
+Reliability
+1.1
+Economy
+0.5
+Style
+1.6
+Tech
+0.4
+Safety
+0.6
+
+Dual Sportunlock 1965
+Light, tall and tough. Lives on dirt, survives on the road.
+CustomerAdventurers
+Typical price (1960)$4,500
+SHARE OF MARKET BY YEAR
+1965
+8%
+1980
+14%
+2000
+10%
+2040
+8%
+STAT WEIGHTS
+Performance
+0.8
+Handling
+1.3
+Comfort
+0.6
+Reliability
+1.4
+Economy
+0.9
+Style
+0.6
+Tech
+0.4
+Safety
+0.6
+
+Nakedunlock 1972
+The all-rounder. Exposed engine, upright ergonomics, broad appeal.
+CustomerEnthusiasts
+Typical price (1960)$6,500
+SHARE OF MARKET BY YEAR
+1972
+8%
+1990
+14%
+2010
+20%
+2040
+20%
+STAT WEIGHTS
+Performance
+1.1
+Handling
+1.1
+Comfort
+0.9
+Reliability
+1.0
+Economy
+0.9
+Style
+1.1
+Tech
+0.9
+Safety
+0.9
+
+Touringunlock 1975
+Continent crossers. Comfort, luggage and reliability above all.
+CustomerTourers
+Typical price (1960)$14,000
+SHARE OF MARKET BY YEAR
+1975
+4%
+1995
+8%
+2015
+8%
+2040
+6%
+STAT WEIGHTS
+Performance
+0.7
+Handling
+0.5
+Comfort
+1.8
+Reliability
+1.4
+Economy
+0.8
+Style
+0.7
+Tech
+1.2
+Safety
+1.2
+
+Sportbikeunlock 1983
+Full fairing, high revs, razor handling. Halo product for the brand.
+CustomerEnthusiasts
+Typical price (1960)$11,000
+SHARE OF MARKET BY YEAR
+1983
+5%
+1998
+16%
+2010
+10%
+2040
+7%
+STAT WEIGHTS
+Performance
+1.9
+Handling
+1.6
+Comfort
+0.2
+Reliability
+0.7
+Economy
+0.3
+Style
+1.2
+Tech
+1.3
+Safety
+0.7
+
+Adventureunlock 1988
+Big, capable and expensive. The modern premium segment.
+CustomerAdventurers
+Typical price (1960)$15,000
+SHARE OF MARKET BY YEAR
+1988
+3%
+2005
+8%
+2020
+14%
+2040
+14%
+STAT WEIGHTS
+Performance
+0.9
+Handling
+1.0
+Comfort
+1.4
+Reliability
+1.4
+Economy
+0.9
+Style
+0.9
+Tech
+1.3
+Safety
+1.2
+
+Electricunlock 2008 · Electric Drivetrain
+Silent torque. Range, charging and price decide the winner.
+CustomerEco-conscious
+Typical price (1960)$12,000
+SHARE OF MARKET BY YEAR
+2008
+1%
+2015
+3%
+2025
+12%
+2035
+30%
+2050
+45%
+STAT WEIGHTS
+Performance
+1.0
+Handling
+0.9
+Comfort
+0.9
+Reliability
+1.0
+Economy
+1.8
+Style
+1.0
+Tech
+1.5
+Safety
+1.0
+
+Customer groups
+Appeal is computed per group with its own weighting, shown in the designer so
+the player can see who a bike is for.
+
+GroupCares aboutPerfHandComfRelEconStyleTechS
+CommutersPrice,
+economy
+and
+reliability
+0.30.611.51.70.70.40
+EnthusiastsPower,
+handling
+and style
+1.81.60.30.70.31.310
+TourersComfort,
+range and
+features
+0.70.61.81.30.80.71.21.
+Cruiser
+riders
+Torque,
+style and
+presence
+0.70.31.31.10.51.70.40
+AdventurersToughness,
+suspension
+and
+reliability
+0.91.11.21.50.90.811
+Eco-
+conscious
+Range,
+efficiency
+and
+technology
+0.90.80.911.911.51
+
+Category base offsets
+Each category shifts the chassis baseline before parts are applied.
+CategoryWeightCostHandlingComfortStyleStyle-fit rule
+Scooter−22 kg+$250−5+6−4+6 safety; frontal
+area 0.65 m²
+Cafe
+Racer
+−6 kg+$420+4−8+8Wire wheels +6,
+pressed steel −4
+Cruiser+38 kg+$700−14+10+6Wire wheels +6,
+pressed steel −4;
+Cd +0.08
+Dual
+Sport
+−18 kg+$380+6−4−2Knobby tyres +4
+else −3; Cd +0.05
+Naked0+$520+4+2+2No fairing +4 else
+−4
+Touring+55 kg+$1,600−12+200Touring fairing +8
+else −8
+Sportbike−4 kg+$900+10−16+6Full/winglet fairing
++8 else −10
+Adventure+28 kg+$1,300−2+12+2Knobby tyres +4
+else −3; Cd +0.05
+Electric0+$8000+4+4—
+
+S E C T I O N  0 7
+Bike Design System
+& Parts Catalogue
+A bike is an engine plus twelve part decisions, a quality tier and a paint
+job. The designer shows the bike assembling in 2D and 3D while the stat
+panel updates live.
+Assembly order
+Both the 2D sprite and the 3D stage build the bike in these nine stages; the title-
+screen showcase plays the same sequence.
+1. engine2. exhaust3. chassis4. suspension5. brakes6. wheels
+7. body8. electronics9. paint
+
+Frames (chassis)
+Stiffness is the frameʼs main contribution to handling: handling gains 0.25 points
+per stiffness point.
+Backbonebackbone
+A single spine tube. Cheap and light but
+flexy.
+Unit cost+$150
+Weight+14 kg
+ModifiersStiffness 30 · Comfort
++4
+UnlockAvailable from start
+Single Cradlecradle
+One downtube cradles the engine.
+Unit cost+$220
+Weight+18 kg
+ModifiersStiffness 45
+UnlockAvailable from start
+
+Double Cradledoublecradle
+Twin downtubes. Stiff and heavy.
+Unit cost+$320
+Weight+24 kg
+ModifiersStiffness 60
+UnlockResearch: Double
+Cradle Frame
+Trellistrellis
+Triangulated tubes. Light and stiff.
+Unit cost+$520
+Weight+15 kg
+ModifiersStiffness 75 · Style
++10
+UnlockResearch: Trellis
+Frame
+Perimeterperimeter
+Beams around the engine.
+Unit cost+$560
+Weight+20 kg
+ModifiersStiffness 80
+UnlockResearch: Perimeter
+Frame
+Twin-Spartwinspar
+Modern superbike architecture.
+Unit cost+$820
+Weight+16 kg
+ModifiersStiffness 95 · Tech +6
+UnlockResearch: Twin-Spar
+Frame
+
+Monocoquemonocoque
+Structural bodywork.
+Unit cost+$1,800
+Weight+9 kg
+ModifiersStiffness 100 · Tech
++15 · Style +8
+UnlockResearch: Monocoque
+Chassis
+Frame materials
+Steelsteel
+Strong, cheap, heavy.
+Unit costbase
+Weightbase
+ModifiersReliability +4
+UnlockAvailable from start
+Aluminiumaluminum
+Roughly 35% lighter.
+Unit cost+$420
+Weight-7 kg
+ModifiersHandling +5
+UnlockResearch: Aluminium
+Frame
+Carbon Fibrecarbon
+Exotic and feather-light.
+Unit cost+$2,400
+Weight-11 kg
+ModifiersHandling +8 · Tech
++10 · Style +8 ·
+Reliability -3
+UnlockResearch: Carbon
+Fibre
+
+Front suspension (forks)
+Telescopictelescopic
+Basic damper-rod forks.
+Unit cost+$180
+Weightbase
+Modifiers—
+UnlockAvailable from start
+Cartridgecartridge
+Real damping circuits.
+Unit cost+$420
+Weightbase
+ModifiersHandling +8 · Comfort
++6
+UnlockResearch: Cartridge
+Forks
+
+Upside-Downusd
+Stiffer, lighter unsprung mass.
+Unit cost+$780
+Weight-1 kg
+ModifiersHandling +14 ·
+Comfort +4 · Style +6
+UnlockResearch: Upside-
+Down Forks
+Semi-Activesemiactive
+Electronically adaptive damping.
+Unit cost+$1,900
+Weight+1 kg
+ModifiersHandling +18 ·
+Comfort +18 · Tech
++15
+UnlockResearch: Semi-Active
+Suspension
+
+Rear suspension (shocks)
+Twin Shocksdual
+Classic look, limited travel.
+Unit cost+$140
+Weightbase
+ModifiersStyle +4
+UnlockAvailable from start
+Monoshockmono
+Central shock with more travel.
+Unit cost+$320
+Weight-2 kg
+ModifiersHandling +8 · Comfort
++6
+UnlockResearch: Monoshock
+
+Linkage Monolinkage
+Rising-rate linkage.
+Unit cost+$480
+Weight-1 kg
+ModifiersHandling +12 ·
+Comfort +10
+UnlockResearch: Rising-Rate
+Linkage
+Semi-Activesemiactive
+Adapts to load and road.
+Unit cost+$1,500
+Weight+1 kg
+ModifiersHandling +15 ·
+Comfort +20 · Tech
++12
+UnlockResearch: Semi-Active
+Suspension
+
+Front brakes
+Braking score = Σ braking mods − (weight − 180) × 0.08 + 4 if a rear disc is fitted.
+A rear disc is a checkbox unlocked with Disc Brake.
+Drumdrum
+Fades when hot.
+Unit cost+$60
+Weightbase
+ModifiersBraking +30
+UnlockAvailable from start
+Single Discsingle
+Hydraulic disc.
+Unit cost+$220
+Weight+1 kg
+ModifiersBraking +55 · Tech +3
+UnlockResearch: Disc Brake
+
+Twin Disctwin
+Two front discs.
+Unit cost+$420
+Weight+3 kg
+ModifiersBraking +72 · Tech +5
+UnlockResearch: Twin Discs
+Radial Calipersradial
+Radially mounted twin calipers.
+Unit cost+$760
+Weight+2 kg
+ModifiersBraking +86 · Tech +8
+· Style +4
+UnlockResearch: Radial
+Calipers
+Monoblockmonoblock
+Billet calipers, maximum feel.
+Unit cost+$1,300
+Weight+1 kg
+ModifiersBraking +96 · Tech
++10 · Style +6
+UnlockResearch: Monoblock
+Calipers
+
+ABS
+Nonenone
+Rider skill only.
+Unit costbase
+Weightbase
+Modifiers—
+UnlockAvailable from start
+ABSabs
+Anti-lock braking.
+Unit cost+$380
+Weight+2 kg
+ModifiersSafety +25 · Braking
++6 · Tech +8
+UnlockResearch: ABS
+Cornering ABScornering
+Lean-sensitive ABS.
+Unit cost+$720
+Weight+2 kg
+ModifiersSafety +40 · Braking
++10 · Tech +16
+UnlockResearch: Cornering
+ABS
+REGULATORY HOOK
+After the ABS Mandate event (Europe, 2016+), any non-scooter without ABS loses 35%
+of its European attraction. After Emissions Regulations (1998+) with the compliance
+choice taken, any non-EFI combustion bike loses 15% attraction everywhere.
+
+Wheels
+Wire Spokespoke
+Classic, tough, heavy.
+Unit cost+$160
+Weightbase
+ModifiersStyle +6 · Comfort +3
+UnlockAvailable from start
+Pressed Steelsteel
+Cheapest option.
+Unit cost+$90
+Weight+2 kg
+ModifiersStyle -6
+UnlockAvailable from start
+Cast Alloyalloy
+Lighter and stiffer.
+Unit cost+$320
+Weight-4 kg
+ModifiersHandling +6 · Tech +3
+UnlockResearch: Cast Alloy
+Wheels
+Forged Alloyforged
+Half the unsprung mass.
+Unit cost+$1,200
+Weight-8 kg
+ModifiersHandling +12 · Tech
++6 · Style +4
+UnlockResearch: Forged
+Wheels
+
+Carboncarbon
+Ultimate lightness.
+Unit cost+$3,200
+Weight-11 kg
+ModifiersHandling +16 · Tech
++10 · Style +8 ·
+Reliability -2
+UnlockResearch: Carbon
+Fibre
+
+Tyres
+Commutercommuter
+Long life, modest grip.
+Unit cost+$80
+Weightbase
+ModifiersEconomy +4% ·
+Reliability +3 ·
+Handling -4
+UnlockAvailable from start
+Touringtouring
+Mileage with decent grip.
+Unit cost+$140
+Weightbase
+ModifiersComfort +6 · Handling
++2
+UnlockAvailable from start
+
+Sport Radialsport
+Grip for the road.
+Unit cost+$220
+Weight-1 kg
+ModifiersHandling +12 · Braking
++5 · Economy -3%
+UnlockResearch: Radial Tyres
+Tracktrack
+Maximum grip, short life.
+Unit cost+$340
+Weight-1 kg
+ModifiersHandling +18 · Braking
++8 · Comfort -6 ·
+Economy -6% ·
+Reliability -4
+UnlockResearch: Radial Tyres
+Knobbyoffroad
+Dirt grip.
+Unit cost+$160
+Weight+1 kg
+ModifiersHandling -2 · Comfort
+-3
+UnlockAvailable from start
+Tyres also scale acceleration time: Track ×0.93, Sport ×0.96, Commuter ×1.05.
+
+Bodywork (fairings)
+The fairing sets the drag coefficient used in the top-speed formula. The Wind
+Tunnel technology multiplies Cd by 0.94 on any faired bike.
+Nonenone
+Naked.
+Unit costbase
+Weightbase
+ModifiersCd 0.62
+UnlockAvailable from start
+Half Fairinghalf
+Headlight cowl and screen.
+Unit cost+$240
+Weight+4 kg
+ModifiersCd 0.55 · Comfort +4
+UnlockResearch: Half Fairing
+
+Full Fairingfull
+Fully enclosed.
+Unit cost+$620
+Weight+9 kg
+ModifiersCd 0.46 · Comfort +5 ·
+Style +4
+UnlockResearch: Full Fairing
+Touring Fairingtouring
+Tall screen and panniers.
+Unit cost+$980
+Weight+22 kg
+ModifiersCd 0.5 · Comfort +22 ·
+Safety +4
+UnlockResearch: Full Fairing
+Aero Wingletswinglets
+Downforce wings on a full fairing.
+Unit cost+$1,400
+Weight+10 kg
+ModifiersCd 0.44 · Handling +6
+· Tech +12 · Style +6
+UnlockResearch: Aero
+Winglets
+
+Exhausts
+Exhausts change power, weight and style — and they physically shape the engine
+sound: gain, low-pass cutoff (Hz), bass boost and playback rate applied to the
+layoutʼs recorded sample.
+Stock Mufflerstock
+Quiet, heavy, legal everywhere.
+Unit costbase
+Weightbase
+ModifiersReliability +2
+UnlockAvailable from start
+Twin Pipestwin
+A silencer each side. Classic look.
+Unit cost+$140
+Weight+3 kg
+ModifiersStyle +5 · Comfort +1
+UnlockAvailable from start
+
+Megaphonemegaphone
+Open cone. Loud, light and raw.
+Unit cost+$220
+Weight-4 kg
+ModifiersPower +4% · Style +7
+· Comfort -4 ·
+Reliability -1
+UnlockResearch: Tuned
+Exhausts
+Slip-on Canslipon
+Aftermarket style silencer.
+Unit cost+$260
+Weight-2 kg
+ModifiersPower +3% · Style +4
+UnlockResearch: Tuned
+Exhausts
+Full Systemfull
+Tuned headers and collector. Real
+power.
+Unit cost+$480
+Weight-5 kg
+ModifiersPower +7% · Style +4
+· Tech +3
+UnlockResearch: Tuned
+Exhausts
+Under-seat Exhaustunderseat
+Pipes routed under the tail. Sharp looks.
+Unit cost+$620
+Weight+1 kg
+ModifiersStyle +10 · Handling
++1 · Comfort -3 · Tech
++4
+UnlockResearch: Full Fairing
+
+Titanium Race Systemtitanium
+Featherweight, ear-splitting, expensive.
+Unit cost+$1,500
+Weight-9 kg
+ModifiersPower +9% · Style +8
+· Tech +8 · Comfort -5
+UnlockResearch: Titanium
+Exhausts
+EXHAUST AUDIO SHAPING
+ExhaustGainLow-pass (Hz)Bass (dB)Rate
+Stock Muffler0.551,400+0×1
+Twin Pipes0.72,200+3×0.98
+Megaphone15,200+6×1.03
+Slip-on Can0.853,400+2×1
+Full System0.94,200+4×1.02
+Under-seat Exhaust0.83,800+1×1.05
+Titanium Race System16,500+5×1.06
+
+Gearboxes
+4-Speed4
+Simple and cheap.
+Unit cost+$160
+Weightbase
+ModifiersReliability +3
+UnlockAvailable from start
+5-Speed5
+The classic.
+Unit cost+$240
+Weight+1 kg
+Modifiers—
+UnlockAvailable from start
+6-Speed6
+Closer ratios, better economy at speed.
+Unit cost+$340
+Weight+2 kg
+ModifiersEconomy +4% ·
+Power +2%
+UnlockYear 1972
+CVT Automaticcvt
+Twist and go. Scooter staple.
+Unit cost+$220
+Weight+3 kg
+ModifiersComfort +8 · Economy
+-4% · Reliability -2
+UnlockAvailable from start
+Dual-Clutchdct
+Automatic with instant shifts.
+Unit cost+$1,100
+Weight+8 kg
+ModifiersComfort +12 · Tech
++14 · Reliability -2
+UnlockResearch: Ride-by-
+Wire
+Single-Speedsingle
+Electric direct drive.
+Unit cost+$120
+Weight-6 kg
+ModifiersReliability +8 ·
+Comfort +6
+UnlockResearch: Electric
+Drivetrain
+CVT caps top speed at 140 km/h. Single-speed is only valid with an electric drivetrain.
+
+Electronics (multi-select)
+Cruise Controlcruise
+Lock a speed on the highway.
+Unit cost+$120
+Weightbase
+ModifiersComfort +8 · Tech +5
+UnlockResearch: Cruise
+Control
+Riding Modesriding_modes
+Rain / Road / Sport maps.
+Unit cost+$90
+Weightbase
+ModifiersTech +8 · Safety +6
+UnlockResearch: Riding
+Modes
+Traction Controltraction_control
+Stops wheelspin.
+Unit cost+$180
+Weightbase
+ModifiersTech +10 · Safety +14
+UnlockResearch: Traction
+Control
+Quickshifterquickshifter
+Clutchless shifting.
+Unit cost+$160
+Weightbase
+ModifiersTech +7 · Handling +2
+UnlockResearch: Quickshifter
+IMU Packageimu
+Lean-sensitive electronics.
+Unit cost+$260
+Weightbase
+ModifiersTech +12 · Safety +10
+UnlockResearch: Inertial
+Measurement Unit
+TFT Dashtft
+Colour display, phone connectivity.
+Unit cost+$220
+Weightbase
+ModifiersTech +10 · Style +4
+UnlockResearch: TFT
+Dashboard
+LED Lightingled
+Bright, modern lighting.
+Unit cost+$110
+Weight-1 kg
+ModifiersTech +4 · Style +5 ·
+Safety +4
+UnlockResearch: LED
+Lighting
+Radar Assistradar
+Adaptive cruise, blind spot.
+Unit cost+$900
+Weight+1 kg
+ModifiersTech +20 · Safety +18
+· Comfort +6
+UnlockResearch: Radar Rider
+Assist
+
+Quality tier
+A single slider that scales the whole bill of materials and nudges reliability, style
+and comfort.
+TierNameCost multiplierReliabilityStyleComfortDev cost delta
+1Budget×0.85-8-8-6$-20k
+2Standard×1000+$0k
+3Premium×1.22586+$20k
+4Luxury×1.581412+$40k
+5Bespoke×2102216+$60k
+Luxury and Bespoke add 4 kg of trim.
+Paint & finish
+Racing Red
+#c8102e
+Signal Orange
+#ff6a1a
+Sunburst Yellow
+#f2c230
+British Green
+#1f5a3a
+Teal Mist
+#22c8a8
+Ocean Blue
+#1f5fd1
+Midnight Navy
+#15213a
+Plum
+#6a2c6e
+Pearl White
+#e9ecef
+Silver
+#a9b1ba
+Gunmetal
+#4a5560
+Jet Black
+#121417
+FinishStyle bonusRender treatment
+Gloss0Standard specular
+Matte+2Low roughness, no highlight
+Satin+3Soft highlight
+Metallic+3Flake highlight band
+Chrome+5Mirror highlight; unlocks the Chrome Dreams achievement
+A separate accent colour is applied to stripes, seat piping and wheel rims. Paint has no cost or
+stat effect beyond finish.
+
+Bike calculator
+lib/game/sim/bike.ts. Σ denotes the sum of a modifier across all fitted parts.
+WEIGHT & POWER
+weight = engine kg + 62 + category offset + Σ part kg + (quality ≥ 4 ? 4 : 0)
+hp = engine hp × (1 + gearbox power + exhaust power [ICE only])
+ACCELERATION 0–100 KM/H (S)
+pw = hp / (weight + 80 kg rider)
+accel = clamp(2.1 / pw^0.85 × tyre factor × (EV ? 0.9 : 1), 2.4, 30)
+TOP SPEED (KM/H)
+Cd = fairing Cd (× 0.94 with Wind Tunnel) + cruiser 0.08 | adv/offroad 0.05
+A  = scooter 0.65 m² | else 0.75 m²
+v  = (hp × 745.7 × 0.9 / (0.5 × 1.2 × Cd × A))^(1/3) × 3.6
+CVT cap 140 · EV cap 110 + 1.1 × kW · clamp 50–340
+HANDLING / COMFORT / BRAKING
+handling = clamp(34 + stiffness × 0.25 + Σhand + cat − (weight − 170) × 0.15 + 
+boxer 3 − EV 2, 5, 100)
+comfort  = clamp(38 + Σcomf + cat + engine smoothness × 0.18 + quality + EV 6, 5, 
+100)
+braking  = clamp(Σbrake − (weight − 180) × 0.08 + rear disc 4, 5, 100)
+RELIABILITY / SAFETY / TECH
+reliability = clamp(engine rel × 0.55 + 20 + Σrel + quality + Quality Circles 3 + 
+Reliability philo 5, 15, 98)
+safety = clamp(18 + braking × 0.32 + Σsafety + touring fairing 4 + scooter 6, 5, 
+100)
+tech   = clamp(Σtech + EFI 8 | RbW 14 + VVT 6 + EV 24 + liquid 3 + Innovation 6, 
+0, 100)
+STYLE
+designerBonus = min(14, designers × 1.2 × skill)
+style = clamp(46 + Σstyle + cat + quality + designerBonus + style-fit + finish + V 
+3 + triple 2, 5, 100)
+
+ECONOMY & RANGE
+weightFactor = 1 − (weight − 180) × 0.0012
+ICE: km/L = engine economy × (1 + Σecon) × weightFactor ; range = km/L × 16 L
+EV : Wh/km from engine ; range = engine range × weightFactor
+economyScore = ICE (km/L − 10) × 2.2 | EV range / 4
+OVERALL & APPEAL
+performanceScore = clamp((topSpeed − 40) × 0.32 + (20 − accel) × 2, 0, 100)
+overall = Σ(category weight × stat) / Σ weights      (0–100)
+appeal[group] = Σ(group weight × stat) / Σ weights   (× 1.12 adventurer w/ 
+Adventure, × 1.1 commuter w/ Affordable)
+COST & DEVELOPMENT
+unitCost = (engine cost + 420 + cat cost + Σpart cost + typicalPrice × 0.2)
+           × quality mult × (Lean ? 0.9 : 1) × (Affordable 0.94 | Luxury 1.05)
+devCost  = 40,000 + unitCost × 15 + researchedParts × 12,000 + (quality − 2) × 
+20,000
+devMonths = max(2, (4 + researchedParts × 0.35)
+            / ((1 + eng × 0.03 × skill + designers × 0.02) × (1 + (R&D − 1) × 
+0.12)))
+
+Model lifecycle
+StatusMeaningTransitions
+developingDev cost paid; counting down
+devMonths (blocked until the engine is
+ready)
+→ ready when devMonthsLeft
+≤ 0; review generated
+readyPrototype reviewed; price can be set→ production via Factory line;
+→ retired
+productionAssigned to ≥1 line; inventory
+accumulates and sells
+→ ready when unassigned
+from all lines; → retired
+retiredFrees a model slot; keeps sales historyTerminal
+Facelift re-opens the designer on an existing model with generation + 1 and a
+fresh launch year (resets the freshness penalty).
+Trim clones a model as a sibling for a different price point (e.g. Budget and
+Premium versions sharing an engine).
+Default model names are generated per category (e.g. Clubman 250, Razor
+1000, Volt 300) and are editable.
+
+S E C T I O N  0 8
+Research & Technology Tree
+69 technologies in ten categories. Each has a feasibility year, a research-
+point price, a cash price, a base duration and prerequisites. Only one
+project runs at a time.
+Research economy
+RESEARCH POINTS PER MONTH
+RP/mo = round(engineers × 2.2 × skill × (Innovation ? 1.15 : 1)
+          × (1 + 0.1 × active race entries) + 2 + 2 × (R&D level − 1))
+RESEARCH SPEED (MONTHS CONSUMED PER TICK)
+speed = clamp(0.6 + engineers × 0.06 × skill, 0.6, 2.5)
+        × (Innovation ? 1.15 : 1) × (1 + 0.15 × (R&D level − 1))
+Starting a project spends the RP and cash immediately. Cancelling refunds 50%
+of RP, no cash.
+A race win grants +20 RP, a podium +8 RP — racing is a research accelerator
+by design.
+Events can grant lump RP: Efficiency programme +120, Emissions compliance
++150, Battery licence +300.
+Technologies are gated by year so a 1960 company cannot rush to fuel
+injection; the tree is also the game's history lesson.
+
+Engine (20)
+
+YearTechnologyRPCashMonthsRequiresUnlocks
+1960Parallel Twin
+Two cylinders side by
+side. Smoother and
+more powerful than a
+single.
+40$60k6—Parallel twin
+engine layout
+1960V-Twin
+Narrow, torquey and
+full of character. The
+cruiser heart.
+50$70k6—V-twin engine
+layout
+1962Overhead Cam (SOHC)
+A single overhead cam
+allows higher revs than
+pushrods.
+60$80k7—SOHC valvetrain
+1963Tuned Exhausts
+Header lengths,
+collectors and
+megaphones tuned on
+the dyno.
+40$45k4—Megaphone,
+slip-on and full
+exhaust systems
+1965Boxer Twin
+Horizontally opposed
+cylinders with a very
+low centre of gravity.
+80$100k8Parallel TwinBoxer engine
+layout
+1965Multi-Carburetor Bank
+One carburetor per
+cylinder for crisper
+response.
+60$70k5Parallel TwinMultiple
+carburetors
+1966Aluminium Engine
+Castings
+Lighter cases and
+cylinders.
+80$100k7—Aluminium
+engine material
+1968Inline Triple
+Three cylinders in a
+row: twin torque, four-
+cylinder top end and an
+unmistakable howl.
+95$120k7Parallel TwinInline-3 engine
+layout
+1968Oil Cooling
+An oil cooler keeps a
+hard-working air-
+cooled engine alive.
+70$90k6—Air/oil cooling
+1969Inline Four
+Smooth, high-revving
+multi-cylinder power.
+120$160k9Parallel Twin,
+Overhead Cam
+(SOHC)
+Inline-4 engine
+layout
+1972Double Overhead Cam
+Two cams, direct valve
+actuation, stratospheric
+redlines.
+140$180k9Overhead Cam
+(SOHC)
+DOHC valvetrain
+
+YearTechnologyRPCashMonthsRequiresUnlocks
+1974Electronic Ignition
+No more points to
+adjust. Reliability
+jumps.
+90$110k6—Electronic
+ignition
+19754-Valve Heads
+More valve area means
+more air and more
+power.
+130$170k8Overhead Cam
+(SOHC)
+4 valves per
+cylinder
+1976Liquid Cooling
+Stable temperatures
+allow higher
+compression and
+tighter tolerances.
+160$200k10Oil CoolingLiquid cooling
+1978Inline Six
+Silky, heavy, and utterly
+unique.
+240$350k12Inline FourInline-6 layout
+1982V-Four
+Compact four-cylinder
+power with V-twin
+character.
+260$380k12V-Twin, Inline
+Four
+V4 engine layout
+1985Fuel Injection
+Precise electronic
+fuelling improves
+economy, emissions
+and power.
+220$320k12Electronic
+Ignition, Multi-
+Carburetor
+Bank
+EFI and digital
+ECU
+1996Magnesium Castings
+Exotic, expensive,
+feather-light engine
+covers.
+300$500k10Aluminium
+Engine
+Castings
+Magnesium
+engine material
+2004Variable Valve Timing
+Torque everywhere and
+a wild top end.
+420$700k14Double
+Overhead
+Cam, Fuel
+Injection
+VVT valvetrain
+2006Ride-by-Wire
+Electronic throttle
+enables riding modes
+and traction control.
+380$650k12Fuel InjectionAdvanced EFI;
+required for rider
+aids
+
+Chassis (6)
+YearTechnologyRPCashMonthsRequiresUnlocks
+1960Double Cradle Frame
+Twin downtubes for a
+stiffer, heavier frame.
+40$50k5—Double cradle
+frame
+1978Trellis Frame
+Triangulated steel tubes.
+Light, stiff and beautiful.
+150$220k9Double Cradle
+Frame
+Trellis frame
+1980Perimeter Frame
+Beams wrap the engine
+for a short, rigid path
+between axles.
+180$260k10Double Cradle
+Frame
+Perimeter
+frame
+1984Aluminium Frame
+Welded aluminium
+beams shed serious
+weight.
+220$340k11Perimeter
+Frame
+Aluminium
+frame material
+1988Twin-Spar Frame
+The definitive superbike
+chassis.
+260$400k11Aluminium
+Frame
+Twin-spar
+frame
+2008Monocoque Chassis
+The bodywork is the
+frame.
+480$900k14Twin-Spar
+Frame, Carbon
+Fibre
+Monocoque
+chassis
+
+Suspension (5)
+YearTechnologyRPCashMonthsRequiresUnlocks
+1974Monoshock
+One central shock
+with more travel
+and better control.
+120$150k8—Monoshock
+rear
+1980Cartridge Forks
+Proper damping
+circuits inside the
+fork.
+140$180k8—Cartridge fork
+1981Rising-Rate
+Linkage
+Progressive rear
+suspension.
+160$200k8MonoshockLinkage
+monoshock
+1988Upside-Down
+Forks
+Stiffer, lighter
+unsprung mass.
+200$280k9Cartridge ForksUSD fork
+2012Semi-Active
+Suspension
+Damping adjusts
+itself a hundred
+times a second.
+520$1M14Upside-Down Forks,
+Rising-Rate Linkage,
+Inertial Measurement
+Unit
+Semi-active
+fork and
+shock
+
+Brakes (6)
+YearTechnologyRPCashMonthsRequiresUnlocks
+1968Disc Brake
+Hydraulic disc
+braking replaces
+fading drums.
+80$100k6—Single front disc,
+rear disc
+1974Twin Discs
+Two front discs for
+serious stopping
+power.
+110$140k6Disc BrakeTwin front disc
+1988ABS
+Anti-lock braking
+makes every rider
+safer.
+260$420k10Disc Brake,
+Electronic
+Ignition
+ABS option;
+required in
+Europe after 2016
+1998Radial Calipers
+Rigid radial
+mounting improves
+feel and power.
+240$380k8Twin DiscsRadial calipers
+2006Monoblock
+Calipers
+Machined from a
+single billet.
+320$520k9Radial CalipersMonoblock
+calipers
+2014Cornering ABS
+ABS that
+understands lean
+angle.
+540$1.10M12ABS, Inertial
+Measurement
+Unit
+Cornering ABS
+
+Electronics (8)
+YearTechnologyRPCashMonthsRequiresUnlocks
+1990Cruise Control
+A tourer essential.
+140$220k6Electronic
+Ignition
+Cruise control
+2008Traction Control
+Controls wheelspin
+electronically.
+420$760k12Ride-by-WireTraction control
+electronics
+2008Riding Modes
+Rain, Road, Sport at
+the push of a
+button.
+300$500k8Ride-by-WireRiding modes
+2010Quickshifter
+Clutchless up and
+down shifts.
+260$420k7Ride-by-WireQuickshifter
+2010LED Lighting
+Brighter, lighter,
+cooler.
+160$260k5—LED lighting and
+adaptive
+cornering lights
+2012Inertial
+Measurement Unit
+A six-axis sensor
+that knows exactly
+what the bike is
+doing.
+480$900k12Traction ControlIMU; enables
+cornering ABS,
+semi-active
+suspension
+2014TFT Dashboard
+Full colour display
+with connectivity.
+240$400k6Fuel InjectionTFT dash and
+smartphone
+connectivity
+2021Radar Rider Assist
+Adaptive cruise and
+blind-spot
+detection.
+700$1.80M14Inertial
+Measurement
+Unit, TFT
+Dashboard
+Radar assist
+
+Aerodynamics (4)
+YearTechnologyRPCashMonthsRequiresUnlocks
+1970Half Fairing
+Wind protection for the
+rider's torso.
+60$80k5—Half fairing
+1980Full Fairing
+Fully enclosed
+bodywork for top
+speed.
+140$200k8Half FairingFull fairing and
+touring fairing
+1995Wind Tunnel
+Programme
+Measured drag
+reduction, better
+cooling flow.
+300$600k10Full Fairing-6% drag on all
+faired bikes
+2016Aero Winglets
+Downforce for stability
+at speed.
+460$1M10Wind Tunnel
+Programme
+Winglet fairing
+Materials (5)
+YearTechnologyRPCashMonthsRequiresUnlocks
+1972Cast Alloy Wheels
+Lighter and stiffer
+than wire spokes.
+90$120k6—Cast alloy wheels
+1983Radial Tyres
+Grip and stability
+transformed.
+120$160k6—Sport and track tyres
+1992Carbon Fibre
+Composite bodywork
+and structural parts.
+320$600k10Aluminium
+Frame
+Carbon frame
+material, carbon
+wheels (with forged)
+1996Titanium Exhausts
+Aerospace tubing for
+race-grade systems.
+220$380k8Tuned
+Exhausts
+Titanium race exhaust
+1996Forged Wheels
+Half the unsprung
+weight.
+240$420k8Cast Alloy
+Wheels
+Forged alloy wheels
+
+Manufacturing (5)
+YearTechnologyRPCashMonthsRequiresUnlocks
+1960Moving Assembly
+Line
+Workers stay put,
+bikes move.
+50$80k6—+20% line capacity
+1970Quality Circles
+Workers own quality
+on the line.
+100$120k7Moving
+Assembly
+Line
+-30% defect rate
+1982Robotic Welding
+Robots weld frames
+with perfect
+repeatability.
+220$400k10Quality
+Circles
+Automation level 2,
++25% capacity
+1990Lean Production
+Just-in-time parts,
+zero waste.
+260$450k9Robotic
+Welding
+-10% unit cost
+2010Digital Factory
+Sensors on every
+station, simulation of
+every change.
+480$1.20M12Lean
+Production
+Automation level 3,
++30% capacity,
+-40% defects
+
+Electric (7)
+YearTechnologyRPCashMonthsRequiresUnlocks
+2006Electric Drivetrain
+Motor, controller
+and battery pack as
+a system.
+500$1.20M14Ride-by-WireElectric engine
+designer and
+Electric
+category
+2012Improved Li-Ion
+Cells
+Density up 30%,
+cost down 25%.
+600$1.50M12Electric DrivetrainGen 2 battery
+chemistry
+2013Mid-Drive Motor
+A compact motor in
+the frame drives
+through a belt.
+450$1M10Electric DrivetrainMid-drive
+motor type
+2014DC Fast Charging
+20 to 80% in half an
+hour.
+400$900k8Electric Drivetrain+15% EV
+appeal
+2019High-Density Cells
+Another 30%
+density and active
+thermal
+management.
+800$2.20M14Improved Li-Ion
+Cells
+Gen 3 battery
+chemistry
+2022Dual Motor
+Torque vectoring on
+two wheels.
+700$2M12Mid-Drive Motor,
+Inertial
+Measurement Unit
+Dual motor
+type
+2029Solid-State Battery
+No liquid
+electrolyte, no fire
+risk, twice the
+density.
+1500$5M20High-Density
+Cells
+Solid-state
+chemistry
+Racing (3)
+YearTechnologyRPCashMonthsRequiresUnlocks
+1960Racing Department
+A dedicated team to
+prepare race machines.
+60$100k6—Enter club racing
+1975Race Engineering
+Data acquisition and
+lessons flowing back to
+the road bikes.
+200$300k9Racing
+Department
+National series;
++5% hp on all
+engines
+1985Factory Race Team
+Full works effort with
+star riders.
+400$800k12Race
+Engineering
+World series;
+racing wins boost
+reputation 2x
+
+KNOWN DATA ISSUE
+inline_triple is declared twice in lib/game/data/tech.ts with slightly different
+RP/months (90/8 vs 95/7). TECH_MAP keeps the last entry, so the game uses 95 RP
+over 7 months; the Research list shows the technology twice. Remove the first entry
+before ship.
+
+S E C T I O N  0 9
+Manufacturing,
+Factory & Headquarters
+Production turns a ready design into inventory. Capacity, defects and
+unit cost are driven by lines, automation, workers, quality control,
+manufacturing technologies and the two headquarters offices.
+Factory screen art. Lines are shown as cards with the assigned modelʼs sprite.
+
+Production lines
+BASE CAPACITY
+150 / mo
+Per line, automation 0
+LINE COST
+$150k × (1 + 0.5 × lines)
+2nd line $225k, 3rd $300k...
+WORKERS PER LINE
+15
+−30% per automation level
+LINE UPKEEP
+$4,000 / mo
++ $3,000 per automation level
+LINE CAPACITY
+capacity = 150 × (1 + 0.5 × automation)
+         × (1 + 0.08 × (Manufacturing office − 1))
+         × Assembly Line 1.2 × Robotic Welding 1.25 × Digital Factory 1.3
+→ fully upgraded single line ≈ 150 × 2.5 × 1.32 × 1.95 ≈ 965 units/mo
+OUTPUT & WORKER SHORTFALL
+workersNeeded = Σ round(15 × (1 − 0.3 × automation))
+workerFactor  = clamp(workers / workersNeeded, 0, 1)
+units built   = round(capacity × workerFactor)   per line
+COGS          = units × unitCost × event cost mod × (1 − 0.02 × (Mfg office − 1))
+AUTOMATION LEVELS
+LevelRequiresUpgrade costCapacityWorkers/lineExtra upkeep
+0——×1.015—
+1Moving
+Assembly Line
+$200k×1.511$3k
+2Robotic Welding$400k×2.06$6k
+3Digital Factory$600k×2.52$9k
+
+Quality control & defects
+DEFECT RATE
+defects = 0.06 × (1 − 0.22 × QC level) × (1 − 0.1 × (Mfg office − 1))
+        × Quality Circles 0.7 × Digital Factory 0.6
+QC upgrade cost = $100k × (level + 1), max level 3
+Defects do not reduce output; they feed the monthly warranty bill and the Quality
+Issue event (Section 13). A maxed company runs at roughly 0.06 × 0.34 × 0.6 ×
+0.42 ≈ 0.5% versus the 6% starting rate.
+Workforce & salaries
+RoleMonthly salaryCapEffect
+Engineer$3,000500Research points, research speed, engine &
+bike dev speed, reliability bonus
+Designer$2,600500Style bonus (min(14, n × 1.2 × skill)), bike dev
+speed
+Marketer$2,400500Campaign efficiency (1 + n × 0.08 × skill)
+Factory
+worker
+$1,5002,000Fills line headcount; shortfall scales output
+down linearly
+Skills start at 1.0 and train +0.02 every January to a cap of 1.8. Adding a line auto-hires 15
+workers. The Strike event can permanently raise salaries 15%.
+
+Headquarters offices
+Two office tracks, five tiers each. Tiers are gated by company level and carry
+monthly upkeep.
+R&D Office — Where engines and motorcycles are born.
++15% research speed per level · +12% faster engine and bike development per level · +2
+research points per month per level
+TierNameCostUpkeep / moCompany levelDescription
+1Garage
+Workbench
+——1 (Workshop)Drawings pinned to the
+wall, one dyno that
+mostly works.
+2Engineering
+Office
+$180k$4k1 (Workshop)Drafting tables, a proper
+dyno cell and a parts
+library.
+3Development
+Centre
+$650k$12k3 (Regional
+Manufacturer)
+Test track access, CAD
+stations and a prototype
+shop.
+4Technical
+Campus
+$2.40M$35k4 (National
+Manufacturer)
+Wind tunnel, emissions
+lab and a materials
+department.
+5Innovation
+Institute
+$8M$90k6 (Global
+Manufacturer)
+Simulation cluster,
+battery lab and in-house
+electronics.
+Manufacturing Office — Planning, purchasing and quality for the factory.
++8% line capacity per level · -10% defect rate per level · -2% unit cost per level
+TierNameCostUpkeep / moCompany levelDescription
+1Shop Floor
+Desk
+——1 (Workshop)The foreman keeps the
+schedule in a notebook.
+2Production
+Office
+$150k$4k1 (Workshop)Planners, a parts buyer
+and real shift scheduling.
+3Operations
+Centre
+$550k$10k3 (Regional
+Manufacturer)
+Supplier contracts,
+inbound logistics and QA
+lab.
+4Industrial
+Engineering
+$2M$30k4 (National
+Manufacturer)
+Line balancing, MES
+software and kaizen
+teams.
+5Global
+Operations HQ
+$7M$80k6 (Global
+Manufacturer)
+Digital twins of every line,
+worldwide supply chain.
+
+Fixed upkeep summary
+ItemMonthly costNotes
+Factory base$6,000 at startInflates 2% every year
+Per production line$4,000Plus $3,000 per automation level
+Offices$0 – $170,000Sum of both office tiers
+Dealerships$2,500 eachSection 10
+Inventory holding$6 per unitCharged on unsold stock
+
+S E C T I O N  1 0
+Market & Game Economy
+The economy is a monthly market-share contest. Each region and
+category has a demand pool; every bike in that category — the playerʼs
+and the AIʼs — earns a share proportional to its attraction. Attraction is
+where design, pricing, brand and freshness all meet.
+Regions
+
+RegionBase market (units/yr, 1960)Growth / yrPrice sensitivityEV adoption 
+North
+America
+32,0001.4%0.72020
+Europe38,0001.2%0.92017
+East
+Asia
+60,0002.2%1.22014
+India &
+South
+Asia
+50,0003.5%1.62021
+Latin
+America
+24,0002.0%1.32026
+TOTAL ADDRESSABLE MARKET BY YEAR (UNITS PER MONTH, SUM OF REGIONS, BEFORE CATEGORY
+SPLIT)
+196019802000202020402060
+17,00026,53142,60670,458119,912209,663
+Market growth compounds, so India & South Asia (3.5%) overtakes East Asia as the largest
+market around 1975 and is roughly 1.8× its size by 2020. Price sensitivity is an exponent on
+the price factor; India punishes over-pricing 2.3× harder than North America.
+
+Demand per region × category
+MONTHLY DEMAND POOL
+regionUnits = baseMarket × (1 + growth)^(year − 1960) / 12 × event demand × 
+difficulty (1.25 | 1 | 0.85)
+demand = regionUnits × categoryShare(year) × regionPref(category)
+electric: × evAdoption(region, year) × event evDemand
+scooter : × fuelPrice when > 1      cruiser/touring: ÷ fuelPrice when > 1
+evAdoption = clamp(0.08 + 0.92 / (1 + e^(−0.35 × (year − adoptionYear))), 0.05, 1)
+Fair price
+The anchor for everything: what the market thinks a bike of a given overall score
+is worth in a given year. It is shown in the designer as the suggested price.
+FAIR PRICE
+fairPrice = typicalPrice(category) × (0.35 + 1.3 × overall / 100) × (1 + 0.004 × 
+(year − 1960))
+→ a 50-overall cafe racer: $4,200 × 1.0 = $4,200 in 1960; $5,880 in 2060
+→ a 90-overall sportbike: $11,000 × 1.52 = $16,720 in 1983 terms
+
+Attraction (player bike)
+ATTRACTION
+priceFactor = (fairPrice / price)^(1.6 × regionPriceSensitivity)
+brand       = (0.35 + reputation/100 + awareness[region]/100 × 0.6) × 
+dealerReach(region)
+review      = 0.7 + review.overall / 10 × 0.6
+regulatory  = ABS mandate (EU, no ABS, non-scooter) 0.65 × emissions (non-EFI ICE) 
+0.85
+freshness   = clamp(1.1 − 0.04 × modelAge, 0.6, 1.1)
+luxury      = Luxury philosophy ? 1.15 : 1
+attraction = e^((overall − 50) / 12) × priceFactor × luxury × brand × review × 
+regulatory × freshness
+share      = attraction / Σ attraction of all entrants in that region × category
+sold       = min(floor(demand × share), inventory)
+ATTRACTION (AI BIKE)
+attraction = e^((score − 50) / 12) × (fair / price)^(1.6 × sens) × (0.6 + 
+reputation/100) × freshness
+READING THE FORMULA
+Twelve points of overall score double attraction. Pricing 10% under fair in Europe
+(sensitivity 0.9) gives ×1.16; in India (1.6) ×1.28. A brand-new company (reputation 12,
+awareness 12, one dealer) has brand ≈ 0.44 × 0.81 = 0.36 against an incumbent's 0.95–
+1.1 — the early game is about surviving that gap with price and review score until
+reputation catches up.
+
+Revenue, margin and the dealer
+DEALER MARGIN
+12%
+Deducted from every sale
+DEALER UPKEEP
+$2,500 / mo
+Per dealership
+DEALER REACH
+0.7 + 0.11 × n
+Capped at 1.45 (≈7 dealers)
+DEALER CAP
+2 + 2 × level
+Per region
+DEALERSHIP COST
+cost = 45,000 × (1 + 0.3 × existingInRegion) × (1 + 0.02 × (year − 1960)) × region 
+(NA/EU 1.2 · Asia 1.0 · India/LatAm 0.8)
+awareness[region] drifts: × 0.985 per month, + 0.12 per dealer
+WORKED EXAMPLE: CLUBMAN 250 (1960 REFERENCE BUILD)
+LineValue
+Fair price$4,500
+Net to manufacturer (×0.88)$3,960
+Unit cost$3,546
+Gross profit per unit$414
+Units to cover month-one fixed costs ($49k)119 units
+Development payback at 150 units/mo13 months after launch
+
+Marketing
+CAMPAIGN EFFECT PER MONTH
+awareness[region] += budget / 20,000 × (1 + marketers × 0.08 × skill) × 3 / (1 + 
+0.015 × (year − 1960))
+→ $20k/mo with 1 marketer in 1960 ≈ +3.2 awareness/month; same spend in 2020 ≈ 
++1.7
+One campaign per region at a time; starting a new one replaces it. Awareness is clamped 0–
+100 and decays 1.5% monthly, so marketing is a maintenance cost, not a one-off.
+Loans & cash
+INTEREST
+0.75% / mo
+≈ 9.4% APR, compounding
+AUTO-REPAYMENT
+2% / mo
+Of outstanding balance
+CREDIT LIMIT
+$500k + $750k × level +
+5% lifetime revenue
+EMERGENCY LINE
+cash < −$200k
+Loan at 110%, reputation −2
+Warranty
+MONTHLY WARRANTY COST
+relPenalty = clamp((85 − reliability) / 40, 0.1, 2)
+warranty   = Σ sales × unitCost × defectRate × relPenalty
+→ 500 sales of a $2,000-cost, 60-reliability bike at the 6% starting defect rate ≈ 
+$37,500/month
+
+Reputation
+REPUTATION TARGET (RECOMPUTED MONTHLY)
+avgReview = sales-weighted critic score of bikes that sold this month
+target = clamp(avgReview × 8 − 10 + marketShare × 150 + avgAwareness × 0.15 + 
+awards × 1.5 + raceWins × 0.4, 5, 100)
+       (no sales this month → target = max(5, reputation − 10))
+reputation += (target − reputation) × 0.035 + event boost
+reliabilityRep eases 3%/month toward the mean reliability of bikes in production
+A company selling only 7.0-reviewed bikes with 5% share and 30 awareness
+targets ≈ 58 reputation; one with 8.5 reviews and 20% share targets ≈ 92.
+Reputation feeds back into brand attraction, company level thresholds and the
+Rating screen leaderboard.
+
+AI competitors
+Six manufacturers with fixed personalities. They do not simulate factories; each
+carries a lineup of scored, priced models that refresh over time.
+CompanyPhilosophyAggressionCategoriesModel names
+Vortex
+Motorworks
+performance0.8sport, naked,
+cafe
+Cyclone, Tempest,
+Gale, Squall
+Ironcrestluxury0.4cruiser, touringSovereign,
+Heritage, Baron,
+Regent
+Apex
+Dynamics
+innovation0.7sport,
+adventure,
+electric
+Vector, Quantum,
+Pulse, Matrix
+Northstar
+Motors
+reliability0.5naked, touring,
+adventure
+Polaris, Boreal,
+Fjord, Aurora
+Veloraaffordable0.9scooter, naked,
+offroad,
+electric
+Zippa, Via,
+Piccolo, Rondo
+Titan Forgeadventure0.6adventure,
+offroad, cruiser
+Ridgeback,
+Trailhead, Summit,
+Basalt
+AI MODEL GENERATION
+baseScore(year) = 48 + 0.55 × (year − 1960)          → 48 in 1960, 81 in 2020
+score = min(96, baseScore + philosophyScore + techLevel ± 5)
+   philosophyScore: performance +5 · reliability +3 · luxury +4 · affordable −4 · 
+innovation +6 · adventure +2
+price = fairPrice(category, score, year) × philosophyPrice × (0.95–1.05)
+   philosophyPrice: performance 1.1 · reliability 1.0 · luxury 1.35 · affordable 
+0.78 · innovation 1.15 · adventure 1.05
+techLevel grows 0.01/month (×1.4 for innovation); starts −4 / 0 / +4 by difficulty
+Launch cadence: 25%/month chance to enter a new category; otherwise
+1.5%/month once a model is 2 years old, 6% at 4 years, scaled by aggression
+and ×1.8 if the player holds >30% of the category.
+Price war: if the player holds >35% of a category, each AI has 8% × aggression
+chance per month to cut that category 7%.
+
+Reputation random-walks ±0.3 and drifts with market share, clamped 10–95.
+Electric entry: innovation brands from 2008, others from 2013.
+Economic balance targets
+MilestoneTarget year (Normal)Signal
+First bike on sale1961Tutorial complete, cash ≈ $300–400k
+Break-even month1962First positive MonthRecord.profit
+Level 2 — Small
+Manufacturer
+1964–663,000 lifetime units, rep 20
+Level 4 — National~198050,000 units, rep 40, 4 lines
+First electric model2012–2018Depends on Ride-by-Wire → EV
+Drivetrain chain
+Level 7 — Industry
+Leader
+2030+1M units, rep 72
+Lifetime $1B revenue2040sAchievement: Billion in Revenue
+TUNING LEVERS
+If early game is too hard: raise starting cash, lower LINE_BASE_CAPACITY (less
+overproduction), or lift reputation's 0.35 floor in brand. If late game is too easy: shorten
+the 0.6 freshness floor, raise AI aggression, or scale typicalPrice growth below 0.4%/yr.
+All constants live in lib/game/sim/tick.ts, bike.ts and data/world.ts.
+Money figures in this document use the game's formatting: $1.23M style, no real-world
+inflation beyond the 0.4%/yr price scale and 2%/yr upkeep inflation.
+
+S E C T I O N  1 1
+Reviews, Reputation & Rating
+When a prototype completes, critics score it 1–10 in seven disciplines
+against what the categoryʼs AI benchmark is doing that year. The review
+is permanent for that generation and multiplies attraction for the life of
+the model.
+The Critic — Overall
+verdict
+The Journalist —
+Performance & handling
+The Rider — Comfort &
+reliability
+The Buyer — Value &
+styling
+
+Scoring
+REVIEW ALGORITHM (LIB/GAME/SIM/REVIEW.TS)
+bench   = mean AI score in the category this year (or 48 + 0.55 × years since 
+1960)
+expect(k) = clamp(bench × (categoryWeight[k] / meanWeight)^0.45, 8, 95)
+rate(stat, k) = clamp(5.5 + (stat − expect(k)) / 9, 1, 10)
+performance = rate(performanceScore)   handling, comfort, reliability, technology, 
+styling likewise
+value       = clamp(5.5 + (fairPrice / price − 1) × 9, 1, 10)
+economy     = rate(economyScore)                       (folded in at 15%)
+overall = clamp(0.85 × weightedMean(scores, categoryWeights + value 1.3) + 0.15 × 
+economy, 1, 10)
+Nine review points above the category's expectation in a discipline earn one full
+point above 5.5.
+Value is the only score the player can change after the prototype: it is
+computed at review time, so price before development completes.
+The quote is the best discipline's “high” line if it is ≥7 and nothing is below 5;
+the worst discipline's “low” line if anything is ≤4; otherwise both are
+concatenated.
+
+QUOTE BANK
+DisciplineHighLow
+PerformanceAcceleration that rearranges
+your internal organs.
+Performance is, charitably, relaxed.
+HandlingIt changes direction like a
+thought.
+Corners are approached with a
+certain reluctance.
+ComfortYou could cross a continent and
+arrive fresh.
+After an hour we were looking for
+excuses to stop.
+ReliabilityBuilt like a bank vault. It will
+outlive its owner.
+Our test bike spent more time on the
+stand than the road.
+TechnologyThe electronics package is a
+generation ahead.
+Technologically, this is yesterdayʼs
+motorcycle.
+ValueAt this price it is practically
+theft.
+The price tag is the hardest thing to
+swallow.
+StylingHeads turn. Every single time.Styling appears to have been an
+afterthought.
+Awards
+Every January the best-reviewed model that sold last month is a candidate. If its
+review is ≥7.8 and its overall beats the category's AI average by more than 6, there
+is a 50% chance it wins “[Category] of the Year”: +5 reputation, +1 lifetime award.
+The Award Nomination event is a second, player-triggered path (60% at $20k).
+Rating screen
+A league table of the player and the six AI companies by reputation and market
+share, with each company's colour and philosophy. It is the game's scoreboard;
+there is no win condition beyond it and the achievements list.
+
+S E C T I O N  1 2
+Racing
+Racing is an optional reputation and research engine. The player
+enters a finished model in a series; each month resolves one round for
+twelve rounds.
+
+SeriesFromRequiresEntry feeWin prizeField strengthRules
+National Club
+Cup
+1960Racing
+Department
+$30k$15k+0Comb
+only
+Superbike
+Championship
+1975Race
+Engineering
+$150k$80k+8Comb
+only
+World Grand
+Prix
+1985Factory
+Race Team
+$600k$400k+16Comb
+only
+Electric Cup2012Electric
+Drivetrain
+$200k$120k+6Electr
+only
+
+ROUND RESOLUTION
+playerScore = 0.5 × performanceScore + 0.35 × handling + 0.15 × reliability
+            + 5 (Performance philosophy, or Adventure philosophy on a dual-sport) 
++ 4 (Race Engineering) ± 8
+field       = 48 + 0.55 × (year − 1960) + fieldBonus ± 4
+diff → position: >10 → P1 · >5 → P2 · >1 → P3 · >−4 → P4–6 · else P7–12
+points: 25 20 16 13 11 10 9 8 7 6 5 4
+DNF chance = (100 − reliability) / 400 per round (forfeits the result)
+P1: prize, +20 RP, reputation + (1 | 2 with Factory Team) × (club 0.5 · national 
+1.0 · world 1.6)
+P2–3: 30% prize, +8 RP, reputation +0.3
+Season ≥160 points → championship: reputation +6
+Running cost = entry fee / 12 per month; +10% RP generation per active entry
+DESIGN INTENT
+Club racing in 1960 costs $30k and pays $15k per win — it is a cheap reputation pump
+for a new brand with a quick bike. World GP is a prestige sink that only pays off through
+the ×1.6 reputation multiplier and the Factory Team doubling.
+
+S E C T I O N  1 3
+Decision Events
+Eighteen events interrupt the clock with a choice. Historic events are
+year-gated and fire once; operational events can recur. Hard difficulty
+multiplies every chance by 1.3.
+
+EventWindowMonthly chanceSituationChoices
+Oil Crisis1973–
+1975 ·
+once
+25.0%Fuel prices have doubled
+almost overnight. Queues
+stretch around the block
+at every petrol station.
+Riders are suddenly very
+interested in how far a
+tank goes.
+Pivot marketing to
+economy — Spend
+60k. Scooter and
+commuter demand
++40% for 24
+months.
+Ride it out — No
+cost. Large-
+displacement
+demand -25% for 18
+months.
+Second Oil
+Shock
+1979–
+1981 ·
+once
+25.0%Revolution abroad has
+sent crude prices soaring
+again. Economy sells;
+excess does not.
+Launch an
+efficiency
+programme —
+Spend 150k, gain
+120 research points.
+Accept the
+downturn — Market
+demand -15% for 12
+months.
+Global
+Financial
+Crisis
+2008–
+2009 ·
+once
+30.0%Credit has frozen. Dealers
+cannot floor-plan
+inventory and customers
+cannot get loans. Industry
+volumes are collapsing.
+Offer in-house
+financing — Spend
+400k. Demand -10%
+instead of -35% for
+24 months.
+Cut costs hard —
+Fire 30% of staff.
+Demand -35% for
+24 months.
+Government
+EV Incentives
+2015+ ·
+once
+6.0%Several governments
+announce purchase
+subsidies for electric two-
+wheelers.
+Excellent — Electric
+demand +60% for
+36 months.
+New
+Emissions
+Regulations
+1998+ ·
+once
+8.0%Regulators have
+announced strict new
+tailpipe limits. Carburetted
+engines will struggle to
+comply.
+Fund compliance
+engineering —
+Spend 250k, gain
+150 RP. Bikes
+without fuel injection
+lose 15% appeal.
+Lobby for delay —
+Spend 120k.
+Reputation -4. Bikes
+without fuel injection
+lose 8% appeal.
+ABS Mandate2016+ ·
+once
+10.0%Europe will require ABS on
+all new motorcycles over
+125cc. Models without it
+will lose European sales.
+Understood — Bikes
+without ABS lose
+35% appeal in
+Europe.
+Supplier
+Bankruptcy
+any1.2%Your brake component
+supplier has gone into
+administration. Parts on
+the line are running out.
+Air-freight parts
+from a rival supplier
+— Spend 90k,
+
+EventWindowMonthly chanceSituationChoices
+production
+continues.
+Pause production
+for a month — No
+production this
+month, reputation -1.
+Factory Fireany0.6%A fire broke out in the
+paint shop overnight.
+Nobody was hurt, but the
+damage is significant.
+Rebuild
+immediately —
+Spend 200k,
+minimal disruption.
+Claim insurance,
+wait — Lose
+production for 2
+months, get 100k.
+Viral Reviewany2.0%A hugely popular
+motorcycle journalist has
+published a glowing
+review of your latest
+model.
+Share it everywhere
+— Reputation +5,
+awareness +10 in all
+regions.
+Quality Issue
+Detected
+any1.5%Warranty data shows a
+pattern of failures.
+Engineers suspect a batch
+of faulty wiring harnesses.
+Issue a voluntary
+recall — Spend 150
+per unit sold last
+year. Reputation +2,
+reliability reputation
++5.
+Quietly fix on the
+line — No cost now.
+40% chance of a
+scandal later
+(reputation -12).
+Celebrity
+Spotted
+any1.2%A film star was
+photographed riding one
+of your bikes through the
+city. The photos are
+everywhere.
+Sign them as
+ambassador —
+Spend 300k.
+Reputation +8,
+awareness +20
+everywhere.
+Enjoy the free
+publicity —
+Awareness +6
+everywhere.
+Aluminium
+Shortage
+any1.0%Smelter strikes have
+pushed aluminium prices
+up 40%.
+Absorb it — Unit
+costs +12% for 9
+months.
+Battery
+Breakthrough
+2012+1.5%A university lab has
+published a cell design
+your engineers can
+license cheaply.
+License it — Spend
+250k, gain 300 RP.
+Pass — Nothing
+happens.
+Dealer
+Network Offer
+any1.2%A regional dealer group
+wants to carry your brand
+exclusively, but demands
+a signing bonus.
+Sign the deal —
+Spend 180k.
+Awareness +25 in a
+random region.
+
+EventWindowMonthly chanceSituationChoices
+Decline — Nothing
+happens.
+Investor
+Approach
+any1.0%A venture fund offers a
+cash injection in exchange
+for a say in your product
+strategy.
+Take the money —
+Gain 500k cash.
+Loan +600k at
+normal interest.
+Stay independent
+— Reputation +2.
+Workers
+Strike
+any0.8%The union is demanding a
+15% raise. The line has
+stopped.
+Agree to the raise —
+Worker salaries
++15% permanently.
+Hold firm — No
+production for 2
+months. Reputation
+-3.
+Industry
+Award
+Nomination
+any2.0%Your model has been
+shortlisted for Motorcycle
+of the Year.
+Attend the
+ceremony — Spend
+20k. 60% chance to
+win: reputation +6,
+demand for that
+model +30%.
+Several events carry conditions beyond the year gate (e.g. Quality Issue requires recent sales,
+Workers Strike requires a workforce). Modifier effects (demand, fuel price, cost, salary
+multiplier, production halt) live in GameState.modifiers with a countdown.
+
+S E C T I O N  1 4
+Achievements
+58 achievements evaluated every month. They double as the gameʼs
+long-term goal structure.
+First Fire
+Design your first engine.
+First Motorcycle
+Design your first motorcycle.
+First Sale
+Sell your first motorcycle.
+A Thousand Riders
+Sell 1,000 motorcycles.
+Ten Thousand Strong
+Sell 10,000 motorcycles.
+Mass Producer
+Sell 100,000 motorcycles.
+One Million Motorcycles
+Sell 1,000,000 motorcycles.
+Million-Dollar Company
+Hold 1,000,000 in cash.
+Tycoon
+Hold 50,000,000 in cash.
+Laboratory
+Complete your first research project.
+Research Institute
+Complete 10 research projects.
+Technology Pioneer
+Complete 40 research projects.
+Chequered Flag
+Win a race.
+Racing Dynasty
+Win 10 races.
+EV Pioneer
+Sell an electric motorcycle.
+Electric Leader
+Sell 10,000 electric motorcycles.
+Respected
+Reach 50 brand reputation.
+Legendary Brand
+Reach 80 brand reputation.
+Regional Player
+Become a Regional Manufacturer.
+Going Global
+Become an International Manufacturer.
+Industry Leader
+Become the Industry Leader.
+Full Range
+Have 5 models in production at once.
+Four Pots
+Design an inline-four engine.
+Two Hundred
+Design an engine with 200 hp or more.
+
+Three Hundred Club
+Design a bike with a top speed over 300 km/h.
+Bulletproof
+Design a bike with 90+ reliability.
+Critics' Darling
+Receive a review of 9.0 or higher.
+Motorcycle of the Year
+Win an industry award.
+Debt Free
+Have no loan with over 1M in cash.
+Megafactory
+Run 6 or more production lines.
+A Century of Progress
+Reach the year 2060.
+Market Mover
+Hold 25% global market share.
+Something for Everyone
+Have produced a bike in every category.
+Survivor
+Recover from below 0 cash to above 500k.
+Three's Company
+Design an inline-triple engine.
+Vee Four
+Design a V4 engine.
+Flat Out
+Design a boxer engine.
+Six Appeal
+Design a six-cylinder engine.
+Litre Bike
+Design an engine of 1000cc or more.
+Loud Pipes
+Build a bike with a megaphone or titanium
+exhaust.
+Chrome Dreams
+Build a bike with a chrome finish.
+Carbon Copy
+Build a bike with a carbon frame and carbon
+wheels.
+Featherweight
+Design a bike under 120 kg.
+Think Tank
+Upgrade the R&D office to a Technical Campus.
+Skunkworks
+Max out the R&D office.
+Well Oiled
+Upgrade the Manufacturing office to Industrial
+Engineering.
+Lights-Out Factory
+Max out the Manufacturing office.
+Robot Army
+Fully automate a production line.
+Dealer Network
+Open 10 dealerships.
+World Champion
+Win a World Grand Prix race.
+Racing Legend
+Win 25 races.
+Prolific
+Design 10 motorcycles.
+Engine Shop
+Design 10 engines.
+Billion in Revenue
+Earn 1,000,000,000 in lifetime revenue.
+
+Trophy Cabinet
+Win 5 industry awards.
+Clean Sheet
+Sell 50,000 bikes with zero recalls.
+Household Name
+Reach 80 awareness in every region.
+Veteran
+Stay in business for 25 years.
+
+S E C T I O N  1 5
+Art Direction & Audio
+Direction: a bright, friendly tycoon — royal-blue glass panels, white
+display type and money-green numbers — wrapping photoreal-leaning
+renders of real motorcycle hardware. The UI is the showroom; the parts
+are the stars.
+Visual pillars
+Glass on blue. Panels are translucent white at 7–16% over a royal-blue base,
+with 18% white borders. One palette for every screen; no per-screen theming.
+Hardware is photographic. Engine, frame, fork, brake, wheel, tyre, fairing and
+exhaust assets are rendered as studio product shots on neutral backgrounds
+(WebP, 4:3), so the catalogue reads like a parts brochure.
+Category art is a silhouette. Nine 16:9 hero renders establish each category at
+a glance and are reused as design-screen headers and Market cards.
+The playerʼs bike is procedural. Bike2D (SVG sprite) and Bike3D (react-three-
+fiber) draw the exact spec — category silhouette, frame type, fork, shock,
+wheels, tyre tread, fairing, exhaust routing, engine block and cylinder count,
+paint, accent and finish.
+
+Colour system
+Royal blue
+#0b2d7a · --background
+Every screenʼs base
+Navy
+#071a4a · --navy
+Depth, modal scrims, gradients
+White
+#ffffff · --foreground / --primary
+Type, primary buttons, glass borders
+Money green
+#3ccb4f · --accent / --money / --ev
+Cash, profit, electric, positive deltas
+Rating yellow
+#ffd43b · --gold / --warning
+Stars, awards, cautions
+Alert red
+#ff5c5c · --destructive
+Losses, recalls, DNF
+Chart colours reuse the same five hues. Surface tokens (--card, --surface, --steel, --
+muted) are white at 9 / 7 / 16 / 8% alpha. Radius scale is derived from one --radius value.
+Typography
+RoleFaceUsage
+DisplayLilita OneHub tile labels, screen titles, big numbers. Rounded,
+heavy, tycoon-friendly. Always uppercase-ish
+tracking-wide.
+Body &
+headings
+InterAll UI copy, tables, stat labels. 14 px minimum, 1.5 line
+height.
+MonoSystem
+monospace
+Part IDs, formulas, debug
+
+Asset inventory
+FolderFilesFormatPurpose
+/art4WebP
+16:9
+hero, factory, race key art; blueprint background for
+the designer
+/bikes9WebP
+16:9
+One hero render per category
+/parts/engines5WebP 4:3single, parallel, v, boxer, inline (triple reuses inline)
+/parts/internals6WebP 4:3block, piston, crank, cam, carb, radiator — engine
+designer illustrations
+/parts/frames7WebP 4:3All frame types
+/parts/forks ·
+shocks
+4 + 4WebP 4:3All suspension options
+/parts/brakes5WebP 4:3Drum → monoblock
+/parts/wheels ·
+tires
+5 + 5WebP 4:3All wheel and tyre options
+/parts/fairings5WebP 4:3none, half, full, touring, winglets
+/parts/exhausts7WebP 4:3All exhaust options
+/reviewers4WebP 1:1Critic, journalist, rider, buyer portraits
+/audio/engines8OGG
+loops
+single, moped, parallel, v, boxer, inline, twostroke,
+electric
+/icons2 +
+favicons
+PNG/SVGPWA 192 / 512, light/dark favicons
+ASSET GAPS TO CLOSE BEFORE SHIP
+No dedicated renders exist for: inline-triple engine, frame materials, ABS units,
+gearboxes, electronics modules, ignition systems, motor types, battery packs. The
+catalogue falls back to related internals or text-only cards. Target: 4:3 WebP studio
+shots matching the existing set.
+
+Motion
+One signature sequence: the nine-stage bike assembly (520 ms per stage, 3.2
+s hold), used on the title screen and in the designer.
+Hub tiles stagger in at 35 ms; toasts live 2.6 s; speed lines appear only when a
+build completes.
+Reduced-motion setting disables the assembly animation and staggering.
+Audio
+LayerContentBehaviour
+Engine
+samples
+8 recorded loops keyed to layout
+(singles under 125 cc play the
+moped loop)
+Played in the engine designer and bike
+detail; exhaust applies gain, low-pass,
+bass and rate (Section 07)
+Month tickShort mechanical clickEvery simulated month while running
+UIButton, confirm, error,
+achievement sting
+Toggle in Settings
+MusicLooping bedToggle in Settings
+HapticsLight tap on key confirmations
+(mobile)
+Toggle in Settings
+
+Screens
+ScreenLayoutKey components
+Main MenuSplit: assembly showcase
+· save slots
+Bike2D showcase, feature ticker, slot
+cards, New Company wizard modal
+Hub2/3-column tile grid +
+company overview
+Twelve tiles with art, logo, reputation /
+development / share minis
+Design (New Bike Project)Three-pane: engine or
+bike list · 3D/2D stage ·
+spec panel
+Engine designer with dyno chart; bike
+designer with part pickers, live stats, price
+suggestion
+ResearchCategory tabs → tech
+cards
+Progress bar for active project, RP balance
+FactoryLine cards + global
+controls
+Assign model, automation, QC, workers
+MarketRegion tabsDemand by category, price editor,
+campaigns, dealers, AI lineups
+FinanceP&L table + charts240-month history, loan controls
+Company & StaffSlidersHire counts, skill readouts, salary total
+HeadquartersTwo office columnsTier cards with cost, upkeep, effects
+RacingSeries cardsEnter / withdraw, standings
+Reviews · Rating · News ·
+Achievements · Settings
+ListsRead-only feeds and toggles
+The designer stage sits on this blueprint texture, the one place the UI departs from flat glass.
+
+S E C T I O N  1 6
+Monetization
+This build ships as a premium, fully unlocked game with no in-app
+purchases, advertising, soft currency or paywalls. The recommended
+commercial model and an optional ethical IAP layer are specified below
+for the production roadmap.
+Current state (as built)
+MODEL
+Premium
+One-time purchase / free web
+IAP
+None
+No store code in the build
+ADS
+None
+SOFT CURRENCY
+None
+Game cash only
+Everything in Sections 05–14 is reachable through play. Difficulty, speed and all
+content are available from the first session. Saves are local (three slots), so there
+is no account, server or entitlement system to maintain.
+
+Recommended model
+Premium with a free demo window. The gameʼs value is depth and a hundred-year
+arc, which suits an up-front price far better than a session-interruption model.
+PlatformPrice pointMechanism
+Web (PWA)Free demoPlay 1960–1975 (15 years) in one slot; a banner
+offers the full game
+Google Play
+(APK)
+$4.99 one-
+time
+Unlocks all years and all three save slots
+iOS (future
+wrapper)
+$4.99 one-
+time
+Same entitlement via StoreKit
+Steam (future)$9.99Desktop UI pass, cloud saves, achievements
+mapped 1:1
+
+Optional cosmetic & convenience IAP (non-pay-to-win)
+If the team adds IAP, these are the only items consistent with Pillar 3 (honest
+economics). Nothing below changes a stat, a price or a probability.
+ItemPriceContentWhy it is safe
+Paint Shop
+pack
+$1.9912 extra colours + 2 finishes
+(pearl, candy)
+Finish bonuses stay within the
+existing +0–5 style range
+Heritage
+Liveries
+$1.99Period-correct stripe and
+number-board decal sets
+Pure visual
+Showroom
+Mode
+$0.99Photo mode with
+backgrounds and camera
+presets
+Pure visual
+Chronicle$0.99Exportable company history
+book (PDF) from the save
+Pure utility
+Supporter
+badge
+$2.99Logo frame on the Rating
+screen
+Cosmetic
+EXPLICITLY OUT OF SCOPE
+No cash packs, no research-point packs, no development-time skips, no exclusive
+parts or technologies, no interstitial or rewarded ads. These would invalidate the
+economy model and the review/reputation feedback loop that the whole game is
+built on.
+Retention & live features (no monetization dependency)
+Weekly “Scenario” starts (e.g. “1973: a cruiser company in the oil crisis”) using
+the existing event and modifier systems.
+Shareable bike cards (PNG from Bike2D) to drive organic acquisition.
+Leaderboards by lifetime revenue per difficulty if accounts are ever added.
+
+KPIs to track at launch
+MetricTargetInstrumentation
+Tutorial completion≥ 70%tutorialStep reaching 5 or 99
+First bike in production≥ 60% of new savesstartProduction()
+D1 / D7 retention40% / 18%Save load events
+Median years played per save≥ 25GameState.year at last save
+Demo → full conversion (web)≥ 6%Banner click → purchase
+
+S E C T I O N  1 7
+Technical Overview
+A client-side Next.js application. The whole simulation runs in the
+browser; there is no server state.
+AreaImplementation
+FrameworkNext.js (App Router), React, TypeScript, Tailwind v4
+StateZustand store (lib/game/store.ts); every mutation deep-clones state,
+applies, persists
+SimulationPure functions in lib/game/sim: engine.ts, bike.ts, review.ts, tick.ts
+DataStatic tables in lib/game/data: parts, tech, world, events, achievements,
+competitors, offices
+RenderingBike2D (SVG) and Bike3D (react-three-fiber) from a shared BikeSpec
+AudioWeb Audio: sample → gain → low-pass → bass shelf, parameters from the
+exhaust
+PersistencelocalStorage: bct:save:{slot} (3 slots), bct:meta, bct:settings;
+SAVE_VERSION 1 with forward migration
+PWAmanifest.ts, 192/512 icons, installable; Android APK wraps the web build
+Animationmotion/react with reduced-motion switch
+Save migration
+migrateSave() backfills fields added after launch (offices default to level 1/1, bikes without an
+exhaust get stock). Any save whose version differs from SAVE_VERSION is refused by
+loadGame(); bump the version only for breaking changes and add a migration step.
+
+Performance budget
+A month tick iterates regions × categories × entrants: at most 5 × 9 × (12 player
++ 60 AI) ≈ 3,000 attraction evaluations — well under 5 ms.
+History is capped at 240 months and news at 80 items to keep saves under
+~200 KB.
+3D stage is lazy-loaded and disposed when leaving the designer.
+Open issues & production checklist
+#ItemSeverity
+1Duplicate inline_triple entry in TECHS
+(Section 08)
+Low — cosmetic duplicate in Research
+list
+2Missing part renders listed in Section 15Medium — catalogue consistency
+3Cloud save / account system absentMedium — required for cross-device
+and Steam
+4Localisation: all strings are inline EnglishMedium — extract before any non-
+English launch
+5Analytics hooks for Section 16 KPIs not
+implemented
+Low
+Bike Company Tycoon — Game Design Document. Internal production document.

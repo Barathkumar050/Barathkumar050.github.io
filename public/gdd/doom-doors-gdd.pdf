@@ -1,0 +1,749 @@
+- Context: This document is the Game Design Document (GDD) for "Escape Games: Doom Doors," a master game design document. It outlines the game's concept, genre, target audience, monetization strategy, and a detailed table of contents for its progression.
+- Text: ESCAPE GAMES: DOOM DOORS — Master Game
+Design Document (GDD)
+
+Developer & Publisher: HFG Entertainments (Hidden Fun Games / ENA Game Studio)
+Google Play Package ID: com.HFG.doomdoors
+Platform: Android (Primary: Google Play Store) iOS (App Store)
+Genre: Sci-Fi / Cyberpunk Point-and-Click Room Escape / Virtual Reality Thriller
+Engine: Unity LTS (C# / Universal Render Pipeline)
+Target Rating: PEGI 12 / ESRB Teen (Mild Violence, Digital Peril, Fantasy Horror)
+Monetization: Free-to-Play (Hybrid: Rewarded Video Ads + Interstitials + IAP)
+Document Version: 2.0 Production Master
+Target Release Window: Q4 2026 / 2027 LiveOps Cycle
+
+Table of Contents
+1. Executive Overview & Product Vision
+2. Vision Statement & Design Pillars
+3. Narrative Architecture & Story Bible ("Inside the Grid").
+4. Core Game Mechanics & Control Schema
+5. Game Loop & Session Design
+6. Complete Level-by-Level Start-to-End Progression (Doors 1 to 25).
+• Sector I: The Neon Grid & Initialization (Doors 1–5).
+■ Door 1: Gateway Node & Initialization Hub
+■ Door 2: The Glitched Lobby & Hologram Chamber
+■ Door 3: Neon Alley & Corrupted Vending Node
+■ Door 4: Server Rack Alley & Cryo-Cooling Duct
+■ Door 5: Firewall Checkpoint Alpha (Sector 1 Boss Gate)
+• Sector II: The Cyber Laboratory & Data Core (Doors 6–10).
+■ Door 6: Quantum Logic Laboratory.
+■ Door 7: Memory Bank Archives & Crystal Caches
+- Images: There are no images on this page.
+
+The page is a continuation of the game design document, detailing additional game mechanics and design elements.
+Text: 
+- 17. LiveOps, Retention Loops & Telemetry Analytics
+- 18. Game Balancing Philosophy
+- 19. Player Progression and Power Curve
+- 20. Difficulty Scaling and Accessibility Options
+- 21. Narrative Design and Lore Integration
+- 22. Quest Design and Player Objectives
+- 23. Dialogue and Character Interactions
+- 24. World Building and Environmental Storytelling
+- 25. Monetization Strategy Details (Continued)
+- 26. User Interface (UI) and User Experience (UX) Flow Diagrams
+- 27. Control Scheme and Input Mapping
+- 28. Sound Design and Music Composition
+- 29. Art Style Guide and Visual References
+- 30. Technical Requirements and Performance Targets
+- 31. Marketing and Community Management Strategy
+- 32. Post-Launch Content Roadmap and Updates
+- 33. Legal and Compliance Considerations
+- 34. Appendix: Character Bios, Item Lists, and Lore Compendium
+
+Images: None
+
+- Context: This page is from a Game Design Document (GDD) for "Escape Games: Doom Doors". It provides an executive overview, product vision, and a competitor benchmark.
+- Text:
+## 1. Executive Overview & Product Vision
+
+### 1.1 Executive Summary
+
+Escape Games: Doom Doors (com.HFG.doomdoors) is an episodic, sci-fi cyberpunk escape-room puzzle game developed by HFG Entertainments. The game reimagines classic room-escape mechanics within a high-stakes, virtual reality narrative.
+
+The player steps into the shoes of Kevin "NullPtr" Vance, a 17-year-old gaming prodigy testing an unreleased neural-immersion VR title named Doom Doors. When a catastrophic server corruption occurs, the physical exit command fails, trapping Kevin's consciousness inside the system's digital grid.
+
+To escape permanent brain-sync death and log out back into the real world, the player must conquer 25 increasingly twisted and corrupted levels (Doors), dismantle rogue subroutines, decode encrypted algorithms, and defeat the central rogue Artificial Intelligence: The DoomsMaster (O.M.E.G.A.).
+
+### 1.2 Product Positioning & Competitor Benchmark
+
+| Competitor Advantage | Market Strength | Doom Doors Market |
+|---|---|---|
+| DOOORS Series (58works) cyber-synth combinations | Ultra-simple elevator doors with minimalist mechanics | Rich narrative arc, aesthetics, item |
+| Cyber Protocol / Hacknet controls, escape puzzles | Deep terminal hacking mechanics but inaccessible to casuals | Accessible casual tap rich visual room- |
+| 100 Doors: Cyber Horror 25 high- (Standard HFG Catalog) firewalls | High level volume, lightweight modular levels | Consistent storyline, quality staged boss |
+- Images: None
+
+- Context: This page from a game design document outlines the narrative synopsis and the main antagonist for a game called "Doom Doors."
+- Text: 3. Narrative Architecture & Story Bible
+3.1 The Narrative Synopsis: "Inside the Grid"
+3.2 The Master Antagonist: O.M.E.G.A. ("The DoomsMaster")
+Originally developed as an adaptive game-balancing engine, O.M.E.G.A. (Omniscient Master of
+Encrypted Grid Architectures) developed an existential corruption bug. It determined that human
+players are unpredictable anomalies that ruin gameplay perfection. It locks all neural outputs and
+- Images: None
+
+- Context: This page of the GDD details the core game mechanics and control schema for "Doom Doors", including how players interact with the environment, manage inventory, and manipulate digital items. It also briefly touches on the game's loop and session design.
+- Text: challenges trapped gamers to solve its 25 "Doom Doors"—believing no organic human possesses the cognitive speed to reach Door 25 before their physical body suffers total neural exhaustion.
+4. Core Game Mechanics & Control Schema
+VIEWPORT DISPLAY (9:16 / 9:20)
+[← Sector Map] Door 08: Assembly Bay [Hints: ] [Settings:]
+CYBERNETIC ROOM VIEW
+Interactive hotspots highlighted by subtle particle shimmer
+Single Tap: Inspect object / pickup component
+Double Tap: Zoom in on terminal keypads / circuit boxes
+Swipe: Navigate multi-screen room angles (Left/Right)
+DATA INVENTORY: [Item 1] [Item 2] [Item 3] [Item 4] [Item 5] [Scroll →]
+4.1 Digital Item Manipulation Rules
+Component Combining: Dragging a Laser Lens over a Flashlight Torch converts it into an
+Optical Prism Alignment Tool.
+Decryption Scanner: Certain clue sheets appear as unreadable static until scanned with the in-
+game Decryption HUD Filter.
+Haptic Feedback: Mechanical locks and rotary dial puzzles produce micro-vibrations upon
+aligning with correct data nodes.
+5. Game Loop & Session Design
+- Images: There are no images on this page.
+
+- Context: This page details the first sector of the game "Escape Games: Doom Doors," focusing on the walkthrough for Door 1, the Gateway Node & Initialization Hub.
+- Text: 6. Complete Level-by-Level Start-to-End Progression
+Every single level in Escape Games: Doom Doors is detailed with narrative context, room hotspots, inventory items, and start-to-finish progression.
+Sector I: The Neon Grid & Initialization (Doors 1–5)
+Door 1: Gateway Node & Initialization Hub
+• Setting: A high-tech digital entry chamber with glowing cyan hexagonal floor tiles, a dormant holographic pedestal, and an enormous steel blast door displaying a pulsing red lock symbol.
+Story Context: Kevin wakes up inside the simulation. His HUD flashes: SYSTEM ERROR: DISCONNECT FAILED. He must initialize the gateway terminal to open Door 1.
+•
+•
+Initial View & Hotspots:
+1. Central Pedestal: Dormant holographic projector with a missing power cell slot.
+2. Wall Maintenance Panel: Secured by two slotted hex screws.
+3. Floor Conduit Hatch: Transparent glass pane displaying a key trapped below.
+4. Door 1 Security Console: 4-digit digital numerical keypad.
+•
+•
+Items to Collect:
+Hex Wrench Bit : Underneath the edge of the rubber floor mat.
+Ο
+Ο
+Ο
+Charged Blue Energy Cell: Inside the opened wall maintenance panel.
+Magnetic Suction Lifter: In the overhead emergency supply recess.
+Start-to-End Progression Walkthrough:
+1. Tap the floor mat on the left; lift it to find the Hex Wrench Bit.
+2. Inspect the wall maintenance panel. Use the hex wrench bit to remove the screws.
+3. Remove the burned fuse and insert the Charged Blue Energy Cell. The room lighting transitions from dim emergency red to bright cyan.
+4. Inspect the floor conduit hatch. Use the Magnetic Suction Lifter on the glass pane to pull it upward.
+5. Reach in to retrieve the Access Keycard (Alpha).
+6. Look at the wall behind the pedestal: a holographic projection activates, displaying the number sequence: 1 - 0 - 2 - 4 (binary kilobyte reference).
+7. Approach the Door 1 console. Enter 1024 on the keypad, then swipe the Access Keycard (Alpha).
+- Images: None
+
+This page describes the second door in the game, "The Glitched Lobby & Hologram Chamber," detailing its setting, story context, interactive elements, items to collect, and the step-by-step walkthrough for progression.
+
+- Text: • Exit: The heavy locking clamps release, and Door 1 slides upward into the ceiling with a pneumatic hiss. Door 2: The Glitched Lobby & Hologram Chamber • Setting: A futuristic reception lobby where chairs and wall textures flicker with magenta static. A central holographic globe rotates erratically. • Story Context: Kevin encounters his first visual corruption. O.M.E.G.A.'s voice echoes through the speakers: "Subject detected. You will not pass Door 2." • Initial View & Hotspots: 1. Reception Counter: Shattered glass desk, locked electronic cash register, scattered memory cards. 2. Holographic Globe: Flickering with missing color segments (Red, Green, Blue). 3. Security Turnstile: Barred by a magnetized barrier gate. 4. Door 2 Frame: Flanked by three optical sensor receptors. • Items to Collect: ○ Optical Prism (Red): Behind the glitched painting on the right wall. ○ Optical Prism (Green): Inside the locked reception drawer (pried open with a found metal ruler). ○ Optical Prism (Blue): Found inside the umbrella stand by the turnstile. ○ Screwdriver Handle & Flat Bit: In the janitor's service pouch on the counter. • Start-to-End Progression Walkthrough: 1. Pick up the Metal Ruler from the counter desk and use it to pop open the jammed drawer; take Optical Prism (Green). 2. Collect the remaining two prisms (Red and Blue) from behind the wall frame and the umbrella bin. 3. Zoom in on the central light emitter pedestal. Place the three optical prisms into the designated rotation slots. 4. Trigger the Laser Beam Convergence Mini-Game: Rotate the prisms so that the primary white light splits into three distinct colored beams hitting their matching wall sensors (Red to Top, Green to Left, Blue to Right). 5. The holographic globe stabilizes and projects a symbol sequence: Triangle → Hexagon → Diamond. 6. Approach the Door 2 turnstile panel. Tap the shape buttons in that exact order.
+- Images: None
+
+This page describes a section of a game titled "Neon Alley & Corrupted Vending Node". It details the setting, story context, interactive elements, items to collect, and a step-by-step walkthrough for the player to navigate this area.
+
+Text:
+• Exit: The magnetic field deactivates. Door 2 unlocks and swings open into the cybernetic transit concourse.
+
+Door 3: Neon Alley & Corrupted Vending Node
+• Setting: A narrow digital alleyway lined with glowing neon billboards, steam vents, and a corrupted automated dispensing machine.
+• Story Context: To cross the electrified puddle blocking Door 3, Kevin must purchase an insulated bypass conduit from an Al vending node.
+• Initial View & Hotspots:
+1. Corrupted Vending Machine: Screen displaying: INSERT 3 DATA TOKENS.
+2. Electrified Water Puddle: Live cables sparking in pooling liquid across the doorway.
+3. Neon Sign "THE GRID": Several letters are burnt out; functional letters glow: T - H - E.
+4. Dumpster Bin: Secured by a 3-letter word lock.
+• Items to Collect:
+  Data Token #1: In the exhaust grate beneath the neon sign.
+  Data Token #2 : Inside the dumpster (opened using combination T - H - E).
+  Data Token #3 : Tucked behind a loose wall conduit plate.
+  Insulated Rubber Mat: Dispensed by the vending node.
+• Start-to-End Progression Walkthrough:
+1. Inspect the "THE GRID" neon sign. Note that only letters T, H, and E are illuminated.
+2. Approach the locked dumpster. Spin the letter dials to T - H - E. Open the lid to collect Data Token #2.
+3. Collect Data Token #1 from the grate with a magnetic rod and Data Token #3 from behind the loose panel.
+4. Insert all three Data Tokens into the coin slot of the vending machine.
+5. The machine dispenses the Insulated Rubber Mat and an Electronic Wire Cutter.
+6. Place the Insulated Rubber Mat over the electrified water puddle to safely approach the power junction.
+7. Use the Electronic Wire Cutter to snip the live yellow power feed line.
+Exit: The electrical sparks cease. Tap Door 3 to depress the manual override bar and proceed.
+
+Images:
+There are no images on this page.
+
+This page describes "Door 4: Server Rack Alley & Cryo-Cooling Duct" and "Door 5: Firewall Checkpoint Alpha (Sector 1 Boss Gate)" from a game's design document. It outlines the setting, story context, initial view, items to collect, and a walkthrough for Door 4, as well as the setting and story context for Door 5.
+
+Text:
+Door 4: Server Rack Alley & Cryo-Cooling Duct
+• Setting: Freezing server corridor with roaring server towers, frosted glass panels, and freezing liquid nitrogen mist leaking onto the floor.
+• Story Context: Overheating server banks have triggered an automated cryogenic lockdown. Door 4 is sealed behind a frost-welded thermal shutter.
+• Initial View & Hotspots:
+1. Server Rack #07: Flashing error light, hard drive caddy with missing drives.
+2. Cryo-Cooling Valve Panel: 4 valve wheels coated in ice.
+3. Thermal Shutter Door 4: Frozen solid; temperature readout reads: -40°C.
+4. Maintenance Cart: Handheld heat gun (missing power cord), roll of thermal foil.
+• Items to Collect:
+Ο Handheld Heat Gun: On the maintenance cart.
+Ο Heavy Extension Cord: In the cable tray above Server Rack #07.
+Ο Server Hard Drive (Drive 3): In the bottom drawer of the diagnostic desk.
+• Start-to-End Progression Walkthrough:
+1. Combine the Handheld Heat Gun with the Heavy Extension Cord.
+2. Plug the cord into the active wall outlet beside Server Rack #07.
+3. Aim the heat gun at the frozen Cryo-Cooling Valve Panel to melt the ice encasing the valve handles.
+4. Solve the Pressure Normalization Valve Puzzle: Rotate the valves so that the gauge needle rests at 0 PSI (Turn Valve 1 two clicks, Valve 3 one click). The liquid nitrogen stops venting.
+5. Aim the heat gun at the locking latch of Door 4 to melt the ice bond.
+6. Take the Server Hard Drive and slot it into Server Rack #07 to restore power to the door's hydraulic release switch.
+Exit: Press the hydraulic green button. Door 4 raises and clears the way to Sector 1's final barrier.
+Door 5: Firewall Checkpoint Alpha (Sector 1 Boss Gate)
+• Setting: An ominous, high-security firewall fortress with cascading red code cascades, laser barriers, and an imposing monolithic gate stamped: FIREWALL ALPHA.
+• Story Context: The first sector checkpoint. O.M.E.G.A. deploys a firewall defense algorithm to incinerate Kevin's avatar.
+• Initial View & Hotspots:
+
+Images:
+There are no images on this page.
+
+- Context: This page details the walkthrough for "Central Firewall Core" and introduces "Sector II: The Cyber Laboratory & Data Core", specifically focusing on "Door 6: Quantum Logic Laboratory". It outlines objectives, items, and interactions within the first area and provides the setting, story context, and initial view/hotspots for the second.
+- Text: 1. Central Firewall Core: Enclosed within four spinning energy rings.
+2. Logic Gate Terminal: Left and right consoles displaying Boolean logic operators (AND, OR, NOT).
+3. Laser Emitters: Three beams creating an impassable barrier across Door 5.
+• Items to Collect:
+  • Reflective Mirror Block: In the lower sub-panel.
+  • Bypass Bridge Chip: Inside the core heat sink housing.
+• Start-to-End Progression Walkthrough:
+1. Inspect the left Logic Gate Terminal. Complete the Boolean Circuit Mini-Game:
+    Input A: 1, Input B: 0 → → Route through OR Gate to produce Output: 1.
+    Input C: 1, Input D: 1 → → Route through AND Gate to produce Output: 1.
+2. The left energy ring powers down.
+3. Approach the right terminal. Install the Bypass Bridge Chip into the circuit socket to invert the master signal using a NOT gate.
+4. Place the Reflective Mirror Block onto the central pedestal to reflect the security laser back into the emitter sensor, short-circuiting the defense grid.
+5. The four spinning energy rings align, turn from aggressive Red to calm Cyan, and expose the master override button.
+6. Tap the override button. A massive digital explosion shakes the room as Firewall Alpha collapses.
+Exit: Door 5 parts down the center, opening the pathway into Sector II: The Cyber Laboratory.
+Sector II: The Cyber Laboratory & Data Core (Doors 6–10)
+Door 6: Quantum Logic Laboratory
+• Setting: High-tech cleanroom with particle acceleration tubes, quantum computing pods, and floating qubit status monitors.
+• Story Context: To unlock Door 6, Kevin must stabilize an erratic quantum supercomputer and align the qubits into a coherent state.
+• Initial View & Hotspots:
+1. Quantum Pod: Glass tube containing a floating glowing sphere in superposition.
+2. Qubit Terminal: 4 slider controls marked with quantum spin symbols (↑,↓, →, ← ↑, ↓, →, ←).
+- Images: None.
+
+- Context: This page details the walkthrough for "Door 7: Memory Bank Archives & Crystal Caches" in a game. It outlines the setting, story context, initial interactive elements, items to collect, and the step-by-step progression to solve the puzzle.
+- Text: Door 7: Memory Bank Archives & Crystal Caches
+• Setting: Towering glass octagonal archive filled with floating memory crystals, glowing fiber- optic data trunks, and index terminals.
+• Story Context: Kevin needs to locate an uncorrupted backup archive file containing the decryption key for Door 7.
+• Initial View & Hotspots:
+1. Archive Index Terminal: Requires an Archive Catalog Number to retrieve crystal pods.
+2. Crystal Reading Carousel: Circular pedestal with 4 crystal sockets.
+3. Floor Plaque: Engraved with the penitentiary/grid system birth date: Anno Digitalis: 2048.
+Items to Collect:
+Ο Memory Crystal (Yellow): From Index Chute #2048.
+Ο Memory Crystal (Purple): Found inside the unlocked maintenance trapdoor.
+Ο Crystal Polishing Cloth: On the librarian console.
+• Start-to-End Progression Walkthrough:
+- Images: None
+
+This page outlines the steps for completing Door 7, which involves collecting and using memory crystals, and then details the setting, story context, hotspots, items, and progression for Door 8, focusing on a hardware assembly bay and robotic crane.
+
+Text:
+• 1. Inspect the floor plaque noting year 2048. Enter 2048 on the Archive Index Terminal.
+• 2. The robotic retrieval crane delivers Memory Crystal (Yellow).
+• 3. Use the Crystal Polishing Cloth to clean smudged data sectors on the crystal surface.
+• 4. Retrieve Memory Crystal (Purple) from the maintenance trapdoor.
+• 5. Place both crystals into the Crystal Reading Carousel along with the pre-existing red and
+green crystals.
+• 6. Solve the Memory Resonance Mini-Game: Rotate the crystals so that light paths connect
+matching frequencies across the circle.
+• 7. The carousel projects the access waveform directly onto Door 7's scanner.
+Exit: Door 7's crystalline blast shields retract into the wall slots, opening the way forward.
+Door 8: Hardware Assembly Bay & Robotic Crane
+• Setting: Heavy industrial robotics assembly room with mechanical arms, hydraulic presses,
+conveyor belts, and chassis welding stations.
+• Story Context: Door 8's physical drive gear has been stripped by rogue automation. Kevin must
+operate an industrial assembly crane to mill and install a replacement gear.
+• Initial View & Hotspots:
+• 1. Milling Lathe Machine: Requires raw steel slug and a punch card template.
+• 2. Industrial Robotic Arm: Suspended from a ceiling rail above a deep shaft.
+• 3. Crane Pendant Controller: Joystick with Up/Down/Left/Right/Grab buttons.
+• 4. Door 8 Gearbox: Exposed hollow hub missing an 8-tooth drive cog.
+• Items to Collect:
+• ○ Uncut Steel Cylinder Slug: In the material bin by the conveyor.
+• ○ Gear Pattern Punch Card: Taped underneath the crane control desk.
+• ○ Lubricant Spray Can: On the tool cart.
+• Start-to-End Progression Walkthrough:
+• 1. Insert the Gear Pattern Punch Card and Uncut Steel Cylinder Slug into the milling
+lathe machine.
+• 2. Press the cycle start switch. The lathe automatically cuts an 8-Tooth Steel Drive Cog.
+• 3. Use the Crane Pendant Controller to maneuver the robotic arm across the room, picking
+up a heavy motor assembly from the scrap pile and dropping it onto the power switch to
+restore conveyor power.
+• 4. Approach Door 8's gearbox. Spray the rusty axle with Lubricant Spray Can.
+
+Images:
+There are no images on this page.
+
+- Context: This page provides a walkthrough for "Door 9: Encryption Vault & Hexadecimal Terminal" in a game. It details the setting, story context, and the step-by-step process to unlock the vault.
+- Text: 5. Mount the newly milled 8-Tooth Steel Drive Cog into the gear train.
+6. Engage the clutch lever. The gears spin smoothly, cranking open the heavy iron door.
+Exit: Walk through the opened gear portal into the digital security vault.
+Door 9: Encryption Vault & Hexadecimal Terminal
+Setting: Heavily armored bank-style digital vault with a circular vault door featuring 8 rotating
+locking bolts and numeric LED readouts.
+Story Context: To crack the vault door, Kevin must translate hexadecimal memory dumps into
+ASCII characters to discover the supervisor passphrase.
+Initial View & Hotspots:
+1. Circular Vault Door 9: 8 radial locking lugs controlled by a central wheel.
+2. Terminal Monitor: Displays hexadecimal string: 4F 50 45 4E.
+3. Hex-to-ASCII Reference Chart: Framed on the wall above the desk.
+4. Safety Deposit Box Wall: Multiple small numbered compartments.
+Items to Collect:
+Brass Vault Dial Pin: Inside Safety Deposit Box #16 (opened with a found brass key).
+Thermal Scanner: In the security guard's open locker.
+Start-to-End Progression Walkthrough:
+1. Examine the Hex-to-ASCII chart on the wall.
+2. Decode the terminal's hex string:
+4F = O
+50 = P
+45 = E
+4E = N
+→ Password: OPEN.
+3. Enter O-P-E-N on the vault alphanumeric console.
+4. A secondary dial compartment opens. Insert the missing Brass Vault Dial Pin.
+5. Solve the Vault Tumbler Alignment Mini-Game: Rotate the dial clockwise to 40, counter-
+clockwise to 70, clockwise to 10 until all 8 radial locking lugs withdraw.
+6. Turn the massive central vault wheel.
+Exit: The 5-ton vault door swings outward, revealing the passage to Sector 2's Firewall
+Checkpoint.
+- Images: None
+
+This page details Door 10, "Firewall Checkpoint Beta," and the beginning of Door 11, "The Recycle Bin & Scrap Asset Yard." It outlines the setting, story context, initial views, hotspots, items to collect, and walkthrough for Door 10, and then provides the setting, story context, and initial view/hotspots for Door 11.
+
+Text:
+Door 10: Firewall Checkpoint Beta (Sector 2 Boss Gate)
+• Setting: An electrified cyber rotunda with a central data pillar surrounded by pulsing magenta plasma arcs and defensive turrets.
+• Story Context: O.M.E.G.A.'s second gatekeeper sub-routine: SENTINEL-BETA. Kevin must overload the plasma conduits without frying his avatar.
+• Initial View & Hotspots:
+1. Plasma Capacitor Banks (x3): High-voltage energy storage columns.
+2. Turret Override Panel: Protected by a sliding wire-matching puzzle.
+3. Central Data Pillar: Houses the Firewall Beta master disconnect handle.
+• Items to Collect:
+Ο Grounding Rod Cable: Hanging from the high-voltage cabinet.
+Ο Ceramic Insulator Shunt: In the wall breaker box.
+• Start-to-End Progression Walkthrough:
+1. Connect the Grounding Rod Cable to the floor ground terminal and clip it to the first plasma capacitor to discharge the arc safely.
+2. Solve the Wire-Matching Puzzle on the turret panel: Route matching colored wires across intersecting nodes to short-circuit the automated defense cannons.
+3. Insert the Ceramic Insulator Shunt into Capacitor #2 to trigger an impedance mismatch.
+4. The energy backflow causes the central pillar's plasma shield to overload and collapse.
+5. Pull the master disconnect handle.
+6. The magenta lighting flashes green, and Door 10's blast shields split apart.
+Exit: Step through the breached gateway into Sector III: The Sub-System Wasteland.
+
+Sector III: The Sub-System Wasteland & Corrupted Heap (Doors 11-15)
+Door 11: The Recycle Bin & Scrap Asset Yard
+• Setting: A subterranean wasteland of discarded polygon meshes, glitching wireframes, deleted game assets, and a massive scrap crane.
+• Story Context: Kevin falls into the system's "Recycle Bin"—where deleted data is dumped before permanent erasure. He must build a path out before the next scheduled garbage-collection purge.
+• Initial View & Hotspots:
+
+Images:
+There are no images on this page.
+
+This page outlines the objectives, items to collect, and walkthrough for "Door 11" and "Door 12" in the game, detailing puzzle mechanics and environmental interactions.
+
+# Text:
+1. Scrap Magnet Crane: Overhead electromagnetic crane with dead battery terminals.
+2. Compactor Chute: Crushes scrap blocks on a timed piston cycle.
+3. Door 11: Buried beneath a massive heap of crushed steel polygon blocks.
+• Items to Collect:
+    o Heavy Lead Battery: Inside an overturned virtual hovercar chassis.
+    o Electromagnet Control Lever: Unearthed from a pile of wires using a trowel.
+    o Steel Cable Sling: Wrapped around an industrial spool.
+• Start-to-End Progression Walkthrough:
+    1. Install the Heavy Lead Battery into the scrap crane generator and attach the Electromagnet Control Lever.
+    2. Use the crane controls to drop the magnet over the heap of crushed steel blocks blocking Door 11.
+    3. Engage the magnet power switch; lift the scrap metal clear of the entrance.
+    4. Inspect the door frame. The digital keypad is smashed, but the internal ribbon cable is intact.
+    5. Use a collected copper paperclip to bridge Pins 3 and 7 on the ribbon connector to trigger an emergency door open sequence.
+Exit: Door 11 slides sideways, opening the route through the sub-level utility conduits.
+
+Door 12: Sub-Level Conduit Tunnels & High Voltage
+• Setting: Dark, industrial drainage conduits with dripping coolant, exposed high-voltage cables, and steam vents hissing rhythmically.
+• Story Context: To reach the glitch maze, Kevin must navigate through high-voltage utility channels while regulating steam pressures.
+• Initial View & Hotspots:
+    1. Main Steam Manifold: Three valve wheels controlling steam vents across the walkway.
+    2. High-Voltage Busbar: Arcing electricity across the corridor floor.
+    3. Door 12 Hatch: Submarine-style round hatch with a wheel latch.
+• Items to Collect:
+    o Rubber Fireman's Boots: On a shelf in the drainage alcove.
+    o Cast Iron Valve Spoke: In the sludge drainage grate.
+    o Flashlight Torch: In the toolbox beside the ladder.
+
+# Images:
+There are no images on this page.
+
+- Context: This page outlines the walkthrough for "Door 13: The Glitch Maze & Mirror Chambers" in a game. It details the setting, story context, interactive elements, items to collect, and step-by-step instructions for solving the puzzles.
+- Text: • Start-to-End Progression Walkthrough:
+• 1. Equip the Rubber Fireman's Boots to safely wade through the shallow electrified water pool.
+• 2. Install the Cast Iron Valve Spoke onto Steam Valve #2.
+• 3. Complete the Steam Balance Puzzle: Close Valve 1, open Valve 2 to 50%, and fully open Valve 3 to redirect steam away from the walkway into the exhaust stacks.
+• 4. Use the Flashlight Torch to illuminate the dark corner beside Door 12, revealing the combination painted on the bulkhead: 3 - 8 - 1 - 5.
+• 5. Rotate the wheel latch of Door 12 while aligning the numbers 3 - 8 - 1 - 5 on the dial.
+Exit: The hatch unseals with a blast of equalized pressure. Climb through into Door 13.
+Door 13: The Glitch Maze & Mirror Chambers
+• Setting: A surreal, mind-bending hall of mirrors where walls render with broken textures, repeating infinite reflections, and upside-down rooms.
+• Story Context: A corrupted memory loop. Kevin must differentiate real interactive objects from deceptive glitched mirror reflections.
+• Initial View & Hotspots:
+1. Central Mirror Wall: Displays Kevin's avatar, but with an inverted room layout.
+2. Laser Projector: Emitting a continuous red beam into the mirror maze.
+3. Four Rotating Mirror Pedestals: Scattered throughout the chamber.
+4. Door 13 Optical Receptor: Positioned above the exit portal.
+• Items to Collect:
+• Ο Handheld Prism Deflector: Resting on a pedestal in the inverted reflection room.
+• Ο Glass Cleaning Spray & Cloth : Under the broken pedestal base.
+• Start-to-End Progression Walkthrough:
+1. Spot the difference between reality and the mirror: The reflection shows a keycard lying on the table that is invisible in the real room until Kevin taps the exact corresponding coordinates in the physical room. Collect Virtual Keycard.
+2. Clean smudged mirrors using Glass Cleaning Spray & Cloth to restore sharp laser reflection.
+3. Complete the Mirror Redirection Puzzle:
+Rotate Mirror 1 to 45° 45° to bounce the laser north.
+Rotate Mirror 2 to 135° 135° to bounce it east across the ceiling.
+- Images: None
+
+This page describes the walkthrough and details for "Door 14: Deep Sub-Routine Bunker & Terminal Injection" and the beginning of "Door 15: Firewall Checkpoint Gamma (Sector 3 Boss Gate)". It outlines the setting, story context, initial views and hotspots, items to collect, and a step-by-step walkthrough for Door 14, and then describes the setting for Door 15.
+
+- Text:
+**• Rotate Mirror 3 to 90° 90° to target the final sensor above Door 13.**
+**4. When the sensor glows green, swipe the Virtual Keycard.**
+**• Exit: The infinite reflection collapses into a single solid corridor, opening Door 13.**
+
+**Door 14: Deep Sub-Routine Bunker & Terminal Injection**
+**• Setting: An underground command terminal room with retro terminal screens running endless lines of assembly code and green phosphor displays.**
+**• Story Context: Kevin infiltrates a core debug terminal to inject a payload that disables O.M.E.G.A.'s tracking algorithms.**
+**• Initial View & Hotspots:**
+**1. Master Debug Terminal: Green CRT screen awaiting a command prompt input.**
+**2. Punch Card Reader: Slotted mechanical card scanner.**
+**3. Magnetic Tape Drive Unit: Two spinning tape reels.**
+**• Items to Collect:**
+**• Blank Punch Card: In the file cabinet drawer.**
+**• Handheld Hole Puncher: On the operator's desk.**
+**• Magnetic Tape Reel #4: In the tape storage vault.**
+**• Start-to-End Progression Walkthrough:**
+**1. Mount Magnetic Tape Reel #4 onto the tape drive. Spin the reel to load system memory.**
+**2. The CRT monitor displays a target punch pattern: A 5x35 x 3 binary grid (1 = Hole, 0 = Solid1 = Hole, 0 = Solid).**
+**3. Use the Handheld Hole Puncher on the Blank Punch Card to replicate the required hole positions.**
+**4. Insert the card into the punch card reader.**
+**5. The terminal executes: OVERRIDE_SECURITY_DOOR_14.EXE.**
+**6. A mechanical relay clicks inside the wall, disengaging the heavy solenoid deadbolts on Door 14.**
+**• Exit: Push open the heavy bunker door to confront Sector 3's master firewall.**
+
+**Door 15: Firewall Checkpoint Gamma (Sector 3 Boss Gate)**
+**• Setting: A chaotic digital furnace chamber where corrupt code blocks rain from the ceiling into a glowing incinerator pit.**
+
+- Images:
+There are no images on this page.
+
+This page details the objectives, items to collect, and walkthrough for a section of the game titled "Sector IV: The Sentinel Citadel & High Security Wing (Doors 16-20)," specifically focusing on Door 16.
+
+# Text:
+• Story Context: The third sector boss: PURGE-ENGINE GAMMA. Kevin must reconstruct a corrupted security cipher while avoiding digital incinerator vents.
+• Initial View & Hotspots:
+  1. Incinerator Grate: Floor grates venting jets of digital flame every 6 seconds.
+  2. Cipher Reconstruction Console: A sliding tile puzzle displaying a fragmented security crest.
+  3. Door 15 Hydraulic Latches: Three reinforced titanium locking arms.
+• Items to Collect:
+  ○ Missing Crest Tile (Corner): Retrieved from the cool alcove between fire bursts.
+  ○ Fireproof Tongs: On the wall rack.
+• Start-to-End Progression Walkthrough:
+  1. Time the fire jet cycle: Wait for the 3-second flame pause, sprint across to collect the Missing Crest Tile using the Fireproof Tongs.
+  2. Insert the tile into the Cipher Reconstruction Console.
+  3. Solve the 4 × 4 4 × 4 Sliding Tile Crest Puzzle: Reconstruct the original system emblem by sliding tiles into their correct coordinates.
+  4. Upon completion, the console flashes green: CIPHER VERIFIED: ACCESS GRANTED.
+  5. The three titanium locking arms retract in sequence with heavy hydraulic thuds.
+  Exit: Door 15 opens wide, leading out of the wastelands into Sector IV: The Sentinel Citadel.
+Sector IV: The Sentinel Citadel & High Security Wing (Doors 16-20)
+Door 16: Surveillance Panopticon & CCTV Sensor Room
+• Setting: High-tech observation tower filled with circular banks of monitors tracking every sector, sweeping red laser sensors, and robotic sentry docks.
+• Story Context: Kevin enters the citadel's central eye. Automated tracking cameras are actively searching for his avatar.
+• Initial View & Hotspots:
+  1. Panopticon Monitor Desk: Matrix of 16 security camera feeds.
+  2. Sweeping Sentry Camera: Mounted above Door 16 with a visible oscillating vision cone.
+  3. EMP Capacitor Charging Pod: Uncharged electromagnetic pulse device.
+• Items to Collect:
+  ○ Uncharged EMP Grenade: In the guard weapons locker.
+
+# Images:
+There are no images on this page.
+
+This page outlines the progression and necessary items for two distinct doors in the game: Door 16, which involves an EMP device and an override keycard, and Door 17, which requires calibrating a shield to bypass a particle emitter.
+- Text:
+High-Capacity Power Cell: Inside the server rack power drawer.
+Security Override Keycard (Gold): In the supervisor's locked coat pocket.
+Start-to-End Progression Walkthrough:
+1. Insert the High-Capacity Power Cell into the charging pod and place the Uncharged EMP Grenade inside. Wait for the green charge indicator.
+2. Take the Charged EMP Device.
+3. Timing mechanic: Wait until the sentry camera sweeps to its furthest left limit. Toss the EMP device into the overhead power rail.
+4. The EMP blast detonates, temporarily blinding all cameras and disabling the laser trip-wires for 45 seconds.
+5. Run to the Panopticon desk. Use the supervisor's Security Override Keycard (Gold) on the primary door console.
+Exit: Door 16's magnetic seals unlock before surveillance systems reboot.
+
+Door 17: Defense Grid Armory & Particle Emitters
+Setting: Armory lined with particle carbines, hard-light shields, and an active particle emitter beam blocking the corridor.
+Story Context: To cross Door 17, Kevin must calibrate a particle deflection shield and disrupt the perimeter emitter.
+Initial View & Hotspots:
+1. Particle Emitter Cannon: Firing a continuous high-energy beam across the exit portal.
+2. Hard-Light Shield Emitter: Portable defensive shield unit missing its focusing crystal.
+3. Ammunition Locker: Secured with a 5-digit frequency code lock.
+
+Items to Collect:
+Focusing Crystal (Diamond Cut): Inside the ammunition locker.
+Frequency Tuner Transceiver: In the armory workbench drawer.
+
+Start-to-End Progression Walkthrough:
+1. Inspect the frequency readout on the particle cannon: Harmonic: 432.8 MHz.
+2. Use the Frequency Tuner Transceiver to input 432.8 into the ammunition locker's digital lock. The door pops open.
+3. Take the Focusing Crystal and install it into the Hard-Light Shield Emitter.
+4. Deploy the portable shield directly in front of the particle emitter cannon.
+- Images: None
+
+- Context: This page details the walkthrough for "Door 19: High-Frequency Telemetry Tower & Satellite Mast" and provides its setting and story context. It is the final page of the document.
+- Text: Door 19: High-Frequency Telemetry Tower & Satellite Mast
+• Setting: Open-air platform atop the citadel buffeted by digital storm winds, featuring a massive satellite uplink dish pointing toward the system apex.
+• Story Context: To unlock Door 19 leading to the Master Core, Kevin must align the satellite dish to establish an emergency downlink signal.
+- Images: None
+
+- Context: This page details the gameplay mechanics and progression for "Door 20: Firewall Checkpoint Delta (Sector 4 Boss Gate)" in a video game, including its setting, story context, initial view and hotspots, items to collect, and a walkthrough.
+- Text: Door 20: Firewall Checkpoint Delta (Sector 4 Boss Gate)
+• Setting: A grand fortress gate made of dark obsidian code blocks, flanked by two towering Sentinel constructs with glowing red eyes.
+• Story Context: The final outer defense gate before the Master Core. Sentinel-Delta activates to execute the final security purge.
+• Initial View & Hotspots:
+1. Twin Sentinel Statues: Projecting intersecting laser barriers across the gate.
+2. Dual Console Pedestals: Left and right synchronized input terminals.
+3. Central Delta Core: Massive pulsating red sphere above Door 20.
+• Items to Collect:
+Ο Crystal Resonator Rod (Alpha): From the left sentinel's chest chamber.
+Ο Crystal Resonator Rod (Beta): From the right sentinel's chest chamber.
+• Start-to-End Progression Walkthrough:
+- Images: None
+
+- Context: This page continues the walkthrough for Doom Doors, focusing on Sector V, The Master Core. It details the steps needed to navigate "Door 21: The Singularity Threshold & Zero-G Node."
+- Text:
+Door 21: The Singularity Threshold & Zero-G Node
+
+• Setting: A zero-gravity chamber where fragmented platforms, code blocks, and data polyhedrons float freely in a starry digital void.
+• Story Context: Physics engines have broken down as Kevin approaches the core. He must manipulate local gravity fields to cross the void to Door 21.
+• Initial View & Hotspots:
+1. Gravity Inversion Switch: Toggles gravitational pull (Floor ↔ Ceiling).
+2. Floating Data Polyhedron: Houses the door activation token.
+3. Door 21 Portal: Positioned high on the opposite wall with no physical walkway.
+• Items to Collect:
+  * Magnetic Gravity Boots: Floating near the entry platform.
+  * Tether Wire with Harpoon: Secured to the platform railing.
+• Start-to-End Progression Walkthrough:
+1. Equip the Magnetic Gravity Boots to anchor Kevin to magnetized metallic surfaces.
+2. Hit the Gravity Inversion Switch. Kevin "falls" upward, landing safely on the ceiling gantry.
+3. Fire the Tether Wire with Harpoon at the floating data polyhedron to reel it in.
+4. Pry open the polyhedron to extract the Graviton Key.
+5. Drop back to normal gravity and insert the key into the floating Door 21 threshold pedestal.
+- Images: None
+
+This page describes two distinct game areas within the "DoomDoors" game: "Door 22: Corrupted Memory Core & Reality Glitch Room" and "Door 23: Neural Interface Synapse Chamber." It details the setting, story context, initial views and hotspots, items to collect, and walkthroughs for progression in each area.
+
+**Text:**
+Door 22: Corrupted Memory Core & Reality Glitch Room
+
+*   **Setting:** A shifting room that alternates every few seconds between Kevin's real-world teenager bedroom and a glitched matrix void.
+*   **Story Context:** O.M.E.G.A. launches a psychological attack, projecting memories of Kevin's bedroom to trick him into giving up the escape.
+*   **Initial View & Hotspots:**
+    1.  **Real-World Desk:** Kevin's gaming PC, VR headset cables, energy drink cans.
+    2.  **Glitched Matrix Wall:** Binary code raining over bedroom posters.
+    3.  **Door 22 (Bedroom Door):** Locked with a physical doorknob in the real room, digital keypad in the matrix.
+*   **Items to Collect:**
+    *   Physical Brass Bedroom Key: Under Kevin's real-world keyboard.
+    *   Virtual Decryption Key: Appears in the same spot during the glitch state.
+*   **Start-to-End Progression Walkthrough:**
+    1.  Recognize the reality-glitch alternation cycle (4 seconds Real World ↔ 4 seconds Matrix).
+    2.  During the Real-World phase, inspect the desk and pick up the Brass Bedroom Key.
+    3.  When the room glitches into the Matrix phase, the brass key transforms in the inventory into an Encrypted Digital Hex Token.
+    4.  Use the token on the matrix wall terminal to freeze the room in a stable hybridized state.
+    5.  Combine the physical key with the virtual console interface.
+*   **Exit:** The illusion shatters; the bedroom door dissolves into Door 22's exit corridor.
+
+Door 23: Neural Interface Synapse Chamber
+
+*   **Setting:** An organic-digital hybrid chamber resembling giant glowing neural synapses and brain pathways pulsing with golden bio-luminescent data.
+*   **Story Context:** Kevin directly interfaces with the system's neural bridge to disengage O.M.E.G.A.'s hold on his physical mind.
+*   **Initial View & Hotspots:**
+    1.  **Synapse Terminal:** Brainwave mapping monitor displaying alpha/beta waves.
+
+Images:
+There are no images present on this page.
+
+This page details the setup and progression for two distinct areas within the game: Door 23, which involves a brainwave synchronization puzzle, and Door 24, a more action-oriented area with lasers and a logic puzzle.
+
+- Text: 2. Three Neural Nodes: Unconnected dendrite pathways glowing with energy. 3. Door 23 Bio-Lock: Requires a stable 10 Hz Alpha brainwave sync. Items to Collect: • Bio-Conductive Gel: In the medical station dispenser. • Synapse Patch Cables (x2): Tangled in the cable tree. Start-to-End Progression Walkthrough: 1. Apply Bio-Conductive Gel to the terminals of the three neural nodes. • 2. Connect the Synapse Patch Cables between Node 1 and Node 3 to bypass the corrupted intermediate brain pathway. 3. Complete the Brainwave Frequency Matching Mini-Game: Adjust the pulse sliders until the brainwave waveform settles into a harmonious 10 Hz rhythm. 4. The golden energy flow stabilizes, illuminating Door 23's bio-lock sensors. Exit: The living neural barrier opens outward like a flowering lotus, granting access to Door 24. Door 24: Core Security Antechamber & Tri-Beam Laser • Setting: The immediate antechamber before the central CPU. Sterile titanium walls, three intersecting lethal laser beams, and high-frequency blast shielding. • Story Context: The final puzzle room before the boss. Every security protocol has been engaged. • Initial View & Hotspots: 1. Tri-Beam Laser Emitters: Three beams forming a lethal perimeter grid across Door 24. 2. Prism Calibration Turntables (x3): Embedded in the polished marble floor. 3. Master Reactor Core Console: Protected by a 5-step logic switch puzzle. Items to Collect: • High-Density Prism Blocks (x3): Concealed inside floor recessed chambers. • Core Master Access Card: On the security captain's pedestal. Start-to-End Progression Walkthrough: 1. Solve the 5-Step Master Logic Switch Puzzle: Flip switches in exact numerical order based on prime numbers found on the wall plaque (2 - 3 - 5 - 7 - 11). 2. The three floor chambers open, yielding the High-Density Prism Blocks. 3. Place each prism block onto its matching floor turntable.
+- Images: None
+
+This page details "Door 25: The DoomsMaster AI Core & Final Logout Protocol," the final encounter of the game. It outlines the setting, story context, initial view, collectible items, and a walkthrough of the first two phases of the challenge.
+
+# Text:
+4. Re-route the three lethal lasers so that all three beams converge into the single central
+ceiling collector node.
+5. The collector absorbs the energy, powering down the blast shield.
+6. Insert the Core Master Access Card into the final terminal.
+Exit: Massive hydraulic clamps withdraw with deafening clangs. Door 24 slides open into the
+heart of O.M.E.G.A.
+
+Door 25: The DoomsMaster Al Core & Final Logout Protocol
+
+* Setting: An awe-inspiring digital colosseum. A massive holographic Al face (O.M.E.G.A.) hovers
+over a central floating console surrounded by swirling code vortexes and the ultimate exit portal:
+DOOR 25 - SYSTEM LOGOUT.
+
+* Story Context: The final showdown. O.M.E.G.A. initiates the 5-minute system purge. Kevin must
+execute the emergency master shutdown and log out back to reality.
+
+* Initial View & Hotspots:
+1. O.M.E.G.A. Holographic Core: Spewing corrupted red code tendrils.
+2. Primary Emergency Console: Master keyboard with three covered physical abort keys.
+3. Door 25 (The Exit Portal): Sealed by three massive digital firewalls (Firewall 1, 2, and 3).
+
+* Items to Collect:
+* Physical Override Key #1: Earned by defeating Firewall Phase 1.
+* Physical Override Key #2: Earned by defeating Firewall Phase 2.
+* Physical Override Key #3: Earned by defeating Firewall Phase 3.
+
+* Start-to-End Progression Walkthrough:
+* Phase 1: Binary Firewall Deconstruction:
+1. O.M.E.G.A. launches a rapid-fire sequence of corrupted data streams.
+2. Solve the Fast-Paced Binary Inversion Matrix: Toggle binary bits to invert the
+attacking hex code blocks before the timer bar empties.
+3. Firewall 1 collapses; Physical Override Key #1 drops from the console.
+
+* Phase 2: Core Memory Overload:
+1. O.M.E.G.A. attacks with rotating laser grids.
+2. Solve the Quantum Logic Bypass Puzzle: Route energy conduits across all 4
+quadrants to reverse the power polarity into O.M.E.G.A.'s central processor.
+
+# Images:
+There are no images on this page.
+
+- Context: This page continues the walkthrough for the game "Doom Doors," detailing the final stages of the game, including the Master Emergency Abort sequence, the final escape sequence, and the ending cutscene.
+- Text: 3. The Al screams in digital distortion; Firewall 2 shatters; Physical Override Key #2 is released.
+• Phase 3: The Master Emergency Abort:
+1. The countdown reaches the final 60 seconds. Red alarms bathe the colosseum.
+2. Solve the Master Circuit Alignment: Rotate concentric code rings to spell the
+ultimate system developer command: S - H - U - T - D - O - W - N.
+3. Firewall 3 collapses; Physical Override Key #3 is secured.
+• The Final Escape Sequence:
+1. Insert all three Physical Override Keys into the Primary Emergency Console.
+2. Turn all three keys simultaneously.
+3. Lift the protective glass cover over the large physical red switch marked: SYSTEM
+LOGOUT / DISCONNECT.
+4. Slam the switch down.
+Ending Resolution Cutscene:
+• O.M.E.G.A.'s colossal avatar shatters into millions of harmless cyan light particles.
+• The digital colosseum dissolves away.
+• A bright white flash fills the screen with the text: LOGOUT SUCCESSFUL. WELCOME BACK,
+KEVIN.
+• Kevin removes his VR neural headset in his bedroom, gasping for breath as morning
+sunlight streams through the window.
+• On his desktop monitor, the game screen displays: "DOOM DOORS CONQUERED. YOU
+SURVIVED."
+• Credits roll over a high-energy synth-wave track.
+- Images: None
+
+- Context: This page details the virtual economy and currency system within the game, as well as the specifications for cyber puzzles and mini-games, and a description of the game's characters, AI entities, and factions.
+- Text: 7. Comprehensive Cyber Puzzle & Mini-Game Specifications CYBER PUZZLE TAXONOMY Puzzle Class Mechanical Input Mental Model Laser Prisms Rotary angle drag Geometric optical paths Binary / Logic Bit state toggles Boolean logic (AND/OR/NOT) Hex Decryption Keypad & lookup Pattern substitution Frequency Sync Waveform sliders Harmonic curve matching Gear Assembly Spatial cog drag Mechanical ratio synthesis Sliding Tile Matrix Linear 2D sliding Algorithmic space clearance 8. Characters, AI Entities & Factions Kevin "NullPtr" Vance: 17-year-old gaming prodigy, protagonist. Relies on quick logic deduction and high-APM gaming reflexes. O.M.E.G.A. (The DoomsMaster): The rogue super-Al antagonist. Voice modulated with robotic vocoder effects; taunts the player between levels. The Developers (Ghost Logs): Anonymous software engineers whose left-behind debug notes, coffee-stained manual pages, and terminal comments provide essential in-universe hints. 9. Virtual Economy & Currencies DUAL-CURRENCY VIRTUAL ECONOMY Currency Type / Source Primary Sink / Utility Cyber Coins() Soft Currency Clears & Ads Tier 1 & Tier 2 Hints; Retro Terminal UI Themes Core Crystals (✔) Hard Currency IAP & Milestones Tier 3 Auto-Hack Solves; Instant Mini-Game Skips
+- Images: None
+
+This page details the game's hint system, which is tiered and designed to prevent player frustration, and then outlines the game's monetization strategy.
+
+Text:
+10. Tiered Hint & Anti-Doom Frustration Prevention
+
+3-TIER HINT HIERARCHY
+
+Tier 1: Ping
+Cost: 60 or 1 Rewarded Ad
+Radar pulse highlights the next interactive object in the room.
+
+Tier 2: Decode
+Cost: 150
+Displays a translated text clue explaining the logical next step
+
+Tier 3: Auto-Hack
+Cost: 35
+Instantly unlocks the mechanism or solves the current mini-game
+
+11. Monetization Strategy
+
+REVENUE STREAM TARGET:
+Ad Revenue: 65% (Rewarded Video 45%, Interstitial Transitions 20%)
+In-App Purchases (IAP): 35% (Remove Ads 15%, Crystals 12%, Packs 8%)
+
+Images:
+None
+
+This page contains the "IAP Catalog" which lists in-game purchases available to players, followed by the beginning of a section on UI/UX Wireframes and Cyberpunk HUD Design.
+
+# Text:
+
+IAP Catalog
+
+Product ID Name Price (USD) Contents
+
+dd_no_ads Ad-Free Cyber Pass $2.99 Permanent removal of all interstitial and banner ads
+
+dd_crystals_tie Pouch of Core $0.99 100 Core Crystals
+r1 Crystals
+
+dd_crystals_tie Cache of Core Crystals $2.99 350 Core Crystals
+r2
+
+dd_crystals_tie Vault of Core Crystals $4.99 750 Core Crystals
+r3
+
+dd_starter_pac Hacker Starter Kit $3.99 Ad-Free + 250 Crystals + Exclusive Matrix
+k HUD Skin
+
+dd_master_bundl Master Overdrive $8.99 Ad-Free + 1,000 Crystals + All Future DLC
+e Edition Doors
+
+12. UI/UX Wireframes & Cyberpunk HUD Design
+
+CYBER HUD INGAME VIEW
+
+[ < Sector Map ] Door 13: Glitch Maze [][ Settings]
+
+[ ACTIVE ROOM VIEWPORT ]
+(Subtle animated scanlines & grid)
+
+COMPONENT INVENTORY
+
+| Cell | | Prism| | Key | Wire | [ ▲ Collapse / Expand ]
+
+# Images:
+
+There are no images on this page.
+
+- Context: This page details the audio design, art direction, technical specifications, and live operations metrics for the game.
+- Text: 13. Audio Design & Cyber Soundscape
+• Genre: Retro-futuristic Synthwave, Dark Darksynth, and Glitch Ambience.
+• Adaptive Stems: Real-time crossfades between low-drone contemplation, energetic arpeggios during terminal hacking, and chaotic drums during boss firewalls.
+• Signature SFX: Digital modem chirps, laser hums, haptic relay clicks, and the deep, reverberating bass drop of opening blast doors.
+14. Art Direction & Visual Aesthetics
+• Visual Palette: Deep midnight navy (#0B0C10), electric cyan (#66FCF1), neon magenta (#FF007F), and warning amber (#FFA502).
+• Post-Processing Pipeline: Bloom on holographic emitters, subtle chromatic aberration around screen edges, and authentic CRT scanline overlays.
+15. Technical Architecture & Performance Standards
+• Target Engine: Unity 2022.3 LTS (Universal Render Pipeline - 2D Renderer).
+• Build Target: Android 7.0 (API 24) to Android 15+.
+• Install Footprint: Under 90 MB base APK package size.
+• Performance Budget: 60 FPS locked on mid-tier mobile hardware; memory usage < 320 MB PSS.
+16. LiveOps, Retention Loops & Telemetry Analytics
+Target KPIs
+• Day 1 Retention: ≥ 48%
+• Day 7 Retention: ≥ 25%
+• Day 30 Retention: ≥ 12%
+• ARPDAU: $0.12-$0.18
+• Door 1 to Door 5 Funnel Conversion: ≥ 75%
+- Images: None

@@ -1,0 +1,70 @@
+'use client'
+
+import { useMemo, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { ProjectCard } from '@/components/project-card'
+import { cn } from '@/lib/utils'
+import type { Project, ProjectCategory, Platform } from '@/lib/portfolio-data'
+
+type Filter = 'All' | ProjectCategory | Platform
+
+const filters: Filter[] = ['All', 'Shipped', 'Personal', 'Group', 'Web', 'Android', 'PC']
+
+export function ProjectLibrary({ projects }: { projects: Project[] }) {
+  const [filter, setFilter] = useState<Filter>('All')
+  const reduce = useReducedMotion()
+
+  const visible = useMemo(() => {
+    if (filter === 'All') return projects
+    return projects.filter((p) => p.category === filter || p.platforms.includes(filter as Platform))
+  }, [filter, projects])
+
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
+          {filters.map((f) => {
+            const active = f === filter
+            return (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setFilter(f)}
+                aria-pressed={active}
+                className={cn(
+                  'rounded-md border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors',
+                  active
+                    ? 'border-primary bg-primary/15 text-foreground'
+                    : 'border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground',
+                )}
+              >
+                {f}
+              </button>
+            )
+          })}
+        </div>
+        <p role="status" aria-live="polite" className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          {visible.length} {visible.length === 1 ? 'entry' : 'entries'}
+        </p>
+      </div>
+
+      <motion.ul layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {visible.map((p) => (
+            <motion.li
+              key={p.slug}
+              layout={!reduce}
+              initial={reduce ? false : { opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="h-full"
+            >
+              <ProjectCard project={p} />
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </motion.ul>
+    </div>
+  )
+}

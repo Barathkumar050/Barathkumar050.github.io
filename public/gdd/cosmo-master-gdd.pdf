@@ -1,0 +1,2294 @@
+
+
+COMPREHENSIVE MASTER GAME DESIGN DOCUMENT • PRODUCTION
+SPECIFICATION V4.5
+COSMO MASTER:
+GALACTIC RAIDERS
+Hybrid Quantum Slot Casino, Infinite Modular Starship Builder,
+Asynchronous PvP Raider & LiveOps Ecosystem
+This expanded Master Game Design Document provides the complete, un-abbreviated
+production specification for Cosmo Master: Galactic Raiders (Build v4.5 FTUE-Complete).
+Every mathematical formula, probability weight, starship module tier, sector hazard, PvP
+combat consequence, LiveOps event ladder, Cosmic Pass track, Trophy Road arena, cosmetic
+item category, achievement rank, IAP/AdMob monetization unit, procedural audio synthesizer
+node, and multi-canvas particle subsystem is documented directly from the 39,582-line
+production codebase.
+ATTRIBUTEPRODUCTION
+SPECIFICATION
+ATTRIBUTEPRODUCTION SPECIFICATION
+Title & BuildCosmo Master: Galactic
+Raiders (v4.5 FTUE-
+Complete)
+Package IDcom.cosmomaster.galacticraiders
+Target
+Platforms
+Android (Capacitor
+Hybrid AAB) & HTML5
+PWA
+Save Schemacosmo_master_save_v5 (Dual-Key Auto-
+Backup)
+Genre &
+Rating
+Casual / Casino / Starship
+Builder (ESRB E10+ /
+PEGI 12)
+MonetizationFree-to-Play (11 Google Play IAP SKUs + 5
+AdMob Units)
+Core
+Codebase
+39,582 LOC across 6 ES6
+Modules + Standalone
+Bundle
+Content
+Scope
+8+4 Ships, 40 Modules, 12 Sectors, 8 Events,
+141 Cosmetics, 384 Achv.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 2
+Chapter 1. Executive Vision, Core Pillars & 5-Tab / 28-Modal
+Architecture
+Product positioning, core-to-meta feedback loop, persistent HUD telemetry, and complete DOM modal
+state machine.
+1.1 High-Concept Vision & Market Positioning
+Cosmo Master: Galactic Raiders is a hybrid casual sci-fi slot casino and modular starship construction
+game engineered for mobile portrait play on Android and HTML5 web platforms. While inspired by the
+proven social casino loop of Coin Master and Monopoly GO!, Cosmo Master differentiates itself through
+functional RPG ship construction: rather than building static diorama villages that only advance a level
+counter, every starship module upgraded in the Shipyard directly enhances the player's core slot
+machine parameters.
+Pillar 1 — Functional Shipyard Meta-Progression: Upgrading a ship's 5 engineering modules across 5
+Star Tiers (25 Stars per ship) unlocks higher Bet Multipliers (up to 50x), expands max energy storage
+(up to 150 Spins), expands Holo-Shield capacity (up to 5 Shields), increases real-time and offline
+credit mining (up to 2,000+ Credits/sec), and amplifies PvP raid/attack salvage by up to +300%.
+Pillar 2 — High-Volatility Quantum Slot Arena: A two-stage reel resolver (6.0% Triple, 24.0% Pair,
+70.0% Miss) paired with dynamic Bet Multipliers (1x to 50x), Turbo Spin, Auto-Spin, and 5 temporary
+overdrive boosters creates a tactile, high-anticipation casino experience.
+Pillar 3 — Tactical Asynchronous PvP Raids & Strikes: Aligning 3x Orbital Strike () or 3x Cosmic
+Heist () symbols launches interactive minigames against 5 named rival syndicate commanders.
+Attacking specific rival subsystems inflicts distinct mechanical penalties and yields specialized loot
+(extra Spins, stolen Shields, Draw Cores, or 2.2x Refinery Credits).
+Pillar 4 — Deep LiveOps, Social Clan & Collection Ecosystem: Long-term retention is anchored by a
+12-Sector Galactic Star Map, 8 rotating 64-hour live events, a 48-hour Supernova Tournament across
+4 Prestige Divisions, a 30-tier Seasonal Cosmic Pass across 6 themed seasons, a 6-Arena Trophy
+Road, Clan HQ alliances, 141 equippable cosmetics, and 384 achievements.
+1.2 Core-to-Meta Gameplay Loop & Session Pacing
+The player's minute-to-minute and day-to-day progression operates across three interconnected loops:
+ Micro Loop (Every 3–5 Seconds — Quantum Slot Spin): Spend Energy Spins (1 to 50 per roll based
+on active Bet Multiplier) on the 3-reel Quantum Drive Spinner → Resolve symbol matches → Collect
+Plasma Credits, Free Spins, Holo-Shields, or Event Tickets, or trigger an immediate Orbital Strike /
+Cosmic Vault Breach minigame.
+ Meso Loop (Every 3–10 Minutes — Modular Shipyard Upgrade & Mission Claims): Funnel
+accumulated Plasma Credits and Idle Harvester earnings into upgrading the 5 modules of the
+currently docked starship (Star 1 to Star 5) → Unlock higher bet multipliers and larger
+energy/shield caps → Complete Daily/Weekly Command Missions, Live Event tiers, and Cosmic Pass
+milestones.
+ Macro Loop (Every 1–3 Sessions — 25-Star Hyperspace Sector Warp): Reach 25/25 Stars on all 5
+ship modules → Trigger the cinematic Sector Hyperspace Warp → Claim the massive Sector
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 3
+Completion Bounty (+100 to +350 Spins, +5M to +250M Credits, +150 to +600 Trophies, +50 to
++150 Crowns) → Advance on the 12-Sector Galactic Star Map and dock the next generation of
+warship.
+1.3 Top HUD Telemetry, 5-Tab Navigation & 28-Modal State Machine
+The game interface (index.html, style.css, and src/game.js) uses a zero-scroll locked viewport
+(.game-viewport) with hardware-accelerated CSS transitions and a universal native back-button router
+(handleNativeBack()) that intercepts Android hardware back presses and browser popstate events.
+UI Layer
+/ Tab
+DOM
+Container
+ID
+Ambient FX
+Canvas
+Primary Controls, HUD Readouts & Connected Sub-Modals
+Top HUD
+Bar
+.top-hud-
+bar
+fx-canvas
+(Global)
+Star Level Badge, Plasma Credits Counter (#stat-credits-
+counter), Hyper-Gems Counter (#stat-gems-counter), Holo-
+Shields Status Pill (3/3 100%), and Event Tokens Pill.
+Tab 0:
+Shop
+#tab-shopshop-
+ambient-
+canvas
+Cyber Admiral Nova Hero Offer, Event Token Exchange, 4 Tech
+Chest Pods, 9-Item Quantum Lucky Draw Matrix, Energy Cells,
+and Hyper-Gem Treasury IAP packs.
+Tab 1:
+Build
+#tab-
+build
+build-
+ambient-
+canvas
+Interactive Starship Stage, 1-Tap Idle Credit Harvester Bubble,
+Ship Stats Summary (Max Energy, Holo-Shields, Idle Harvest/sec),
+5 Module Upgrade Cards, and Sector Warp Button.
+Tab 2:
+Spin
+#tab-spinslot-
+ambient-
+canvas
+3-Reel Quantum Drive Spinner, 3–5 Shield Icons, Energy Bar
+(50/50) + +15 Spins (Ad), TURBO / BET / AUTO toggles, Bet
+Multiplier Grid (1x–50x), 3D SPIN button, and Quick-Action Side
+Dock.
+Tab 3:
+Pass
+#tab-passpass-
+ambient-
+canvas
+30-Tier Seasonal Cosmic Pass Banner (Season 1–6), Free vs. VIP
+Reward Ladder (25 BP Tokens/tier), and Command Missions
+Hub (Daily (3), Weekly (5), Bounties).
+Tab 4:
+Events
+#tab-
+events
+events-
+ambient-
+canvas
+Sub-tabs for Activities (8 Rotating Live Events), Tournament
+(48h Supernova Bracket), and Leaderboard (4 Prestige Divisions:
+Bronze, Silver, Gold, Diamond).
+1.4 Complete Catalog of 28 Interactive Overlay Modals in index.html
+CategoryModal DOM IDsTrigger Condition & Functional Role
+Main Menu &
+Save
+Management (5)
+#screen-main-menu, #modal-load-game,
+#modal-export-save, #modal-import-save,
+#modal-quit-game
+Full-screen animated launch menu with
+active profile telemetry preview, save
+slot loader, JSON base64 backup
+export/import, and exit confirmation.
+FTUE &
+Onboarding
+Overlays (6)
+#intro-cinematic-overlay, #first-ship-
+showcase-overlay, #modal-goal-briefing,
+#tutorial-interactive-overlay, #modal-
+tutorial-complete, #modal-tutorial-
+skip-confirm
+3-stage narrative commissioning
+sequence followed by the 7-step
+HELIX-9: NAV-AI spotlight tutorial,
+completion celebration, and 2-step skip
+confirmation guard.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 4
+CategoryModal DOM IDsTrigger Condition & Functional Role
+Combat, Defense
+& Minigames (4)
+#modal-attack, #modal-raid, #modal-
+incoming-attack-defense, #modal-
+shield-recharge
+Tactical Ion Cannon Strike (5-
+subsystem target lock), Cosmic Vault
+Breach (3-of-5 chamber heist),
+incoming rival attack alert, and
+emergency Holo-Shield refuel.
+Fleet, Map &
+Customization
+(4)
+#modal-galaxy-map, #modal-spaceship-
+hangar, #modal-profile-studio, #modal-
+character-inspect
+12-Sector Galactic Star Map, Fleet
+Collection & Hull Skin Hangar,
+Commander Profile & 141 Cosmetics
+Studio, and full-body 3D astronaut suit
+inspector.
+Social,
+Progression &
+Reference (5)
+#modal-trophy-road, #modal-clan-hq,
+#modal-friends-list, #modal-friend-
+ship-visit, #modal-achievements
+6-Arena Trophy Road ladder, Reapers
+Clan HQ & spin donation deck, Friends
+leaderboard, 3D friend starbase
+inspection, and 384-achievement
+tracker.
+Economy,
+Monetization &
+Utility (6)
+#modal-quantum-draw, #modal-chest-
+opening, #modal-boosters-bay, #modal-
+daily-login, #modal-returning-player,
+#modal-offline-rewards, #modal-out-of-
+spins, #modal-simulated-ad, #modal-
+google-play-billing
+9-Item Quantum Matrix Lucky Draw,
+animated 3-card chest unboxer, active
+booster bay, 7-day login calendar,
+returning/offline caches, AdMob player,
+and Google Play 1-Tap Billing sheet.
+Chapter 2. Quantum Slot Machine Mathematics, Resolver &
+Booster Economy
+Figure 1: Live production screenshots of the Core Loop — (Left) Tab 2 Quantum Drive Spinner with 1x–25x Bet
+Multipliers; (Center) Tab 1 Spaceship Construction Yard showing the Class I Starhopper Corvette at 5/25 Stars; (Right)
+Cosmic Vault Breach 3-pick heist minigame against Commander Zara.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 5
+Two-stage probability engine, complete 7-symbol weight & payout table, bet multiplier scaling, and
+overdrive boosters.
+2.1 Two-Stage Reel Outcome Resolver (SPIN_OUTCOME_CHANCES)
+Unlike naive slot implementations that roll three independent reels—which either produce excessive
+droughts or runaway free-spin inflation—CosmoMasterGame.spin() in src/game.js implements a
+controlled two-stage mathematical resolver configured in GAME_DATA.CONFIG:
+ Stage 1 — Match Tier Roll: A uniform random float r ∈ [0, 1) is compared against active thresholds:
+Standard Mode: TRIPLE_CHANCE = 0.06 (6.0% chance of 3-of-a-kind), PAIR_CHANCE = 0.24
+(24.0% cumulative threshold 0.06–0.30 for 2-of-a-kind), and MISS_CHANCE = 0.70 (70.0%
+chance of 3 distinct non-matching symbols).
+Lucky Symbols Booster Mode: When the Cosmic Lucky Symbols booster is active,
+LUCKY_BOOSTER_TRIPLE_CHANCE doubles to 12.0% (0.12) and LUCKY_BOOSTER_PAIR_CHANCE
+increases to 32.0% (0.44 cumulative), reducing misses to 56.0%.
+ Stage 2 — Weighted Symbol Selection: Once the match tier (Triple, Pair, or Miss) is locked, the
+winning symbol is drawn from GAME_DATA.SYMBOLS using weighted random sampling across the 7-
+symbol pool (Total Pool Weight = 114). On a Pair outcome, 2 reels display the selected symbol
+and the 3rd reel displays a guaranteed non-matching symbol; on a Miss outcome, all 3 reels display
+distinct symbols.
+2.2 Complete 7-Symbol Pool Specification (GAME_DATA.SYMBOLS)
+Symbol
+ID
+Name &
+Icon
+WeightPool %Effective -
+Match Rate
+-Match
+Payout
+(x)
+3-Match Action & Base Payout
+Formula (at Multiplier M)
+CREDITCredit
+Ingot (滋)
+%% / spin × MPAYOUT: Grants 35,000 × M
+Plasma Credits (+2X if Double
+Credits Booster active).
+ENERGYEnergy
+Core (⚡)
+%% / spin × M
+Credits
+ENERGY: Grants +6 × M Free
+Hyper-Spins with flying lightning
+orb particles to the HUD bar.
+SHIELDHolo-
+Shield
+()
+%% / spin × M
+Credits
+SHIELD: Recharges +1 Holo-Shield
+(up to Max Shield cap; if full,
+refunds bonus Plasma Credits).
+TOKENEvent
+Ticket
+()
+%% / spin+ × M
+Tokens
+TOKEN: Grants +25 to +50 × M
+Event Tokens + Cosmic Pass
+Crowns.
+ATTACKOrbital
+Strike
+()
+%% / spin × M
+Salvage
+ATTACK: Opens Tactical Ion
+Cannon Strike modal; payout
+scaled by M × Turret Bonus ×
+Subsystem Multiplier.
+RAIDCosmic
+Heist ()
+%% / spin × M
+Breach
+RAID: Opens Cosmic Vault Breach
+(3 picks across 5 rival sectors);
+scales by M × Turret × Clan +10%
+perk.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 6
+Symbol
+ID
+Name &
+Icon
+WeightPool %Effective -
+Match Rate
+-Match
+Payout
+(x)
+3-Match Action & Base Payout
+Formula (at Multiplier M)
+JACKPOTLucky
+Seven
+()
+%% / spin ×
+M
+PAYOUT: Triggers 350,000 × M
+Supernova Jackpot, screen shake,
+and continuous coin cannon
+celebration.
+2.3 Bet Multiplier Progression, Energy Regeneration & Temporary Boosters
+7 Bet Multiplier Tiers (DEFAULT_MULTIPLIERS = [1, 2, 3, 5, 10, 25, 50]): Each spin
+consumes M Energy Spins and multiplies all credit, spin, token, attack, and raid rewards by M. Higher
+multiplier tiers unlock progressively as the player upgrades their starship's Command Bridge module
+and expands their max energy tank.
+Passive Energy Regeneration (SPIN_REGEN_INTERVAL_MS = 120000): When state.spins <
+state.maxSpins, the reactor regenerates +1 Spin every 120 seconds (2 minutes) (accelerated by
++20% for VIP Cosmic Pass holders).
+5 Temporary Overdrive Boosters (GAME_DATA.TEMPORARY_BOOSTERS):
+Booster IDBooster Name & TagDurationActive Mathematical Modifier on Slot &
+Shipyard Economy
+boost_double_credits2X Credits Overdrive
+(滋 2X CREDITS)
+ MinsMultiplies all slot reel 2-of-a-kind and 3-of-
+a-kind Plasma Credit payouts by 2.0x.
+boost_double_mining2X Mining Surge (⚡ 2X
+MINING)
+ MinsDoubles real-time Idle Harvester credit
+extraction rate (2.0x CR/sec) and doubles
+harvester storage cap.
+boost_raid_bounty+50% Raid Bounty (
++50% RAIDS)
+ MinsIncreases all Plasma Credits plundered
+during Cosmic Vault Breaches and Orbital
+Strikes by +50% (1.5x).
+boost_jackpot_plusJackpot +1 Bonus
+Reward ( +1
+JACKPOT BONUS)
+ MinsEvery 777 Supernova Jackpot additionally
+awards +25 Free Hyper-Spins and +50
+Hyper-Gems.
+boost_lucky_symbolsCosmic Lucky Symbols
+( LUCKY SYMBOLS)
+ MinsDoubles 3-of-a-kind probability from 6% to
+12% and increases 2-of-a-kind probability
+from 24% to 32%.
+Turbo Spin, Auto-Spin & Expected Session Value: Toggling TURBO (`#btn-turbo-spin`) compresses reel
+spin duration from 1,450 ms down to 520 ms and shortens celebration delays for high-roller grinding.
+Holding or toggling AUTO (`#btn-auto-spin`) schedules continuous hands-free spins via
+`autoSpinTimer`, pausing automatically only when an interactive Orbital Strike, Cosmic Vault Breach,
+Sector Warp, or Out-of-Spins event requires commander input. Across 100 base spins at 1x multiplier,
+the expected value yields ~126,000 Plasma Credits from direct reel matches plus ~1.10 PvP
+Minigames (0.68 Orbital Strikes + 0.42 Cosmic Vault Breaches) and ~6.96 Free Spins refunded
+directly on the reels.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 7
+Chapter 3. First-Time User Experience (FTUE) & 7-Step
+Onboarding Funnel
+Complete narrative commissioning flow, HELIX-9 spotlight geometry, tab-locking progression, and
+completion rewards.
+3.1 FTUE Architecture & Pre-Tutorial Commissioning Sequence
+In Cosmo-Master 111 -FTUE-Complete, first-time players are guided through a structured 3-stage
+narrative commissioning sequence followed by a 7-step interactive spotlight tutorial
+(startFirstTimePlayerExperience() in src/game.js). To prevent cognitive overload on initial
+launch, secondary navigation tabs (Shop, Build, Pass, Events) display padlock badges and remain
+locked until unlocked contextually during the tutorial.
+ Stage A — Hyperspace Intro Cinematic (playIntroCinematic() / #intro-cinematic-overlay):
+Activates a full-screen warp starfield animation with the header "SOLAR EXPEDITION CORPS //
+SECTOR 01 — COSMO MASTER: THE FRONTIER AWAKENS" and narrative briefing: "Deep in the
+uncharted reaches of the Solar Frontier, your expeditionary fleet emerges from hyperspace. Your
+mission: commission your maiden starship, harvest raw plasma energy, and conquer the galactic rim."
+Includes a top-right SKIP CINEMATIC ⏭ button and a glowing cyan CTA TAP TO COMMISSION YOUR
+SHIP →.
+ Stage B — Maiden Ship Commissioning Showcase (showFirstShipShowcase() / #first-ship-
+showcase-overlay): Presents the player's newly docked Class I Starhopper Corvette (Maiden
+Expedition Vessel) and lists its 5 modular systems with icons and role descriptions: (1) Command
+Bridge, (2) Warp Propulsion, (3) Deflector Shields, (4) Mining Harvester, and (5) Plasma Cannons.
+ Stage C — Mission Directive Briefing (showGoalBriefing() / #modal-goal-briefing):
+Summarizes the three core operational directives and launches Step 1 of the interactive spotlight
+tutorial via startFirstMissionAfterBriefing().
+Figure 2: Quantitative Economy & Slot Model — (Left) Exponential Base Module Upgrade Cost (log scale, 25K to 20M
+Credits) vs. Idle Harvest Rate (40/sec to 2,000/sec) across Starship Classes I–VIII; (Right) Slot Reel Symbol Weight
+Distribution (Total Pool = 114).
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 8
+3.2 Complete 7-Step Interactive Spotlight Tutorial
+(GAME_DATA.TUTORIAL.STEPS)
+Each tutorial step is narrated by tactical AI officer HELIX-9: NAV-AI (avatar: '烙') inside #tutorial-
+dialog-card while #tutorial-spotlight-backdrop masks the screen around the exact target DOM
+element (getBoundingClientRect()) and attaches a pulsing cyan target ring (#tutorial-target-
+glow-ring) and bouncing action pill (#tutorial-pointer-pill):
+StepStep ID & TitleTarget SelectorAction Pill
+Label
+HELIX-9 Tactical Briefing & State Transition
+Logic
+1 / 7first_spin
+Quantum Slot
+Activation
+#btn-spin⚡ TAP
+SPIN
+"Welcome, Commander! Your battlefleet runs
+on Plasma Energy. Tap the glowing SPIN
+button to activate the Quantum Slot Reels and
+generate resources." Forces a high-payout
+introductory spin.
+2 / 7first_reward
+Claiming Plasma
+Credits
+.slot-machine-
+frame
+滋
+COLLECT
+LOOT
+"Direct hit! Aligning Credit Ingots, Energy
+Cores, and Shields fuels your treasury. Watch
+your Plasma Credits accumulate in the top
+command bar." Advances to Shipyard unlock.
+3 / 7first_upgrade
+Spaceship Yard
+Construction
+#nav-btn-build
+→ .btn-
+upgrade-module
+
+UPGRADE
+MODULE
+"Now put those Plasma Credits to work! Open
+the BUILD Shipyard and upgrade your
+Starhopper Corvette's Command Bridge to
+unlock higher Bet Multipliers." Unlocks Tab 1
+(Build).
+4 / 7first_attack
+Orbital Railgun
+Strike
+#modal-attack
+.attack-
+target-card
+ FIRE
+RAILGUN
+"Rival syndicate vessel detected on long-range
+scanners! Aligning 3 Orbital Strike symbols lets
+you bombard enemy ship modules for massive
+salvage." Launches guided Orbital Strike.
+5 / 7first_raid
+Planetary Vault
+Heist
+#modal-raid
+.raid-sector-
+card
+
+BREACH
+VAULT
+"You've infiltrated a rival starbase treasury!
+Use your 3 Quantum Keys to breach sealed
+chambers and uncover the hidden Grand Stash
+jackpot." Guides 3-pick Vault Heist.
+6 / 7first_event
+Galactic Events &
+Tournaments
+#nav-btn-
+events
+ VIEW
+EVENTS
+"Live Galactic Operations and 48-hour
+Supernova Tournaments are active across the
+sector! Every spin, raid, and upgrade earns
+milestone points." Unlocks Tabs 0, 3, and 4.
+7 / 7first_warp
+Quantum
+Hyperdrive Warp
+#btn-tutorial-
+warp
+
+ENGAGE
+WARP
+"When all 5 ship modules reach 5 Stars
+(25/25), your flagship is ready for Hyperspace
+Warp! Engage the hyperdrive to claim your
+Cadet Completion Bounty!" Awards +100 Spins
+& +500K Credits.
+Tutorial Skip Guard & Completion Celebration: Tapping SKIP TUTORIAL in the bottom-right corner of
+`#tutorial-dialog-card` opens `#modal-tutorial-skip-confirm`, preventing accidental dismissal while
+allowing returning veterans to unlock all 5 navigation tabs immediately via `confirmSkipTutorial()`.
+Completing all 7 guided steps triggers `#modal-tutorial-complete` (`finishTutorialCelebration()`),
+awarding the **Cadet Commissioning Bounty (+100 Hyper-Spins, +500,000 Plasma Credits, +300
+Hyper-Gems, and full access to the Galactic Store, Cosmic Pass, and Live Events)**.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 9
+Chapter 4. Modular Starship Construction Yard & Complete 40-
+Module Catalog
+Upgrade cost mathematics, idle harvester formulas, and the complete 40-module specification across
+Ships 1 to 8.
+4.1 Upgrade Cost Formula, Star Rating Math & Idle Harvester Mechanics
+In Tab 1: Build, every starship has 5 module slots (bridge, warp, shield, mining, weapon), each
+starting at 1 Star (5/25 Stars initial state upon docking) and upgrading up to 5 Stars (25/25 Stars
+maximum operational rating).
+Module Upgrade Cost Formula: For a starship with baseCost B and costMultiplier C, upgrading
+module index m ∈ {0, 1, 2, 3, 4} from Star s to s + 1 costs: UpgradeCost(m, s) = Math.round(B *
+Math.pow(C, s) * (1 + m * 0.12)).
+Rewards Granted per Module Upgrade: Each individual module upgrade grants +5 Cosmic Pass
+Crowns (BP Tokens), +15 to +35 Tournament Trophies, +75 Supernova Tournament Points, and
+triggers a 3D welding spark burst + robotic upgrade chime (audio.playUpgrade()).
+Real-Time & Offline Idle Credit Harvester: The ship's mining module continuously extracts Plasma
+Credits at rate: HarvestRatePerSec = ship.harvestBaseRate * (1 + (miningStar - 1) *
+0.35) * (isDoubleMiningBooster ? 2.0 : 1.0). Credits accumulate inside a floating hologram
+bubble over the ship (capped at IDLE_HARVESTER_MAX = 150,000 base, scaling with ship tier) and
+can be harvested with one tap at any time.
+4.2 Complete 40-Module Specification Table (Ships 1–8 × 5 Modules)
+Unlike games that reuse generic module names, GAME_DATA.SHIP_MODULE_SETS defines 40 unique,
+lore-grounded engineering modules across the 8 core starship classes:
+Figure 3: Production FTUE Onboarding Sequence — (Left) Main Menu with Save Telemetry Preview; (Center) Maiden
+Ship Commissioning Showcase inspecting the 5 Starhopper Corvette modules; (Right) Step 1/7 HELIX-9: NAV-AI
+Interactive Spotlight pointing to the SPIN button.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 10
+Ship ClassSlot
+Key
+Unique Module
+Name
+Engineering DescriptionFunctional Gameplay Perk
+Unlocked
+Ship 1
+Starhopper
+Corvette
+bridge
+warp
+shield
+mining
+weapon
+Scout Helm &
+Avionics
+Sub-Light Ion
+Thrusters
+Deflector Screen
+Asteroid Scoop Rig
+Pulse Laser Blaster
+Precision navigational
+avionics for asteroid belts.
+Compact ion propulsion with
+emergency capacitor.
+Electromagnetic barrier
+against micro-meteors.
+Magnetic scoop capturing
+raw plasma credits.
+Rapid-cycling lasers for
+unshielded vessels.
+Unlocks Bet Multipliers up
+to 10x
+Expands Max Energy Spins
+up to 70 ⚡
+Maintains Holo-Shields up
+to 3 
+Extracts Plasma Credits
+while idle (40/s base)
+Increases Raid & Attack
+Salvage (+20%/Tier)
+Ship 2
+Vanguard
+Interceptor
+bridge
+warp
+shield
+mining
+weapon
+Tactical Holo-
+Bridge
+Plasma Warp Drive
+Polarized Aegis
+Matrix
+Solar Siphon Core
+Dual Railgun
+Battery
+Multi-spectrum battle bridge
+with holo-telemetry.
+Hyper-jump reactor core for
+deep sub-space transit.
+High-frequency particle
+deflection canopy.
+Harvests coronal plasma
+from nearby stars.
+Magnetic linear accelerators
+hurling tungsten slugs.
+Unlocks Bet Multipliers up
+to 25x
+Expands Max Energy Spins
+up to 80 ⚡
+Expands Max Holo-Shields
+up to 4 
+Coronal Credit Harvesting
+(85/s base)
+Increases Raid & Attack
+Salvage (+25%/Tier)
+Ship 3
+Plasma
+Destroyer
+bridge
+warp
+shield
+mining
+weapon
+Neural Target
+Nexus
+Antimatter Warp
+Core
+Orbital Force
+Barrier
+Deep Crust Plasma
+Drill
+High-Yield Photon
+Battery
+Cybernetic bridge
+interfacing mind with
+weapons.
+Positron containment field
+feeding warp coils.
+Layered graviton envelope
+deflecting ordnance.
+Orbital excavation lasers
+cracking asteroid cores.
+Coherent energy projectors
+for orbital barrages.
+Unlocks Precision Bet
+Multipliers up to 50x
+Expands Max Energy Spins
+up to 90 ⚡
+Heavy Forcefield Defense
+up to 4 
+Deep-Space Mineral
+Extraction (150/s base)
+Amplifies Attack & Raid
+Salvage (+30%/Tier)
+Ship 4
+Solar
+Dreadnought
+bridge
+warp
+shield
+mining
+weapon
+Fleet Command
+Spire
+Hyperdrive
+Singularity
+Multiphase Nano-
+Dome
+Solar Flare
+Collector
+Orbital Ion Lance
+Flagship tower coordinating
+multi-squadron strikes.
+Artificial micro-blackhole
+engine collapsing space.
+Nanotech self-healing shield
+dome.
+Gigantic magnetic sails
+gathering solar flares.
+Focused particulate beam
+slicing fortifications.
+High-Roller Bet Multipliers
+up to 50x
+Expands Max Energy Spins
+up to 100 ⚡
+Increases Max Holo-
+Shields up to 5 
+Supercharged Solar
+Generation (260/s base)
+Amplifies Attack & Raid
+Salvage (+35%/Tier)
+Ship 5
+Nebula
+Mothership
+bridge
+warp
+shield
+mining
+weapon
+Cybernetic AI
+Matrix
+Tachyon
+Slipstream Engine
+Graviton Bastion
+Matrix
+Dark Matter
+Refinery
+Doomsday
+Supercannon
+Sentient quantum core
+calculating slot vectors.
+FTL particle drive surfing
+tachyon wakes.
+Super-dense gravitational
+deflection well.
+Transmutes dark matter into
+plasma credits.
+Planetary mega-laser
+vaporizing rival vaults.
+Overclocked Bet
+Multipliers up to 50x
+Expands Max Energy Spins
+up to 110 ⚡
+Increases Max Holo-
+Shields up to 5 
+Dark Matter Credit
+Synthesis (450/s base)
+Amplifies Attack & Raid
+Salvage (+40%/Tier)
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 11
+Ship ClassSlot
+Key
+Unique Module
+Name
+Engineering DescriptionFunctional Gameplay Perk
+Unlocked
+Ship 6
+Titan Heavy
+Cruiser
+bridge
+warp
+shield
+mining
+weapon
+Void Operations
+Spire
+Singularity Flux
+Engine
+Impervious Void
+Ward
+Sub-Atomic
+Nebula Harvester
+Tachyon Disruptor
+Cannon
+Deep-void sensory throne
+commanding raiders.
+Black hole thermodynamics
+powering warp jumps.
+Absorbs strikes into
+extradimensional rifts.
+Siphons ionized nebular gas
+into bullion.
+Fires chronally unstable
+tachyons.
+Master Warlord Bet
+Multipliers up to 50x
+Expands Max Energy Spins
+up to 120 ⚡
+Extradimensional Rift
+Defense (5 )
+Nebular Credit Siphoning
+(750/s base)
+Amplifies Attack & Raid
+Salvage (+45%/Tier)
+Ship 7
+Chronos
+Battlecarrier
+bridge
+warp
+shield
+mining
+weapon
+Temporal
+Astrogation Deck
+Chrono-
+Displacement
+Drive
+Phase-Shift Aegis
+Field
+Quantum Flux
+Harvester
+Chrono-Beam
+Annihilator
+Navigates folded timelines
+for optimal raids.
+Warps through past and
+future states.
+Displaces incoming hostile
+strikes in time.
+Harvests zero-point energy
+fluctuations.
+Sends targeted modules into
+entropy.
+Chrono-Boosted Bet
+Multipliers up to 50x
+Expands Max Energy Spins
+up to 130 ⚡
+Phase-Shift Time Shielding
+(5 )
+Zero-Point Credit
+Extraction (1,200/s base)
+Amplifies Attack & Raid
+Salvage (+50%/Tier)
+Ship 8
+Galactic Dyson
+Flagship
+bridge
+warp
+shield
+mining
+weapon
+Stellar Throne
+Spire
+Dyson Starfire
+Core
+Celestial Helios
+Canopy
+Supernova Plasma
+Extractor
+Starfire Genesis
+Battery
+Imperial apex command spire
+ruling clusters.
+Direct conduit to a captured
+class-O star.
+Unbreakable stellar plasma
+defense shell.
+Re-ignites stellar fusion for
+gold bullion.
+Fires stellar prominences
+across sectors.
+Celestial Bet Multipliers up
+to 50x
+Expands Max Energy Spins
+up to 150 ⚡
+Unbreakable Solar Plasma
+Aegis (5 )
+Stellar Bullion Extraction
+(2,000/s base)
+Apex Raid Salvage Bonus
+(+60%/Tier)
+Chapter 5. Starship Fleet Roster (I–VIII), 4 Mythic Arks & Infinite
+Scaling
+Complete RPG telemetry stats, Legendary/Mythic special ships, and the procedural dreadnought generator
+for Ship Level 9+.
+5.1 Core Starship Fleet Roster (Classes I–VIII) & RPG Telemetry
+Every starship in GAME_DATA.SPACESHIP_MODELS and GAME_DATA.LEGENDARY_SHIPS carries five RPG
+combat and economy stats displayed in the Spaceship Hangar (#modal-spaceship-hangar):
+firepower (DPS), shield (HP), speed (WARP), mining (CR/sec), and energy (SPINS).
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 12
+ID & Ship
+Name
+Class
+Designation
+Rarity &
+Hull Hex
+FirepowerShield
+HP
+Warp
+Spd
+Mining/sEnergySignature
+Fleet
+Passive
+Perk
+1.
+Starhopper
+Corvette
+Class I
+Recon Scout
+Common
+(#00f3ff)
+⚡ Rapid
+Energy
+Ignition &
+Sub-Light
+Scanners
+2. Vanguard
+Interceptor
+Class II
+Strike
+Cruiser
+Rare
+(#30d158)
+ +10%
+Shield
+Deflector
+Absorption
+3. Plasma
+Destroyer
+Class III
+Fleet
+Warship
+Rare
+(#ffd700)
+ +15%
+Plasma
+Blast Payout
+Bonus
+4. Solar
+Dreadnought
+Class IV
+Capital
+Flagship
+Epic
+(#ff9500)
+ +20%
+Idle
+Harvester
+Storage
+Multiplier
+5. Nebula
+Mothership
+Class V
+Galactic
+Carrier
+Epic
+(#bf5af2)
+
+Gravitational
+Singularity
+Pulse &
+Drone
+Swarm
+6. Titan
+Heavy
+Cruiser
+Class VI Void
+Fortress
+Legendary
+(#ff2d55)
+ Dark
+Matter
+Armor
+(+25%
+Damage
+Negation)
+7. Chronos
+Battlecarrier
+Class VII
+Tachyon
+Cruiser
+Mythic
+(#00f3ff)
+⏳ Temporal
+Warp
+Rewind
+(+10% Free
+Respins)
+8. Galactic
+Dyson
+Flagship
+Class VIII
+Celestial
+Dreadnought
+Cosmic
+(#ffd700)
+✨ Star-
+Harnessing
+Solar Arc &
+Supreme
+Dominance
+5.2 The 4 Special Legendary & Mythic Ark Ships
+(GAME_DATA.LEGENDARY_SHIPS)
+In addition to the 8 sequential shipyard progression classes, players can unlock 4 special collector
+flagships through high-tier achievements, Season Pass apex milestones, and the Quantum Matrix Lucky
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 13
+Draw:
+Ship ID & NameClass & RarityStats (FP /
+SHD / SPD /
+MIN / NRG)
+Unlock Condition & Exclusive Collector Perk
+leg_phoenix
+Hyperion Phoenix
+(礪)
+Tier IX Solar
+Flagship
+Legendary
+(#ff9500)
+ / 
+/  / 
+/ 
+ +30% Raid Plunder & Golden Solar Thrusters:
+Re-forged from the dying coronal embers of a
+supergiant star; boosts all vault heist gold by +30%.
+leg_leviathan
+Void Leviathan
+()
+Singularity Super-
+Dreadnought
+Mythic (#bf5af2)
+ / 
+/  / 
+/ 
+ Event Horizon Siphon (+40% Orbital Strike
+Loot): Living dark-matter dreadnought that drains
+extra energy cores when striking rival shields.
+leg_genesis
+Genesis Titan
+Omega ()
+Cosmic Precursor
+Ark
+Cosmic
+(#00f3ff)
+ / 
+/  / 
+/ 
+✨ Precursor Omniscience (+50% All Slot &
+Harvest Payouts): Supreme ancient ark ship
+commanding the highest stats in the galaxy.
+leg_corsair
+Shadow Corsair
+(‍☠️)
+Outlaw Stealth
+Raider
+Legendary
+(#ff2d55)
+ / 
+/  / 
+/ 
+ Phantom Cloak (+25% Revenge Crit & Shield
+Bypass): High-velocity pirate flagship built for
+surgical strikes on syndicate treasuries.
+5.3 Infinite Procedural Dreadnought Scaling (Ship Level 9 to ∞)
+When state.shipLevel > 8, GAME_DATA.getSpaceship(level) dynamically synthesizes next-
+generation warship classes by cycling through the 8 core hull archetypes with Roman generation
+suffixes (Mk-II, Mk-III, Mk-IV...) and applying exponential scaling factors: cycle =
+Math.floor((level - 1) / 8), scaling baseCost by 2.2
+cycle
+ and harvestBaseRate by 1.85
+cycle
+,
+ensuring veteran players never hit a hard content ceiling.
+Chapter 6. The 12 Galactic Star Map Sectors, Hazards & Warp
+Bounties
+Complete sector-by-sector cartography, environmental hazards, visual theme palettes, and hyperspace
+completion bounties.
+6.1 Galactic Star Map Architecture (GAME_DATA.SECTORS)
+Accessible via the GALAXY MAP button in the Shipyard or pressing M on desktop, #modal-galaxy-map
+charts the player's expedition across 12 distinct galactic sectors. Warping into a new sector dynamically
+updates the game's ambient background gradient, nebula particle colors, and hazard telemetry via
+applyGalaxyRegionTheme(sectorId).
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 14
+SectorSector Name &
+Quadrant
+Environmental
+Hazard
+Theme Palette
+(Primary /
+Secondary)
+Warp
+Spins
+Warp CreditsTrophies /
+Crowns
+01Solar Frontier
+(☀)
+Sol Corona &
+Asteroid Outskirts
+Coronal Mass
+Ejections & High-
+Velocity Solar Wind
+#ffd700 /
+#ff9500
+Solar Gold
++
+⚡
++ 滋+  /
++ 
+02Nebula Belt ()
+Orion Hydrogen
+Nursery Cluster
+Ionizing Particle
+Streams & Dense
+Gas Turbulence
+#00f3ff /
+#30d158
+Nebula Emerald
++
+⚡
++ 滋+  /
++ 
+03Pirate Sector
+(‍☠️)
+Molten Outlaw
+Belt & Void
+Havens
+Raider Ambush
+Squadrons &
+Magma Eruption
+Mines
+#ff375f /
+#ff9500
+Pirate Crimson
++
+⚡
++
+滋
++  /
++ 
+04Crystal Galaxy
+()
+Prismatic Quasar
+& Tachyon Shards
+Tachyon Prism
+Feedback & Hyper-
+Resonant Shards
+#00f3ff /
+#bf5af2
+Crystal Prism
++
+⚡
++
+滋
++  /
++ 
+05Black Hole Zone
+()
+Event Horizon
+Singularity Rift
+Relativistic
+Gravitational Shear
+& Time Dilation
+#bf5af2 /
+#007aff
+Singularity Void
++
+⚡
++
+滋
++  /
++ 
+06Ancient Alien
+Sector ()
+Xenotech
+Megastructure
+Ruins
+Automated
+Xenotech Defense
+Grids & Energy
+Leaks
+#30d158 /
+#00f3ff
+Xenotech
+Emerald
++
+⚡
++
+滋
++  /
++ 
+07Galactic Core
+(✨)
+Supermassive
+Stellar Heart
+Supermassive
+Stellar Radiation &
+Quantum Storms
+#ffd700 /
+#ffffff
+Core Zenith
++
+⚡
++
+滋
++  /
++ 
+08Dyson Zenith
+Citadel (☄)
+Apex Civilization
+Dyson Swarm
+Mega-Solar
+Discharge Arcs &
+Tachyon Wavefronts
+#ff9500 /
+#00f3ff
+Dyson Amber-
+Cyan
++
+⚡
++
+滋
++  /
++ 
+09Pulsar Matrix
+(⚡)
+High-Frequency
+Magnetic
+Wasteland
+Relativistic Particle
+Jets & Magnetic
+Disruption
+#00f3ff /
+#38bdf8
+Pulsar Cobalt
++
+⚡
++
+滋
++  /
++ 
+10Supernova
+Remnant ()
+Exploding Star
+Plasma Cauldron
+Superheated Blast
+Waves &
+Radioactive
+Shrapnel
+#ff2d55 /
+#ffd700
+Nova Magenta
++
+⚡
++
+滋
++  /
++ 
+11Tachyon Rift ()
+Sub-Space
+Slipstream
+Horizon
+Sub-Space Vortices
+& Dimensional
+Echoes
+#a855f7 /
+#00f3ff
+Tachyon Violet
++
+⚡
++
+滋
++  /
++ 
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 15
+SectorSector Name &
+Quadrant
+Environmental
+Hazard
+Theme Palette
+(Primary /
+Secondary)
+Warp
+Spins
+Warp CreditsTrophies /
+Crowns
+12Omni-Void
+Threshold ()
+Intergalactic
+Abyss Boundary
+Zero-Point Energy
+Fluctuations &
+Absolute Cold
+#ec4899 /
+#6366f1
+Omni-Void
+Indigo
++
+⚡
++
+滋
++  /
++ 
+Chapter 7. Asynchronous PvP: Orbital Strikes, Vault Heists &
+Shield Rarities
+Figure 4: Exploration & Fleet Collection — (Left) 12-Sector Galactic Star Map showing Sector 01 Solar Frontier hazards
+and mastery bounties; (Center) Fleet Command & Ship Collection Hangar displaying RPG telemetry bars and 20 hull
+skins; (Right) Modular System Inspection Sheet.
+Figure 5: Macro Progression Curves — (Left) 12-Sector Hyperspace Warp Completion Bounties scaling from 5M Credits
+/ 100 Spins in Sector 1 to 250M Credits / 350 Spins in Sector 12; (Right) Live Event 6-Tier Points Requirement (50 to
+3,500 pts) vs. Event Token Yield (20 to 250 Tokens).
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 16
+Subsystem targeting consequences, 5 rival syndicate commanders, 5 vault breach chambers, and 4 Holo-
+Shield rarities.
+7.1 Tactical Ion Cannon Strike (ATTACK) & Subsystem Consequences
+When 3x  Orbital Strike symbols align on the quantum reels, #modal-attack locks onto one of the 5
+named Rival Commanders (or a Revenge target who recently attacked the player). Unlike basic single-
+target attacks, Cosmo Master allows the player to **select which of the 5 specific ship subsystems to
+bombard** (GAME_DATA.MODULE_ATTACK_CONSEQUENCES), trading off maximum credit siphon against
+bonus Spins, stolen Shields, or Quantum Draw Cores:
+Subsystem
+Key & Name
+Tactical Role &
+Tag
+Credit
+Mult
+Specialized Bonus Loot
+Awarded to Attacker
+Mechanical Penalty Inflicted
+When Damaged (Player / Rival)
+bridge (0)
+Command
+Bridge ()
+Avionics &
+Multiplier
+Matrix
+x+15 Cosmic Crowns & +80
+Trophies
+(Command Telemetry
+Breach)
+⚠ BRIDGE DOWN: Bet Multipliers
+locked to 1x until module is
+repaired.
+warp (1)
+Hyperdrive
+Warp Core
+(⚡)
+Ion Propulsion
+& Energy
+Capacitor
+x+30 Free Hyper-Spins, +8
+Crowns & +30 Trophies
+(Warp Core Rupture)
+⚠ WARP CORE INSTABILITY:
+Max spin capacity cut by -25
+Spins and spin regen slowed by
+50%.
+shield (2)
+Holo-Shield
+Generator ()
+Deflector
+Forcefield Grid
+xSteals +1 Holo-Shield, +8
+Crowns & +35 Trophies
+(Deflector Overload)
+⚠ DEFLECTORS DESTROYED:
+Max shields reduced to 0; ship is
+unshielded until repaired.
+mining (3)
+Mining
+Extractor Rig
+(⛏)
+Plasma
+Harvester Silos
+x2.2x Maximum Credit
+Siphon, +5 Crowns & +25
+Trophies (Harvester
+Disruption)
+⚠ HARVESTER BROKEN: Passive
+idle credit production halted (0
+CR/sec) until repaired.
+weapon (4)
+Orbital
+Weapon
+Battery ()
+Offensive
+Railgun Turrets
+x+2 Quantum Draw Cores,
++75 Event Tokens, +10
+Crowns & +50 Trophies
+⚠ WEAPONS OFFLINE: Outgoing
+attack and raid salvage rewards
+reduced by -40% until repaired.
+7.2 Cosmic Vault Breach (RAID), 5 Target Chambers & 5 Rival Commanders
+Aligning 3x  Cosmic Heist symbols launches #modal-raid. The player infiltrates a rival commander's
+citadel treasury with 3 Quantum Picks across 5 Sealed Sectors
+(GAME_DATA.RAID_TARGET_LOCATIONS):
+The 5 Sealed Vault Chambers: (1) loc_reactor — Hyper-Reactor Core (⚛ Critical Power Bay), (2)
+loc_cargo — Main Cargo Bay Vault ( Bulk Treasury Storage), (3) loc_bridge — Command Bridge
+Safe ( Admiral Security Safe), (4) loc_depot — Plasma Fuel Depot (⚡ Fuel Cells & Canisters), and
+(5) loc_auxiliary — Secret Auxiliary Cache ( Smuggling Compartment).
+Heist Payout Distribution: One randomly seeded chamber contains the Grand Stash Jackpot (50% of
+the rival's displayed Target Treasury), three chambers contain standard/medium credit caches (20%–
+30% of treasury), and one chamber contains a low-yield decoy (5% consolation salvage).
+The 5 Persistent Rival Syndicate Commanders (GAME_DATA.RIVALS): (1) Warlord Kael (Dread
+Syndicate, Lv. 18, Titan Orbital Fortress); (2) Captain Vance (Nebula Corsairs, Lv. 12, Outlaw Asteroid
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 17
+Dock); (3) Commander Zara (Solar Dominion, Lv. 15, Helios Sun Citadel); (4) Nova Queen (Quantum
+Ascendancy, Lv. 22, Crystal Spire Station); (5) General Malik (Iron Legion, Lv. 20, Iron Redoubt
+Citadel).
+7.3 The 4 Holo-Shield Rarities (GAME_DATA.SHIELD_RARITIES)
+Shield Rarity IDShield Name & TierColor
+Hex
+Defensive Absorption & Counter-Measure
+Mechanics
+kinetic_standardKinetic Deflector
+Barrier (Common)
+#00f3ffBlocks 100% of incoming orbital strike module
+damage; consumes 1 shield charge.
+aegis_plasmaAegis Plasma Ward
+(Rare)
+#30d158Blocks 100% of module damage + reflects
++25,000 Counter-Credits back to your
+treasury.
+vanguard_phaseVanguard Phase
+Matrix (Epic)
+#bf5af2Blocks 100% of module damage + has a 20%
+Phase-Shift chance not to consume the
+shield charge.
+celestial_sovereignCelestial Sovereign
+Fortress (Legendary)
+#ffd700Blocks 100% of module damage +
+overcharges reactor for +5 Free Counter-
+Spins on block.
+Chapter 8. LiveOps Ecosystem: 8 Galactic Events, Token Shop
+& 48h Tournament
+Figure 6: Asynchronous PvP & Competitive Ladder — (Left) Tactical Ion Cannon Strike targeting Nova Queen's 5 ship
+subsystems; (Center) Cosmic Vault Breach 3-pick heist against Commander Zara; (Right) Galactic Trophy Road Arena 1
+& Arena 2 milestone progression.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 18
+Complete specifications for all 8 rotating live operations, the 6-tier event reward track, Event Token Shop,
+and 4 Prestige Divisions.
+8.1 The 8 Rotating Live Galactic Events (GAME_DATA.LIVE_EVENTS)
+Tab 4: Events hosts 8 rotating 64-hour live operations (durationHours: 64). Each event features a
+unique thematic mechanic, custom currency icon, and a 6-tier milestone reward track (50, 150, 400, 900,
+1,800, and 3,500 points):
+Event ID & TitleTagline &
+Mechanic
+Name
+Event
+Currency
+Gameplay Scoring Mechanic & Tier 6
+Apex Title Reward
+1. event_meteor_rush
+METEOR RUSH (☄)
+Kinetic Stardust
+Harvest
+Kinetic Meteor
+Interceptor
+Meteor
+Fragments
+(☄)
+Intercept falling meteors via slot
+spins; golden fireballs trigger 3X
+Stardust Fever. Tier 6:  "Meteor
+Shatterer" Title + 400 Spins + 15M
+Credits.
+2. event_pirate_armada
+PIRATE ARMADA (‍☠️)
+Corsair Fleet
+Showdown
+Broadside
+Plasma Volley
+Corsair
+Doubloons
+(‍☠️)
+Fire broadside volleys on spins &
+attacks to shatter Iron Corsair
+warships. Tier 6:  "Corsair
+Conqueror" Title + 400 Spins + 15M
+Credits.
+3. event_black_hole_hunt
+BLACK HOLE HUNT ()
+Gravitational
+Event Horizon
+Singularity
+Probe
+Hawking
+Cores ()
+Launch deep-space probes into the
+Sector 9 accretion disk during spins &
+raids. Tier 6:  "Singularity Walker"
+Title + 400 Spins + 15M Credits.
+4. event_alien_artifact_hunt
+ALIEN ARTIFACT HUNT ()
+Ancient
+Precursor
+Excavation
+Xenotech
+Monolith
+Scanner
+Precursor
+Glyphs ()
+Excavate subterranean monolith tiles
+and decode alien relics from vault
+heists. Tier 6:  "Xenotech Archivist"
+Title + 400 Spins + 15M Credits.
+5. event_solar_storm
+SOLAR STORM (☀)
+Coronal Mass
+Surge
+Magnetic Sail
+Collector
+Solar Plasma
+Cells (☀)
+Absorb thermonuclear flare waves on
+high-multiplier spins into grid energy.
+Tier 6:  "Helios Overlord" Title +
+400 Spins + 15M Credits.
+6.
+event_galactic_treasure_hunt
+GALACTIC TREASURE HUNT ()
+Stellar
+Cartography
+Expedition
+Astrolabe Star
+Chart
+Star
+Compass
+()
+Decrypt ancient astrolabe coordinates
+across spins and shipyard upgrades.
+Tier 6:  "Grand Cartographer" Title
++ 400 Spins + 15M Credits.
+7. event_space_race
+SPACE RACE ()
+Superluminal
+Warp Time-Trial
+Tachyon Gate
+Thruster
+Nitro Cells
+()
+Push warp engines through tachyonic
+gates via Turbo & Auto-Spins. Tier 6:
+ "Tachyon Speedster" Title + 400
+Spins + 15M Credits.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 19
+Event ID & TitleTagline &
+Mechanic
+Name
+Event
+Currency
+Gameplay Scoring Mechanic & Tier 6
+Apex Title Reward
+8. event_bounty_hunter
+BOUNTY HUNTER ()
+Mercenary
+Guild Targets
+Hunter Tracking
+Drone
+Bounty
+Badges ()
+Deploy tracking drones during Orbital
+Strikes & Raids to capture 6 space
+outlaws. Tier 6:  "Apex Bounty
+Hunter" Title + 400 Spins + 15M
+Credits.
+8.2 Standard 6-Tier Live Event Reward Track & Event Token Exchange
+Every live event shares a balanced 6-tier progression curve (rewardTrack), awarding a cumulative total
+of +660 Free Spins, +21.75M Plasma Credits, +100 Gems, 2 Tech Chests, 1 Overdrive Booster, +550
+Event Tokens, and 1 Exclusive Title per completed event. Earned Event Tokens () are redeemable at
+any time in the Event Token Exchange (GAME_DATA.EVENT_TOKEN_SHOP):
+Exchange Item IDItem Name & BadgeToken
+Cost
+Delivered Reward
+Package
+Strategic Utility
+token_spins_60Hyper-Energy Cell
+(⚡ FAST
+RECHARGE)
+ +60 Hyper-SpinsCompressed zero-point
+battery for rapid slot
+deployment.
+token_credits_5mQuantum Credit
+Vault (滋 FORTUNE)
+ +5,000,000 Plasma
+Credits
+Refined dark matter
+ingots for mid-tier
+shipyard upgrades.
+token_shields_2Aegis Shield
+Overcharger (
+DEFENSE)
+ +2 Holo-Shield
+Capacitors
+Instantly recharges
+starbase defense barrier
+before going offline.
+token_pass_boostCosmic Pass
+Crown Surge (
+TIER JUMP)
+ +35 Cosmic Pass
+Crowns
+Instantly advances 1.4
+tiers on the seasonal
+Cosmic Pass ladder.
+token_mega_stashSupernova Mega
+Stash ( BEST
+VALUE)
+ +150 Spins &
++12,000,000 Credits
+High-efficiency dual
+bundle for completing
+Class IV–VI ships.
+token_grand_admiralGrand Admiral War
+Chest (
+LEGENDARY)
+ +300 Spins,
++25,000,000 Credits
+& Golden Vault
+Supreme fleet commander
+bounty box with
+guaranteed Legendary
+chest.
+8.3 48-Hour Galactic Supernova Tournament & 4 Prestige Divisions
+Galactic Supernova Tournament (TOURNAMENT_CONFIG): Runs on a continuous 48-hour cycle
+(172,800,000 ms). Players earn tournament points across all core actions: spinBase = +5 pts
+(scaled by multiplier), attackHit = +30 pts, attackDirectHit = +50 pts, raidBreach = +50
+pts, raidGrandStash = +100 pts, and shipModuleUpgrade = +75 pts. Includes 6 independent
+personal milestones (100, 300, 750, 1,500, 3,000, and 6,000 pts) plus Top-10 bracket placement
+prizes.
+4 Prestige Leaderboard Divisions (EVENT_LEADERBOARD_CONFIG): Players advance across Bronze
+Division (0–249 pts), Silver Division (250–749 pts), Gold Division (750–1,999 pts), and
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 20
+Diamond Apex Division (2,000+ pts), each awarding both a guaranteed Participation Milestone
+chest and an end-of-cycle Division Placement payout.
+Chapter 9. Cosmic Season Pass (6 Seasons) & Command
+Missions Hub
+Seasonal Battle Pass themes, 15/30-tier Free & VIP reward generator, and Daily/Weekly Command Mission
+pools.
+9.1 The 6 Cosmic Pass Seasons & Tier Progression Math (PASS_THEMES)
+In Tab 3: Pass, players earn **Cosmic Crowns / BP Tokens** from slot spins, module upgrades (+5),
+orbital strikes (+8 to +15), and sector warps (+50 to +150). Every 25 Crowns (CROWNS_PER_TIER = 25)
+unlocks the next tier on both the **Free Track** and the **VIP Cosmic Pass Track**
+(com.cosmomaster.vip_pass, $2.99 / ₹269). GAME_DATA.generateSeasonTiers(season)
+dynamically generates the reward ladder across 6 rotating seasonal themes:
+SeasonSeason Name &
+Banner Tag
+Palette (Primary
+/ Secondary)
+Milestone Cosmetics Unlocked (Tier 2 BG, Tier 5 Suit,
+Tier 8 BG, Tier 10 Ship, Tier 15 Apex)
+Season
+1
+Quantum Nebula
+SEASON 1:
+NEBULA CRUSADE
+()
+#00f3ff /
+#bf5af2
+Orion Nebula BG (T2), Solar Flare Suit (T5), Hyperspace
+Warp BG (T8), Quantum Nebula Cruiser Skin (T10),
+Celestial Titan Flagship & Title (T15/T30).
+Season
+2
+Solar Supernova
+SEASON 2:
+CORONA BLAZE
+(☀)
+#ff9500 /
+#ff2d55
+Supernova Remnant BG (T2), Magma Core Suit (T5), Solar
+Prominence BG (T8), Hyperion Phoenix Hull (T10), Corona
+Sovereign Title & Trail (T15/T30).
+Figure 7: LiveOps & Monetization Views — (Left) Tab 0 Galactic Store & Vault with Cyber Admiral Nova Hero Offer and
+Event Token Exchange; (Center) Tab 3 Cosmic Season Pass & Command Missions Hub; (Right) Tab 4 Live Galactic
+Activities featuring Meteor Rush.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 21
+SeasonSeason Name &
+Banner Tag
+Palette (Primary
+/ Secondary)
+Milestone Cosmetics Unlocked (Tier 2 BG, Tier 5 Suit,
+Tier 8 BG, Tier 10 Ship, Tier 15 Apex)
+Season
+3
+Dark Matter Void
+SEASON 3: VOID
+ABYSS ()
+#bf5af2 /
+#6366f1
+Event Horizon BG (T2), Void Walker Suit (T5), Abyssal
+Singularity BG (T8), Void Leviathan Hull (T10), Dark Matter
+Overlord Title (T15/T30).
+Season
+4
+Sovereign 24K
+Empire
+SEASON 4:
+GOLDEN DYNASTY
+()
+#ffd700 /
+#f59e0b
+Imperial Treasury BG (T2), 24K Sovereign Suit (T5),
+Golden Citadel BG (T8), Sovereign Gold Cruiser (T10), 24K
+Slot Cabinet Skin & Title (T15/T30).
+Season
+5
+Xenon Bio-Mech
+SEASON 5: XENO
+HIVE ()
+#30d158 /
+#00f3ff
+Bioluminescent Hive BG (T2), Xenotech Symbiote Suit
+(T5), Precursor Monolith BG (T8), Bio-Mech Cruiser (T10),
+Xeno Ascendant Title (T15/T30).
+Season
+6
+Chrono Valkyrie
+SEASON 6:
+TEMPORAL REIGN
+(⏳)
+#ff2d55 /
+#00f3ff
+Temporal Rift BG (T2), Chrono Valkyrie Suit (T5), Tachyon
+Horizon BG (T8), Chronos Battlecarrier Skin (T10), Time-
+Lord Avatar & Title (T15/T30).
+9.2 Command Missions Hub: Daily Missions, Weekly Missions & Bonus
+Vaults
+Directly below the Cosmic Pass banner in Tab 3, the **Command Missions Hub** rotates 3 Daily
+Missions (resetting every 24h) and 5 Weekly Missions (resetting every 7d). Completing all 3 Daily
+Missions unlocks the **Orbital Daily Bonus Chest** (+350,000 Credits, +60 Spins, +150 Gems,
++50 Event Tokens, +1 Draw Core), while completing all Weekly Missions unlocks the **Galactic
+Supernova Weekly Vault** (+2,000,000 Credits, +250 Spins, +500 Gems, +200 Event
+Tokens, +3 Draw Cores, +1 Epic Chest).
+Cadence & IDMission TitleObjective DescriptionTargetIndividual Mission
+Completion Reward
+Daily (dm_spin)Spin 10 Times
+()
+Engage the Slot Machine in
+the main arena 10 times.
+ Spins+60,000 Credits • +20
+Spins • +25 Event
+Tokens
+Daily
+(dm_credits)
+Earn 50,000
+Credits (滋)
+Win or harvest at least
+50,000 Plasma Credits.
+ CR+75,000 Credits • +15
+Spins • +20 Event
+Tokens
+Daily
+(dm_upgrade)
+Upgrade 1
+Module ()
+Advance any starship
+module tier in the Spaceship
+Yard.
+ Upgrade+100,000 Credits • +25
+Spins • +30 Event
+Tokens
+Daily (dm_raid)Win 1 Raid ()Breach enemy vaults in a
+Slot Machine Raid mini-
+game.
+ Raid+80,000 Credits • +20
+Spins • +25 Event
+Tokens
+Daily
+(dm_attack)
+Trigger 1 Attack
+()
+Bombard a rival planetary
+outpost using railguns.
+ Attack+80,000 Credits • +20
+Spins • +25 Event
+Tokens
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 22
+Cadence & IDMission TitleObjective DescriptionTargetIndividual Mission
+Completion Reward
+Daily
+(dm_event)
+Participate in 1
+Event ()
+Claim any milestone, bounty,
+work order, or event reward.
+ Claim+90,000 Credits • +25
+Spins • +35 Event
+Tokens
+Weekly
+(wm_spin)
+Spin 100 Times
+()
+Unleash 100 total spins on
+the cosmic slot arena.
+ Spins+400,000 Credits • +60
+Spins • +100 Event
+Tokens
+Weekly
+(wm_credits)
+Earn 1,000,000
+Credits (滋)
+Accumulate 1,000,000 total
+plasma credits from spins &
+raids.
+
+CR
++500,000 Credits • +50
+Spins • +120 Event
+Tokens
+Weekly
+(wm_upgrade)
+Upgrade 5
+Modules ()
+Fortify your fleet by
+completing 5 module
+upgrades.
+ Upgrades+600,000 Credits • +75
+Spins • +200 Hyper-
+Gems
+Weekly
+(wm_attack)
+Win 10 Attacks
+()
+Launch 10 successful railgun
+strikes on rival starbases.
+ Attacks+450,000 Credits • +60
+Spins • +100 Event
+Tokens
+Weekly
+(wm_raid)
+Win 5 Vault
+Raids ()
+Infiltrate and loot 5 rival
+player treasure vaults.
+ Raids+450,000 Credits • +60
+Spins • +100 Event
+Tokens
+Weekly
+(wm_event)
+Complete 3
+Events ()
+Claim 3 milestones across
+Tournaments, Raids, or
+Shipyard.
+ Claims+500,000 Credits • +70
+Spins • +150 Event
+Tokens
+Chapter 10. Trophy Road, Clan HQ, 141 Cosmetics & 384
+Achievements
+Competitive arena ladder, squad alliances, 12-category customization studio, and 6-rank achievement
+matrix.
+10.1 The 6 Galactic Trophy Road Arenas (GAME_DATA.TROPHY_ROAD)
+Trophies () are earned from Orbital Strikes (+25 to +80), Cosmic Vault Breaches (+35 to +100), and
+Sector Hyperspace Warps (+150 to +600). Advancing through #modal-trophy-road unlocks 6
+sequential arenas and milestone reward caches every 250–500 Trophies:
+Arena 1 — Orbital Cadet Station (0 – 1,000 , Cyan #00f3ff): Milestones at 250  (+50 Spins),
+500  (+350K Credits), and 1,000  (Bronze Tech Crate).
+Arena 2 — Asteroid Belt Frontier (1,000 – 2,500 , Gold #ffd700): Milestones at 1,500  (+100
+Spins), 2,000  (+1M Credits), and 2,500  (Rare Nano Vault + Avatar).
+Arena 3 — Plasma Storm Nebula (2,500 – 4,000 , Crimson #ff375f): Milestones at 3,000 
+(+150 Spins), 3,500  (+300 Gems), and 4,000  (Epic Quantum Cache).
+Arena 4 — Supernova Outpost (4,000 – 5,500 , Violet #bf5af2): Milestones at 4,500  (+200
+Spins), 5,000  (+5M Credits), and 5,500  (Custom Warp Trail).
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 23
+Arena 5 — Cyber Vanguard League (5,500 – 7,000 , Emerald #30d158): Milestones at 6,000
+ (+300 Spins), 6,500  (+750 Gems), and 7,000  (Legendary Sovereign Vault).
+Arena 6 — Galactic Champions League (7,000 – 10,000+ , Amber #ff9500): Apex endgame
+arena awarding +500 Spins, +25M Credits, +2,000 Gems, and the "Galactic Champion" title at 10,000
+.
+10.2 Clan HQ (CLAN_SYSTEM) & Social Friends Fleet Visits
+(SOCIAL_SYSTEM)
+Armada Alliance // Reapers Clan (#modal-clan-hq): Players belong to or customize an active 15-
+member squad (default: Reapers [RP-01], Level 3, Motto: "Strike from the shadows, harvest the
+cosmos!"). Clan membership grants three passive perks: (1) +10% Raid Bounty on all rival vault
+breaches, (2) +5 Max Energy Capacity, and (3) Shared Weekly Squad Chest Milestones. Players
+can donate +5 ⚡ or +20 ⚡ Spins to squadmates (Zara Vex, Vance Sterling, Unit 73-X, etc.)
+to earn Clan XP and Credits.
+Social Friends & Starbase Inspection (#modal-friends-list & #modal-friend-ship-visit):
+Players can send daily free energy gifts to friends (Nova Queen, StarLord_99, Astra_Vex,
+Captain_Orion, Cyber_Kael) and visit their 3D orbital drydock to inspect their equipped flagship
+skin, star rating, and suit telemetry.
+10.3 Commander Profile Studio: 141 Cosmetics Across 12 Categories
+Accessible by tapping the top-left player avatar or pressing P, #modal-profile-studio provides dual
+baseline operative identities (Commander Alex — Vanguard Recon Male and Commander Elena —
+Solaris Captain Female), 16 full-body spacesuit colorways (GAME_DATA.SUIT_THEMES), and 141
+unlockable cosmetic items across 12 categories:
+Cosmetic CategoryItem
+Count
+Representative Items & Visual Effect on Game UI / 3D Viewport
+avatar (Commander
+Avatars)
+Cosmic Astronaut, Cyber Admiral Nova, Chronos Time-Lord, Void
+Warlord, Alien Precursor, Valkyrie Pilot.
+title (Commander Titles)Star Explorer, Galactic Pioneer, Celestial Sovereign, Meteor Shatterer,
+Void Conqueror, High-Roller.
+ship (Starship Hull Skins)Quantum Cyan Matrix, 24K Sovereign Gold, Crimson Raider, Dark
+Matter Stealth, Bio-Luminescent Xeno, Prismatic Nebula.
+suit (Astronaut
+Spacesuits)
+Standard Recon, Solar Flare Hazard, Cryo-Void Armor, Sovereign
+Imperial Gold, Cyber Neon, Stealth Ops (SUIT_THEMES).
+background (Profile
+Backdrops)
+Orion Nebula, Hyperspace Warp Tunnel, Supermassive Black Hole,
+Dyson Citadel, Golden Treasury, Crystal Quasar.
+skin (Slot Cabinet Skins)Quantum Default, Prismatic Rainbow Cabinet, 24K Golden Casino,
+Dark Matter Obsidian, Cyber Neon Arcade, Solar Forge.
+engine_trail &
+warp_effect
+ ( +
+)
+Plasma Cyan Trail, Solar Prominence Trail, Tachyon Rainbow Wake,
+Singularity Rift Warp, Golden Supernova Warp.
+shield_effect &
+jackpot_effect
+ ( +
+)
+Hexagonal Aegis Grid, Golden Sovereign Dome, Void Absorption
+Barrier; Diamond Rain Jackpot, Supernova Firework Cannon.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 24
+Cosmetic CategoryItem
+Count
+Representative Items & Visual Effect on Game UI / 3D Viewport
+nameplate &
+galaxy_theme
+ ( +
+)
+Animated HUD Nameplates (Gold, Cyber, Void) and global viewport
+theme overrides (Solar, Nebula, Void, Core).
+10.4 Galactic Achievement Matrix: 384 Achievements Across 6 Badge
+Ranks
+GAME_DATA.ACHIEVEMENT_SYSTEM tracks **384 achievements** across 12 gameplay categories
+(Spins & Reels, Jackpots & Big Wins, Cosmic Wealth, Vault Raids, Orbital Attacks,
+Shields & Defense, Starships & Fleet, Events & Minigames, Tournaments & Trophies, Clan
+& Armada, Friends & Social, and Chests & Matrix). Completing achievements awards Plasma
+Credits, Free Spins, and **Achievement Points (AP)** that advance the player's global Badge Rank
+across 6 tiers: (1) 雷 Bronze Scout (0+ AP), (2) 賂 Silver Commander (500+ AP), (3) 磊 Gold
+Fleetmaster (1,500+ AP), (4)  Platinum Sovereign (3,500+ AP), (5)  Diamond Overlord (7,500+
+AP), and (6)  Cosmic Ascendant (15,000+ AP).
+Chapter 11. Tech Chests, Quantum Lucky Draw & Monetization
+(IAP + AdMob)
+Complete chest drop tables, 9-item Lucky Matrix, 7-day login streak, 11 Google Play SKUs, and 5 AdMob
+placements.
+11.1 The 4 Tech Chest Tiers & Drop Tables (CHESTS & CHEST_DROP_TABLES)
+Players can purchase four tiers of Tech Chests in Tab 0: Shop using either Plasma Credits (primary
+coin sink) or Hyper-Gems, or earn them from Events, Trophy Road, and Cosmic Pass milestones:
+Figure 8: Identity, Clan & Achievement Systems — (Left) Commander Profile Studio with Male/Female Operative
+Calibration and 141 Cosmetics; (Center) Reapers [RP-01] Clan HQ with +10% Raid Bounty perk and Spin Donations;
+(Right) Galactic Achievements tracker showing 384 achievements across 6 Badge Ranks.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 25
+Chest ID &
+Name
+Credit
+Cost
+Gem
+Cost
+CardsGuaranteed Drop Ranges & Bonus Jackpot / Cosmetic
+Probabilities
+common
+Common Tech
+Pod ()
+
+滋
+ 
+Cards
+60K–120K Credits + 10–20 Spins + 3rd card pool: +15
+Event Tokens (45%), +25 Gems (35%), +1 Shield (15%), or
+Common Cosmetic (5%).
+rare
+Rare Nano Vault
+(藺)
+
+滋
+
+
+
+Cards
+200K–450K Credits + 30–60 Spins + 40–80 Gems +
+4th card pool: +35 Event Tokens (40%), +1 Draw Core
+(30%), Booster (20%), Rare Cosmetic (10%).
+epic
+Epic Quantum
+Cache ()
+
+滋
+
+
+
+Cards
+650K–1.5M Credits + 80–150 Spins + 120–250 Gems +
++1–2 Draw Cores + 5th card pool: Epic Booster (45%),
+Epic Cosmetic/Skin (35%), +100 Event Tokens (20%).
+legendary
+Legendary
+Sovereign Vault
+()
+
+滋
+
+
+
+Cards
+2.5M–6M Credits + 220–400 Spins + 400–800 Gems +
++3 Draw Cores + Overdrive Booster + Guaranteed
+Legendary/Mythic Ship Skin or Cosmetics.
+11.2 The 9-Item Quantum Matrix Lucky Draw
+(GAME_DATA.LUCKY_DRAW_ITEMS)
+Opened from the Shop or HUD (#modal-quantum-draw), the **Quantum Matrix Lucky Draw** is a 3×3
+holographic prize grid powered by **Quantum Draw Cores ()** (earned via Daily Login Day 6, Weekly
+Vaults, Orbital Weapon Battery strikes, Rewarded Ads, or Gem packs; supports DRAW 1X (1 ) and 5X
+MULTI-PULL (5 )):
+Row 1: (1) draw_item_0: 300 Spins (Epic, 300 SPINS), (2) draw_item_1: 15,000,000 Credits (Epic,
+15M COINS), (3) draw_item_2: Prismatic Rainbow Slot Skin (Legendary, SLOT SKIN).
+Row 2: (4) draw_item_3: Chronos Time-Lord Avatar (Legendary, AVATAR), (5) draw_item_4
+(Center Tile): ⭐ Celestial Titan Mythic Dreadnought (Mythic Grand Prize, +35 Max Spins, +25%
+Coins, +1 Shield Slot), (6) draw_item_5: 2,500 Hyper-Gems (Epic, 2.5K GEMS).
+Row 3: (7) draw_item_6: 150 BP Tokens / Crowns (Rare, 150 BP), (8) draw_item_7: Golden
+Singularity Tech Vault (Rare, VAULT), (9) draw_item_8: +5 Shield Battery Overcharge (Rare, +5
+SHIELDS).
+11.3 Complete Google Play In-App Purchase (IAP) Catalog (src/iap.js)
+IAPManager manages 11 active Google Play SKUs with dual USD/INR pricing, native
+window.AndroidBridge.purchaseProduct(sku) integration, and a web Google Play 1-Tap Buy
+bottom-sheet simulator:
+Google Play SKU IDProduct Title &
+Tag
+Billing TypePrice
+(USD /
+INR)
+Exact Delivered
+Resources & Permanent
+Account Entitlements
+com.cosmomaster.starter_packCadet Starter
+Requisition
+(90% VALUE •
+1-TIME)
+Non-
+Consumable
+$ /
+₹
++60 Hyper-Spins, +300
+Gems, +150,000 Credits
+& exclusive "Galactic
+Pioneer" Title.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 26
+Google Play SKU IDProduct Title &
+Tag
+Billing TypePrice
+(USD /
+INR)
+Exact Delivered
+Resources & Permanent
+Account Entitlements
+com.cosmomaster.remove_adsRemove All Ads
+Pass
+(QUALITY OF
+LIFE)
+Non-
+Consumable
+$ /
+₹
+Permanently removes all
+banner & warp interstitial
+ads forever + adds +5
+Max Energy Storage.
+com.cosmomaster.shield_genAutomated
+Shield
+Generator
+(BASE
+DEFENSE)
+Non-
+Consumable
+$ /
+₹
+Permanently unlocks 4th
+Max Shield slot + auto-
+recharges 1 Shield every
+4 hours offline.
+com.cosmomaster.vip_passVIP Cosmic
+Pass
+(SEASON PASS)
+Non-
+Consumable
+$ /
+₹
+Unlocks all 30 VIP
+Season Pass reward
+tiers, +20% faster spin
+recharge, and Celestial
+Titan skin.
+com.cosmomaster.energy_tier1Emergency
+Energy Cell
+(QUICK
+REFUEL)
+Consumable$ /
+₹
+Instantly credits +45
+Hyper-Spins to maintain
+active raid and event
+streaks.
+com.cosmomaster.energy_tier2Quantum
+Hyper-Battery
+(POPULAR
++25%)
+Consumable$ /
+₹
+Instantly credits +130
+Hyper-Spins + 150
+Bonus Gems.
+com.cosmomaster.energy_tier3Supernova
+Warp Reactor
+(BEST VALUE
++50%)
+Consumable$ /
+₹
+Instantly credits +380
+Hyper-Spins + 500
+Bonus Gems for
+tournament pushes.
+com.cosmomaster.gems_tier1Pouch of Gems
+(STARTER
+GEMS)
+Consumable$ /
+₹
+Instantly credits +500
+Hyper-Gems.
+com.cosmomaster.gems_tier2Sack of Gems
+(POPULAR
++20%)
+Consumable$ /
+₹
+Instantly credits +1,200
+Hyper-Gems (1,000 base
++ 200 Free Bonus Gems).
+com.cosmomaster.gems_tier3Vault of Gems
+(HOT +40%)
+Consumable$ /
+₹
+Instantly credits +3,500
+Hyper-Gems (2,500
+base + 1,000 Free Bonus
+Gems).
+com.cosmomaster.gems_tier4Armada
+Treasury (MEGA
+PACK +60%)
+Consumable$ /
+₹
+Instantly credits +8,000
+Hyper-Gems (5,000
+base + 3,000 Free Bonus
+Gems).
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 27
+11.4 Hybrid Google AdMob Placement Specifications (src/ads.js)
+Placement IDIn-Game Broadcast Title &
+Sponsor
+Ad Format &
+Duration
+Player Reward / Pacing Guard
+refuel_spinsQuantum Cell Refuel
+(Cosmic Energy Syndicate)
+Rewarded
+Video (5s sim)
+Grants +15 Free Hyper-Spins
+(accessible via HUD energy bar & Out-
+of-Spins modal).
+emergency_shieldTactical Nanite Defense
+(Aegis Forcefield Tech)
+Rewarded
+Video (5s sim)
+Grants +1 Holo-Shield immediately
+when shields are depleted.
+quantum_drawQuantum Core Harvest
+(Deep Nebula Research
+Labs)
+Rewarded
+Video (5s sim)
+Grants +1 Quantum Draw Core ()
+inside the 9-Item Lucky Draw Matrix.
+double_offlineExpedition Haul Overclock
+(Galactic Mining
+Consortium)
+Rewarded
+Video (5s sim)
+Multiplies accumulated offline mining
+harvester credits by 2.0X on claim.
+warp_interstitialHyperspace Navigation
+Relay (Trans-Galactic
+Authority)
+Interstitial (3s
+sim)
+Triggered only on Sector Warp with a
+strict 180s cooldown; disabled by
+remove_ads.
+Chapter 12. Client Engineering, Procedural Audio, Particle FX &
+Publishing
+Figure 9: Monetization & Gacha Flows — (Left) Tab 0 Galactic Store & Vault; (Center) 9-Item Quantum Matrix Lucky
+Draw featuring the Mythic Celestial Titan centerpiece; (Right) Google Play Billing 1-Tap Buy bottom sheet for the VIP
+Cosmic Pass (₹269.00 / $2.99).
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 28
+Web Audio synthesizer architecture, multi-canvas particle engine, save schema, QA shortcuts, and Android
+AAB release flow.
+12.1 Procedural Web Audio API Sound & Adaptive Music Engine
+(src/audio.js)
+AudioManager (3,220 lines) synthesizes 100% of sound effects and background music procedurally
+in real time using the browser's native AudioContext (masterGain: 0.85, sfxGain: 0.95,
+musicGain: 0.35), eliminating external audio file loading latency and keeping the standalone bundle
+completely self-contained:
+6-Screen Adaptive Background Music (setMusicScreen(screen)): Dynamically adapts
+arpeggiator patterns and triggers instantaneous triangle-wave harmonic transition chords when
+switching tabs: shop: 587.33 Hz (D5), build: 220.00 Hz (A3), spin: 440.00 Hz (A4),
+pass: 659.25 Hz (E5), events: 880.00 Hz (A5), and menu: 329.63 Hz (E4).
+Synthesized SFX Cue Library: Includes playButton() (620→1280 Hz sine click + 160→55 Hz
+triangle sub-thud with 40ms debounce), playSpin() (140→540 Hz sawtooth starter pitch-up
+through a resonant lowpass filter + 840→180 Hz mechanical lever snap), playReel() (4-step
+Doppler flutter at 180, 220, 260, 200 Hz), playWin(), playBigWin(), playJackpot(),
+playShieldGain(), playShieldBreak(), playLaserStrike(), playExplosion(),
+playVaultBreach(), playUpgrade(), and playWarpJump().
+12.2 Multi-Canvas 2D Particle & Ambient FX Engine (src/particles.js)
+ParticleEngine (3,444 lines) coordinates the primary global fx-canvas alongside 5 dedicated per-
+tab ambient canvases (SlotAmbientFX, ShopAmbientFX, BuildAmbientFX, PassAmbientFX,
+EventsAmbientFX):
+7 Autonomous Background Layers: (1) Twinkling multi-hue stars (35 to 220 stars based on quality
+tier), (2) Rotating 3D cratered asteroids (2 to 8), (3) Rising Clash-Royale-style cyber sparks (8 to 35),
+(4) 5-layer breathing radial nebulae, (5) Deep-space Titan Dreadnought flagship silhouette with
+engine trail, (6) 3-ship V-formation escort fighter wing, and (7) 4 patrolling scout/corvette/cruiser
+vessels.
+Hardware Concurrency Profiling & 3 Quality Tiers (setQualityTier()): Automatically inspects
+navigator.hardwareConcurrency <= 4, navigator.deviceMemory <= 4, and prefers-
+reduced-motion to select between Low (maxParticles: 25, dprCap: 1.0), Mid
+(maxParticles: 55, dprCap: 1.5), and High (maxParticles: 100, dprCap: 2.5), sleeping
+automatically on document.hidden to preserve mobile battery.
+12.3 Dual-Key Save Persistence, Retention Systems & QA Keyboard
+Shortcuts
+Subsystem /
+Shortcut
+Key / Function BindingProduction Implementation Details
+Dual-Key
+Save
+Schema
+cosmo_master_save_v5 &
+_backup
+Atomic JSON state persistence with automatic corruption
+fallback and legacy migration from v1–v4 keys.
+
+Cosmo Master: Galactic Raiders — Master GDD (v4.5) | Page 29
+Subsystem /
+Shortcut
+Key / Function BindingProduction Implementation Details
+Offline &
+Return
+Caches
+checkOfflineRewards() &
+RETURNING_PLAYER_REWARDS
+Offline mining harvest (min(150K, sec * rate)) with 2X
+Ad boost + Return Caches at 24h (+100⚡/+500K滋), 72h
+(+250⚡/+1.5M滋/+200), and 7d+ (+500⚡/+5M
+滋/+500).
+7-Day Login
+Streak
+DAILY_LOGIN_REWARDS &
+STREAK_TIERS
+Day 1 (+250K滋), Day 2 (+60⚡), Day 3 (+3), Day 4
+(+500), Day 5 (+150), Day 6 (+3), Day 7 (1.5M滋 +
+150⚡ + 1K + Title), scaled 1.0x–2.5x by streak.
+QA Hotkeys
+(Desktop)
+M, P, H, Shift+I/W/C/U/J/B/LM: Galaxy Map, P: Profile Studio, H: Ship Hangar, Shift+I:
+FTUE, Shift+W: Warp Cinematic, Shift+C: 25/25 Ship
+Complete, Shift+J: 777 Jackpot, Shift+L: Unlock
+Phoenix.
+Android
+AAB
+Packaging
+capacitor.config.json &
+android/
+Pre-configured Gradle project
+(com.cosmomaster.galacticraiders), cosmo-
+release-key.jks keystore, AdMob manifest metadata,
+and privacy_policy.html for Google Play production
+rollout.
+12.4 Complete 7-Step Google Play Store Production Release Checklist
+ Google AdMob Live ID Configuration: Create an Android app in Google AdMob (`Cosmo Master`)
+and replace the test App ID in android/app/src/main/AndroidManifest.xml and the 3 Ad Unit
+IDs (`REWARDED_AD_UNIT`, `INTERSTITIAL_AD_UNIT`, `BANNER_AD_UNIT`) in
+MainActivity.java and src/ads.js.
+ Google Play Console In-App Product Registration: Under Monetize → Products → In-app products,
+register and activate all 11 SKUs defined in src/iap.js (`com.cosmomaster.starter_pack`,
+`remove_ads`, `shield_gen`, `vip_pass`, `energy_tier1–3`, and `gems_tier1–4`).
+ RSA-2048 Release Keystore Verification: Use the included cosmo-release-key.jks (or generate
+a studio key via keytool -genkey -v -keystore cosmo-release-key.jks -alias
+cosmomaster -keyalg RSA -keysize 2048 -validity 10000) and back up credentials
+securely.
+ Signed Android App Bundle (.aab) Build: Open cosmo-master/android in Android Studio, select
+Build → Generate Signed Bundle / APK → Android App Bundle, and compile the release variant to
+android/app/release/app-release.aab.
+ Store Presence & Visual Assets Upload: Upload assets/app_icon_512.png (512×512),
+assets/feature_graphic_1024x500.png (1024×500), 3–8 phone screenshots, and the
+title/descriptions from store_listing.md.
+ Privacy Policy, Data Safety & Content Rating: Host privacy_policy.html on HTTPS; declare
+Advertising ID (`AD_ID`) and Google Play Billing encryption in the Data Safety form; select Simulated
+Gambling (Virtual Currency Only, No Real-Money Cashout) and Mild Cartoon Sci-Fi Laser Violence for
+ESRB Everyone 10+ / PEGI 12 rating.
+ Internal Track QA & Production Rollout: Upload app-release.aab to the Internal Testing track to
+verify live AdMob rewarded video callbacks and Google Play Billing sandbox purchases before
+promoting to Production.
