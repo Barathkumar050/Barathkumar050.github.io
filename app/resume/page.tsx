@@ -1,18 +1,15 @@
 import type { Metadata } from 'next'
-import { headers } from 'next/headers'
 import { Download, FileText } from 'lucide-react'
 import { ResumeSheet } from '@/components/resume/resume-sheet'
 import { profile } from '@/lib/portfolio-data'
-import { resolveSiteUrl, resumeFileBase } from '@/lib/resume-content'
+import { portfolioUrl, resumeFileBase } from '@/lib/resume-content'
 
 export const metadata: Metadata = {
   title: 'Resume',
   description: `${profile.name}: Game Designer resume. Download as PDF or Word.`,
 }
 
-export default async function ResumePage() {
-  const siteUrl = resolveSiteUrl(await headers())
-
+export default function ResumePage() {
   return (
     <div className="relative pt-28 pb-24 md:pt-36">
       <div className="bg-grid mask-fade-b pointer-events-none absolute inset-x-0 top-0 h-[420px]" aria-hidden />
@@ -44,7 +41,7 @@ export default async function ResumePage() {
           </div>
         </div>
 
-        <ResumeSheet siteUrl={siteUrl} />
+        <ResumeSheet siteUrl={portfolioUrl} />
       </div>
     </div>
   )

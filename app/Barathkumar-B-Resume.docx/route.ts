@@ -1,8 +1,8 @@
-import { resolveSiteUrl, resumeFileBase } from '@/lib/resume-content'
+import { portfolioUrl, resumeFileBase } from '@/lib/resume-content'
 import { buildResumeDocx } from '@/lib/resume-docx'
 
-export async function GET(request: Request) {
-  const buffer = await buildResumeDocx(resolveSiteUrl(request.headers))
+export async function GET() {
+  const buffer = await buildResumeDocx(portfolioUrl)
 
   return new Response(new Uint8Array(buffer), {
     headers: {

@@ -209,14 +209,4 @@ export function displayUrl(url: string) {
   return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
 }
 
-/**
- * The published portfolio address. On Vercel this is the production domain (a custom domain
- * once one is added); elsewhere it falls back to the host that served the request.
- */
-export function resolveSiteUrl(h: Headers) {
-  const production = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  if (production) return `https://${production}`
-  const host = h.get('x-forwarded-host') ?? h.get('host') ?? 'localhost:3000'
-  const proto = h.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https')
-  return `${proto}://${host}`
-}
+export const portfolioUrl = 'https://barathportfolio-mauve.vercel.app'

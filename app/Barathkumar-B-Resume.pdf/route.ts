@@ -1,8 +1,8 @@
-import { resolveSiteUrl, resumeFileBase } from '@/lib/resume-content'
+import { portfolioUrl, resumeFileBase } from '@/lib/resume-content'
 import { renderResumePdf } from '@/lib/resume-pdf'
 
 export async function GET(request: Request) {
-  const buffer = await renderResumePdf(resolveSiteUrl(request.headers))
+  const buffer = await renderResumePdf(portfolioUrl)
   const download = new URL(request.url).searchParams.has('download')
 
   return new Response(new Uint8Array(buffer), {
