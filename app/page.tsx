@@ -1,4 +1,5 @@
 import { Hero } from '@/components/hero/hero'
+import { Marquee } from '@/components/home/marquee'
 import { FeaturedWork } from '@/components/home/featured-work'
 import { Philosophy } from '@/components/home/philosophy'
 import { Skills } from '@/components/home/skills'
@@ -10,6 +11,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Marquee />
       <FeaturedWork />
       <Philosophy />
       <Skills />

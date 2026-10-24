@@ -11,14 +11,14 @@ const socials = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative border-t border-border">
+    <footer className="relative border-t-2 border-ink bg-surface">
       <div className="bg-grid-fine mask-fade-b pointer-events-none absolute inset-0 opacity-60" aria-hidden />
       <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-8">
         <div className="flex flex-col gap-4">
           <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
             End of session
           </p>
-          <p className="max-w-md font-display text-2xl font-semibold tracking-tight text-balance md:text-3xl">
+          <p className="max-w-md font-display text-2xl font-bold tracking-tight text-balance md:text-3xl">
             Designing systems players can read and progression they can feel.
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
@@ -46,7 +46,7 @@ export function SiteFooter() {
                   target={href.startsWith('mailto') ? undefined : '_blank'}
                   rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
                   aria-label={label}
-                  className="flex size-10 items-center justify-center rounded-md border border-border bg-surface text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+                  className="flex size-10 items-center justify-center rounded-full border-2 border-ink bg-card text-foreground shadow-[2px_2px_0_var(--ink)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-p1 hover:shadow-[4px_4px_0_var(--ink)]"
                 >
                   <Icon className="size-4" aria-hidden />
                 </a>

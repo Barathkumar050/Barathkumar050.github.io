@@ -15,6 +15,7 @@ export function Lab() {
         <Reveal>
           <SectionHeading
             index="05"
+            tone="p2"
             label="The lab"
             title={<span id="lab-title">Experiments & playable builds</span>}
             description="A small digital laboratory: an interactive design toy, and three browser-playable titles you can try right now."
@@ -36,25 +37,27 @@ export function Lab() {
                   className="flex h-full flex-col focus-visible:outline-none"
                   aria-label={`${p.playLabel}: ${p.title}`}
                 >
-                  <div className="relative aspect-[16/9] overflow-hidden">
+                  <div className="relative aspect-[16/9] overflow-hidden border-b-2 border-ink">
                     <Image
                       src={p.cover}
                       alt=""
                       fill
                       sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.05]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" aria-hidden />
-                    <span className="absolute top-3 left-3 rounded-sm bg-primary px-2 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-primary-foreground">
+                    <span className="sticker absolute top-3 left-3 -rotate-2 bg-p1 text-p1-foreground transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+                      <span className="size-1.5 rounded-full bg-ink" aria-hidden />
                       Playable
                     </span>
                   </div>
                   <div className="flex flex-1 items-center justify-between gap-3 p-5">
                     <div className="flex flex-col gap-1">
-                      <h3 className="font-display text-lg font-semibold tracking-tight">{p.title}</h3>
+                      <h3 className="font-display text-lg font-bold tracking-tight">{p.title}</h3>
                       <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{p.playLabel}</p>
                     </div>
-                    <ExternalLink className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-ink transition-[background-color,transform] duration-300 group-hover:rotate-12 group-hover:bg-p1">
+                      <ExternalLink className="size-4" aria-hidden />
+                    </span>
                   </div>
                 </a>
               </SpotlightCard>

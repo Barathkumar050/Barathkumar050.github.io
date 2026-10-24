@@ -2,9 +2,11 @@
 
 import Link from 'next/link'
 import { motion, type Variants } from 'motion/react'
-import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react'
-import { SystemsMap } from '@/components/hero/systems-map'
+import { useReducedMotion } from '@/hooks/use-reduced-motion'
+import { LoopPlayground } from '@/components/hero/loop-playground'
+import { Magnetic } from '@/components/magnetic'
+import { CountUp } from '@/components/count-up'
 import { profile, projects } from '@/lib/portfolio-data'
 
 const shipped = projects.filter((p) => p.category === 'Shipped').length
@@ -12,93 +14,109 @@ const engines = Array.from(new Set(projects.map((p) => p.engine.split(' ')[0])))
 
 const container: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
 }
 const item: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 22 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 }
+const word: Variants = {
+  hidden: { y: '110%', rotate: 4 },
+  show: { y: 0, rotate: 0, transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] } },
+}
+
+const line1 = ['Systems', 'players', 'can', 'read.']
+const line2 = ['Progression', 'they', 'can', 'feel.']
 
 export function Hero() {
   const reduce = useReducedMotion()
+
   return (
     <section className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24" aria-labelledby="hero-title">
       <div className="bg-grid mask-fade-b pointer-events-none absolute inset-0" aria-hidden />
       <div
-        className="ambient-glow pointer-events-none absolute -top-40 left-1/2 h-[620px] w-[1100px] -translate-x-1/2 rounded-full"
+        className="ambient-glow pointer-events-none absolute -top-32 right-0 h-[560px] w-[900px] translate-x-1/4 rounded-full"
+        aria-hidden
+      />
+      <div
+        className="ambient-glow pointer-events-none absolute -bottom-40 -left-40 h-[460px] w-[700px] rounded-full"
+        style={{ ['--glow' as string]: 'var(--p2)' }}
         aria-hidden
       />
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-8">
-        <motion.div
-          variants={container}
-          initial={reduce ? false : 'hidden'}
-          animate="show"
-          className="flex flex-col gap-7"
-        >
-          <motion.p variants={item} className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-            <span className="flex size-2 rounded-full bg-primary shadow-[0_0_10px_var(--cyan)]" aria-hidden />
-            Open to game design roles
-            <span className="hidden h-px w-8 bg-border sm:block" aria-hidden />
-            <span className="hidden items-center gap-1 sm:flex">
+      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10">
+        <motion.div variants={container} initial={reduce ? false : 'hidden'} animate="show" className="flex flex-col gap-7">
+          <motion.p variants={item} className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+            <span className="sticker bg-card text-foreground">
+              <span className="relative flex size-2" aria-hidden>
+                <span className="animate-pulse-ring absolute inset-0 rounded-full bg-p1" />
+                <span className="relative size-2 rounded-full bg-p1" />
+              </span>
+              Open to game design roles
+            </span>
+            <span className="flex items-center gap-1">
               <MapPin className="size-3" aria-hidden />
               {profile.location.split(',')[0]}
             </span>
           </motion.p>
 
-          <motion.h1
+          <h1
             id="hero-title"
-            variants={item}
-            className="font-display text-5xl leading-[0.95] font-bold tracking-[-0.03em] text-balance sm:text-6xl md:text-7xl xl:text-[5.5rem]"
+            className="font-display text-[2.75rem] leading-[0.95] font-extrabold tracking-[-0.04em] sm:text-5xl md:text-6xl xl:text-7xl"
           >
-            Systems players can read.{' '}
-            <br className="hidden sm:block" />
-            <span className="text-glow-cyan text-primary">Progression</span> they can feel.
-          </motion.h1>
+            <span className="block">
+              {line1.map((w) => (
+                <Word key={w} reduce={!!reduce}>
+                  {w}
+                </Word>
+              ))}
+            </span>
+            <span className="block">
+              {line2.map((w) => (
+                <Word key={w} reduce={!!reduce}>
+                  {w === 'Progression' ? <span className="marker">{w}</span> : w}
+                </Word>
+              ))}
+            </span>
+          </h1>
 
           <motion.p variants={item} className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-            {profile.name} is a game designer from Bangalore who ships. Five released titles across web and
-            Android, from an eight-decade motorcycle industry sim to mobile escape rooms, built on core loops,
-            puzzle chains and documentation that survives contact with a team.
+            {profile.name} is a game designer from Bangalore who ships. Five released titles across web and Android,
+            from an eight-decade motorcycle industry sim to mobile escape rooms, built on core loops, puzzle chains and
+            documentation that survives contact with a team.
           </motion.p>
 
-          <motion.div variants={item} className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/work"
-              className="group inline-flex h-12 items-center gap-2 rounded-md bg-primary px-5 font-display text-sm font-semibold tracking-tight text-primary-foreground transition-[box-shadow,transform] hover:shadow-[0_0_28px_-6px_var(--cyan)] active:scale-[0.98]"
-            >
-              Explore the work
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-            </Link>
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-md border border-border bg-surface/60 px-5 font-display text-sm font-semibold tracking-tight text-foreground backdrop-blur transition-colors hover:border-primary/50"
-            >
-              Resume
-              <ArrowUpRight className="size-4" aria-hidden />
-            </a>
+          <motion.div variants={item} className="flex flex-wrap items-center gap-4">
+            <Magnetic>
+              <Link href="/work" className="btn btn-primary group">
+                Explore the work
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost group">
+                Resume
+                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+              </a>
+            </Magnetic>
           </motion.div>
 
-          <motion.dl variants={item} className="grid max-w-lg grid-cols-3 divide-x divide-border border-y border-border">
-            <Stat value={String(shipped).padStart(2, '0')} label="Shipped titles" />
-            <Stat value={String(projects.length).padStart(2, '0')} label="Projects total" />
-            <Stat value={String(engines).padStart(2, '0')} label="Engines" />
+          <motion.dl variants={item} className="grid max-w-lg grid-cols-3 gap-3">
+            <Stat value={String(shipped)} label="Shipped titles" />
+            <Stat value={String(projects.length)} label="Projects total" />
+            <Stat value={String(engines)} label="Engines" />
           </motion.dl>
         </motion.div>
 
         <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto w-full max-w-md lg:max-w-none"
+          initial={reduce ? false : { opacity: 0, y: 30, rotate: 2 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto w-full max-w-xl lg:max-w-none"
         >
-          <div className="animate-drift">
-            <SystemsMap />
-          </div>
-          <p className="mt-6 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-            Hover a node · core loop from Motorcycle Company Tycoon
+          <LoopPlayground />
+          <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+            Click the buttons · a working slice of the Motorcycle Company Tycoon economy
           </p>
         </motion.div>
       </div>
@@ -106,11 +124,23 @@ export function Hero() {
   )
 }
 
+function Word({ children, reduce }: { children: React.ReactNode; reduce: boolean }) {
+  return (
+    <span className="inline-block overflow-hidden pr-[0.22em] pb-[0.08em] align-bottom">
+      <motion.span variants={word} initial={reduce ? false : 'hidden'} animate="show" className="inline-block origin-bottom-left">
+        {children}
+      </motion.span>
+    </span>
+  )
+}
+
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div className="flex flex-col gap-1 py-4 pr-4 pl-4 first:pl-0">
+    <div className="flex flex-col gap-1 rounded-xl border-2 border-ink bg-card px-4 py-3 shadow-[3px_3px_0_var(--ink)]">
       <dt className="order-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{label}</dt>
-      <dd className="order-1 font-display text-3xl font-semibold tracking-tight md:text-4xl">{value}</dd>
+      <dd className="order-1 font-display text-3xl font-extrabold tracking-tight md:text-4xl">
+        <CountUp value={value} />
+      </dd>
     </div>
   )
 }

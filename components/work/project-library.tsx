@@ -33,10 +33,10 @@ export function ProjectLibrary({ projects }: { projects: Project[] }) {
                 onClick={() => setFilter(f)}
                 aria-pressed={active}
                 className={cn(
-                  'rounded-md border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors',
+                  'rounded-full border-2 border-ink px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-[background-color,color,transform,box-shadow] duration-200',
                   active
-                    ? 'border-primary bg-primary/15 text-foreground'
-                    : 'border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground',
+                    ? 'bg-ink text-background shadow-[2px_2px_0_var(--p1)]'
+                    : 'bg-card text-foreground shadow-[2px_2px_0_var(--ink)] hover:-translate-y-0.5 hover:bg-secondary',
                 )}
               >
                 {f}

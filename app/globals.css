@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+  --font-display: var(--font-bricolage), 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --color-background: var(--background);
@@ -30,50 +30,53 @@
   --color-ring: var(--ring);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
-  --color-amber: var(--amber);
-  --color-amber-foreground: var(--amber-foreground);
-  --color-cyan: var(--cyan);
-  --color-cyan-foreground: var(--cyan-foreground);
+  --color-ink: var(--ink);
+  --color-p1: var(--p1);
+  --color-p1-foreground: var(--p1-foreground);
+  --color-p2: var(--p2);
+  --color-p2-foreground: var(--p2-foreground);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 6px);
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 1rem;
 
-  --background: #090d15;
-  --foreground: #f2f5fa;
-  --card: #10161f;
-  --card-foreground: #f2f5fa;
-  --popover: #10161f;
-  --popover-foreground: #f2f5fa;
-  --surface: #0d131c;
-  --surface-raised: #141c28;
+  /* Paper, ink, and two player colours. */
+  --background: #f4f2ec;
+  --foreground: #17171d;
+  --ink: #17171d;
+  --card: #ffffff;
+  --card-foreground: #17171d;
+  --popover: #ffffff;
+  --popover-foreground: #17171d;
+  --surface: #ebe8e0;
+  --surface-raised: #ffffff;
 
-  --primary: #37d4ee;
-  --primary-foreground: #06202a;
-  --cyan: #37d4ee;
-  --cyan-foreground: #06202a;
+  --p1: #ff4d1c;
+  --p1-foreground: #17171d;
+  --primary: var(--p1);
+  --primary-foreground: var(--p1-foreground);
 
-  --accent: #f4b746;
-  --accent-foreground: #2a1a03;
-  --amber: #f4b746;
-  --amber-foreground: #2a1a03;
+  --p2: #2a46ff;
+  --p2-foreground: #ffffff;
+  --accent: var(--p2);
+  --accent-foreground: var(--p2-foreground);
 
-  --secondary: #182131;
-  --secondary-foreground: #f2f5fa;
-  --muted: #182131;
-  --muted-foreground: #8d98ad;
+  --secondary: #e6e3da;
+  --secondary-foreground: #17171d;
+  --muted: #e6e3da;
+  --muted-foreground: #5d5d68;
 
-  --destructive: #ef5a5a;
-  --destructive-foreground: #f2f5fa;
+  --destructive: #d4321b;
+  --destructive-foreground: #ffffff;
 
-  --border: rgba(255, 255, 255, 0.08);
-  --input: rgba(255, 255, 255, 0.1);
-  --ring: #37d4ee;
+  --border: rgba(23, 23, 29, 0.14);
+  --input: rgba(23, 23, 29, 0.2);
+  --ring: var(--p2);
 }
 
 @layer base {
@@ -83,7 +86,7 @@
 
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
@@ -92,14 +95,18 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--cyan) 35%, transparent);
-    color: var(--foreground);
+    background: var(--p1);
+    color: var(--p1-foreground);
   }
 
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 3px solid var(--ring);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
+  }
+
+  input[type='range'] {
+    accent-color: var(--p1);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -117,18 +124,15 @@
 }
 
 @layer utilities {
+  /* Graph-paper dots instead of a line grid: reads as a design notebook, not a HUD. */
   .bg-grid {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 48px 48px;
+    background-image: radial-gradient(rgba(23, 23, 29, 0.16) 1.2px, transparent 1.2px);
+    background-size: 28px 28px;
   }
 
   .bg-grid-fine {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-image: radial-gradient(rgba(23, 23, 29, 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
   }
 
   .mask-fade-b {
@@ -139,36 +143,149 @@
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   }
 
-  .text-glow-cyan {
-    text-shadow: 0 0 24px color-mix(in oklab, var(--cyan) 55%, transparent);
+  /* The signature: a 2px ink outline with a hard offset shadow. Transform only on hover,
+     so dozens of these on a page stay cheap to animate. */
+  .ink-card {
+    position: relative;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: translate(var(--tx, 0px), var(--ty, 0px));
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    .ink-card-hover:hover,
+    .ink-card-hover:focus-within {
+      --tx: -3px;
+      --ty: -3px;
+      box-shadow: 8px 8px 0 var(--ink);
+    }
   }
 
-  .ring-glow-cyan {
-    box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--cyan) 40%, transparent),
-      0 0 32px -8px color-mix(in oklab, var(--cyan) 60%, transparent);
+  .ink-card-flat {
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
   }
 
-  .ring-glow-amber {
-    box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--amber) 40%, transparent),
-      0 0 32px -8px color-mix(in oklab, var(--amber) 60%, transparent);
-  }
-
-  /* No backdrop-filter here on purpose: dozens of these panels are on screen at once and
-     per-element blur was the main source of scroll jank. The page background is solid anyway. */
+  /* Kept for the few places that still want a quiet panel. */
   .surface-panel {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)), var(--card);
-    border: 1px solid var(--border);
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-lg);
+    box-shadow: 4px 4px 0 var(--ink);
   }
 
   .ambient-glow {
     background: radial-gradient(
       closest-side,
-      color-mix(in oklab, var(--glow, var(--cyan)) 16%, transparent),
-      color-mix(in oklab, var(--glow, var(--cyan)) 6%, transparent) 55%,
+      color-mix(in oklab, var(--glow, var(--p1)) 22%, transparent),
+      color-mix(in oklab, var(--glow, var(--p1)) 8%, transparent) 55%,
       transparent
     );
+  }
+
+  /* Buttons: pill, ink outline, offset shadow that presses in on click. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: 9999px;
+    border: 2px solid var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.925rem;
+    letter-spacing: -0.01em;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease;
+    will-change: transform;
+  }
+  .btn-sm {
+    height: 2.5rem;
+    padding-inline: 1.1rem;
+    font-size: 0.85rem;
+  }
+  .btn-primary {
+    background: var(--p1);
+    color: var(--p1-foreground);
+  }
+  .btn-p2 {
+    background: var(--p2);
+    color: var(--p2-foreground);
+  }
+  .btn-ghost {
+    background: var(--card);
+    color: var(--foreground);
+  }
+  .btn-ink {
+    background: var(--ink);
+    color: var(--background);
+  }
+  @media (hover: hover) {
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+  }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  /* Highlighter stroke behind a word; sweeps in from the left. */
+  .marker {
+    position: relative;
+    display: inline-block;
+    z-index: 0;
+  }
+  .marker::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -0.08em;
+    right: -0.08em;
+    bottom: 0.05em;
+    height: 0.42em;
+    background: var(--mark, var(--p1));
+    border-radius: 0.1em;
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: marker-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) 700ms forwards;
+  }
+  @keyframes marker-sweep {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Rotated label stuck on a corner. */
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    border: 2px solid var(--ink);
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1;
+    transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .corner-marks {
@@ -178,53 +295,53 @@
   .corner-marks::after {
     content: '';
     position: absolute;
-    width: 12px;
-    height: 12px;
-    border-color: color-mix(in oklab, var(--cyan) 70%, transparent);
+    width: 14px;
+    height: 14px;
+    border-color: var(--ink);
     border-style: solid;
     pointer-events: none;
   }
   .corner-marks::before {
-    top: -1px;
-    left: -1px;
-    border-width: 1px 0 0 1px;
+    top: -6px;
+    left: -6px;
+    border-width: 2px 0 0 2px;
   }
   .corner-marks::after {
-    bottom: -1px;
-    right: -1px;
-    border-width: 0 1px 1px 0;
+    bottom: -6px;
+    right: -6px;
+    border-width: 0 2px 2px 0;
   }
 
+  /* Pointer-tracked spotlight plus a light 3D tilt. Both are driven by CSS variables
+     set from a single mousemove handler; nothing re-renders. */
   .spotlight-card {
     position: relative;
     overflow: hidden;
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   }
   .spotlight-card::before {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 1;
     opacity: 0;
     transition: opacity 300ms ease;
     background: radial-gradient(
-      420px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in oklab, var(--spot, var(--cyan)) 16%, transparent),
+      380px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--spot, var(--p1)) 18%, transparent),
       transparent 60%
     );
   }
-  .spotlight-card:hover::before,
-  .spotlight-card:focus-within::before {
-    opacity: 1;
+  @media (hover: hover) {
+    .spotlight-card:hover::before,
+    .spotlight-card:focus-within::before {
+      opacity: 1;
+    }
   }
 
-  .scanline {
-    background: repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 3px,
-      rgba(255, 255, 255, 0.025) 3px,
-      rgba(255, 255, 255, 0.025) 4px
-    );
+  .ring-ink {
+    box-shadow: 0 0 0 2px var(--ink);
   }
 
   @keyframes pulse-ring {
@@ -233,53 +350,43 @@
       opacity: 0.8;
     }
     100% {
-      transform: scale(1.35);
+      transform: scale(1.6);
       opacity: 0;
     }
   }
   .animate-pulse-ring {
-    animation: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.2, 1) infinite;
+    animation: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.2, 1) infinite;
   }
 
   @keyframes drift {
     0% {
-      transform: translateY(0px);
+      transform: translateY(0px) rotate(var(--tilt, 0deg));
     }
     50% {
-      transform: translateY(-10px);
+      transform: translateY(-8px) rotate(var(--tilt, 0deg));
     }
     100% {
-      transform: translateY(0px);
+      transform: translateY(0px) rotate(var(--tilt, 0deg));
     }
   }
   .animate-drift {
     animation: drift 7s ease-in-out infinite;
   }
 
-  @keyframes sweep {
-    0% {
-      transform: rotate(0deg);
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
     }
-    100% {
-      transform: rotate(360deg);
+    to {
+      transform: translateX(-50%);
     }
   }
-  .animate-sweep {
-    animation: sweep 9s linear infinite;
-    transform-origin: center;
+  .animate-marquee {
+    animation: marquee 38s linear infinite;
     will-change: transform;
   }
-
-  .spotlight-card {
-    transition:
-      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 300ms ease;
-  }
-  @media (hover: hover) {
-    .spotlight-card:hover {
-      transform: translateY(-3px);
-      border-color: color-mix(in oklab, var(--spot, var(--cyan)) 45%, var(--border));
-    }
+  .marquee-group:hover .animate-marquee {
+    animation-play-state: paused;
   }
 
   @keyframes dash-flow {
@@ -289,5 +396,33 @@
   }
   .animate-dash {
     animation: dash-flow 2.2s linear infinite;
+  }
+
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.12);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  .animate-pop {
+    animation: pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+  .animate-wiggle {
+    animation: wiggle 1.8s ease-in-out infinite;
   }
 }

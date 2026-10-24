@@ -17,7 +17,7 @@ export function VideoEmbed({ youtubeId, title, className }: VideoEmbedProps) {
   return (
     <div
       className={cn(
-        'corner-marks relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-surface',
+        'relative aspect-video w-full overflow-hidden rounded-2xl border-2 border-ink bg-surface shadow-[6px_6px_0_var(--ink)]',
         className,
       )}
     >
@@ -45,7 +45,7 @@ export function VideoEmbed({ youtubeId, title, className }: VideoEmbedProps) {
             loading="lazy"
           />
           <span className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" aria-hidden />
-          <span className="relative flex items-center gap-3 rounded-full border border-primary/50 bg-background/70 py-2 pr-5 pl-2 backdrop-blur-md transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+          <span className="relative flex items-center gap-3 rounded-full border-2 border-ink bg-card py-2 pr-5 pl-2 shadow-[3px_3px_0_var(--ink)] transition-[background-color,transform,box-shadow] duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-p1 group-hover:shadow-[5px_5px_0_var(--ink)]">
             <span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground group-hover:bg-primary-foreground/10 group-hover:text-primary-foreground">
               <Play className="ml-0.5 size-4 fill-current" aria-hidden />
             </span>

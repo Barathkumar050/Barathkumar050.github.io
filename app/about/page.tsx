@@ -33,7 +33,7 @@ export default function AboutPage() {
                 href={profile.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-md bg-primary px-5 font-display text-sm font-semibold tracking-tight text-primary-foreground transition-shadow hover:shadow-[0_0_28px_-6px_var(--cyan)]"
+                className="btn btn-primary"
               >
                 <Download className="size-4" aria-hidden />
                 Download resume (PDF)
@@ -42,7 +42,7 @@ export default function AboutPage() {
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-md border border-border bg-surface/60 px-5 font-display text-sm font-semibold tracking-tight backdrop-blur transition-colors hover:border-primary/50"
+                className="btn btn-ghost"
               >
                 LinkedIn
                 <ArrowUpRight className="size-4" aria-hidden />
@@ -50,7 +50,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <SpotlightCard className="corner-marks flex flex-col gap-5 p-6">
+          <SpotlightCard accent="p2" className="flex flex-col gap-5 p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
                 <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Education</p>
@@ -66,7 +66,7 @@ export default function AboutPage() {
               </div>
               <div className="flex flex-col gap-1 bg-card p-4">
                 <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Grade</dt>
-                <dd className="font-display text-lg font-semibold text-accent">{education.gpa}</dd>
+                <dd className="font-display text-lg font-bold text-p2">{education.gpa}</dd>
               </div>
             </dl>
           </SpotlightCard>
@@ -93,8 +93,8 @@ export default function AboutPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             {certificates.map((c, i) => (
               <Reveal key={c.title} delay={i * 0.06}>
-                <SpotlightCard accent="amber" className="flex h-full flex-col gap-3 p-5">
-                  <Award className="size-5 text-accent" aria-hidden />
+                <SpotlightCard accent="p1" className="flex h-full flex-col gap-3 p-5">
+                  <Award className="size-5 text-p1" aria-hidden />
                   <h3 className="font-display text-lg font-semibold tracking-tight text-balance">{c.title}</h3>
                   <p className="text-sm text-muted-foreground">{c.issuer}</p>
                   <p className="mt-auto font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{c.date}</p>

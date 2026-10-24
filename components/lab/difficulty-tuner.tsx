@@ -65,19 +65,17 @@ export function DifficultyTuner() {
   const healthy = verdict === 'In the flow channel'
 
   return (
-    <div className="surface-panel corner-marks grid gap-6 rounded-xl p-5 md:grid-cols-[1fr_260px] md:p-6">
+    <div className="ink-card grid gap-6 p-5 md:grid-cols-[1fr_260px] md:p-6">
       <div className="flex flex-col gap-4">
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">Experiment 01</p>
-            <h3 className="font-display text-lg font-semibold tracking-tight">Flow channel tuner</h3>
+          <div className="flex flex-col gap-2">
+            <span className="sticker w-fit bg-card text-foreground">Experiment 01</span>
+            <h3 className="font-display text-xl font-bold tracking-tight">Flow channel tuner</h3>
           </div>
           <p
             role="status"
             aria-live="polite"
-            className={`rounded-md border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] ${
-              healthy ? 'border-primary/50 bg-primary/10 text-primary' : 'border-accent/50 bg-accent/10 text-accent'
-            }`}
+            className={`sticker transition-colors duration-300 ${healthy ? 'bg-p2 text-p2-foreground' : 'bg-p1 text-p1-foreground'}`}
           >
             {verdict}
           </p>
@@ -85,24 +83,24 @@ export function DifficultyTuner() {
 
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="w-full rounded-lg border border-border bg-background"
+          className="w-full rounded-xl border-2 border-ink bg-card"
           role="img"
           aria-label={`Chart of challenge versus player skill across ${LEVELS} levels. ${stalls} levels are too hard, ${bored} are too easy.`}
         >
           <defs>
             <pattern id={`${id}-grid`} width="30" height="30" patternUnits="userSpaceOnUse">
-              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(23,23,29,0.08)" strokeWidth="1" />
             </pattern>
           </defs>
           <rect width={W} height={H} fill={`url(#${id}-grid)`} />
-          <path d={flowBand} fill="var(--cyan)" fillOpacity="0.08" stroke="none" />
-          <path d={pathFrom(skillCurve)} fill="none" stroke="var(--cyan)" strokeWidth="2" strokeDasharray="4 4" />
-          <path d={pathFrom(challenge)} fill="none" stroke="var(--amber)" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d={flowBand} fill="var(--p2)" fillOpacity="0.1" stroke="none" />
+          <path d={pathFrom(skillCurve)} fill="none" stroke="var(--p2)" strokeWidth="2.5" strokeDasharray="5 5" className="animate-dash" />
+          <path d={pathFrom(challenge)} fill="none" stroke="var(--p1)" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
           {challenge.map((c, i) => {
             const gap = c - skillCurve[i]
             const flag = gap > 0.18 || gap < -0.18
             return flag ? (
-              <circle key={i} cx={toX(i)} cy={toY(c)} r="4" fill="var(--background)" stroke={gap > 0 ? 'var(--destructive)' : 'var(--muted-foreground)'} strokeWidth="2" />
+              <circle key={i} cx={toX(i)} cy={toY(c)} r="5" fill={gap > 0 ? 'var(--destructive)' : 'var(--card)'} stroke="var(--ink)" strokeWidth="2" />
             ) : null
           })}
           <text x={PAD} y={H - 8} fill="var(--muted-foreground)" fontSize="10" fontFamily="monospace">
@@ -111,21 +109,21 @@ export function DifficultyTuner() {
           <text x={W - PAD} y={H - 8} fill="var(--muted-foreground)" fontSize="10" fontFamily="monospace" textAnchor="end">
             LEVEL {LEVELS}
           </text>
-          <text x={PAD} y={18} fill="var(--amber)" fontSize="10" fontFamily="monospace">
+          <text x={PAD} y={18} fill="var(--p1)" fontSize="10" fontWeight="700" fontFamily="monospace">
             CHALLENGE
           </text>
-          <text x={PAD + 84} y={18} fill="var(--cyan)" fontSize="10" fontFamily="monospace">
+          <text x={PAD + 84} y={18} fill="var(--p2)" fontSize="10" fontWeight="700" fontFamily="monospace">
             SKILL
           </text>
         </svg>
         <dl className="grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-md border border-border p-3">
+          <div className="rounded-xl border-2 border-ink bg-surface p-3">
             <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Stall points</dt>
-            <dd className="font-display text-2xl font-semibold">{stalls}</dd>
+            <dd className="font-display text-2xl font-extrabold tabular-nums">{stalls}</dd>
           </div>
-          <div className="rounded-md border border-border p-3">
+          <div className="rounded-xl border-2 border-ink bg-surface p-3">
             <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Boredom points</dt>
-            <dd className="font-display text-2xl font-semibold">{bored}</dd>
+            <dd className="font-display text-2xl font-extrabold tabular-nums">{bored}</dd>
           </div>
         </dl>
       </div>
@@ -135,8 +133,8 @@ export function DifficultyTuner() {
         <Slider id={`${id}-spikes`} label="Boss spikes" hint="Every 5th level gets a spike" value={spikes} onChange={setSpikes} />
         <Slider id={`${id}-skill`} label="Skill growth" hint="How fast players learn" value={skill} onChange={setSkill} />
         <p className="text-xs leading-relaxed text-muted-foreground">
-          The dashed line is expected player skill; the shaded band is the flow channel. Push the amber curve out of
-          the band and you get stalls (too hard) or coasting (too easy). This is the mental model behind the puzzle
+          The dashed blue line is expected player skill; the shaded band is the flow channel. Push the orange curve out
+          of the band and you get stalls (too hard) or coasting (too easy). This is the mental model behind the puzzle
           chains in Doom Doors and the tech pacing in Tycoon.
         </p>
       </div>
@@ -163,7 +161,7 @@ function Slider({
         <label htmlFor={id} className="font-display text-sm font-semibold tracking-tight">
           {label}
         </label>
-        <span className="font-mono text-xs text-primary">{value}</span>
+        <span className="rounded-md border-2 border-ink bg-card px-1.5 font-mono text-xs font-bold tabular-nums">{value}</span>
       </div>
       <input
         id={id}
@@ -173,7 +171,7 @@ function Slider({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         aria-describedby={`${id}-hint`}
-        className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-muted accent-[var(--cyan)]"
+        className="h-2 w-full cursor-pointer rounded-full"
       />
       <span id={`${id}-hint`} className="text-xs text-muted-foreground">
         {hint}

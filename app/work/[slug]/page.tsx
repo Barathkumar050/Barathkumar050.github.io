@@ -39,7 +39,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const index = projects.findIndex((p) => p.slug === slug)
   const next = projects[(index + 1) % projects.length]
   const prev = projects[(index - 1 + projects.length) % projects.length]
-  const accentText = project.accent === 'amber' ? 'text-accent' : 'text-primary'
+  const accentText = project.accent === 'p2' ? 'text-p2' : 'text-p1'
 
   const gddDoc = project.gdd?.kind === 'text' ? await loadGdd(project.gdd.file) : undefined
   const gddReader = project.gdd ? (
@@ -58,8 +58,8 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       <ProjectHero project={project} gddReader={gddReader} />
 
       {/* Meta strip */}
-      <div className="border-y border-border bg-surface">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-border px-5 md:grid-cols-4 md:px-8">
+      <div className="border-y-2 border-ink bg-surface">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 divide-x-2 divide-ink px-5 md:grid-cols-4 md:px-8">
           <Meta label="Role" value={project.role} />
           <Meta label="Team" value={project.team} />
           <Meta label="Platform" value={project.platforms.join(', ')} />
@@ -78,10 +78,10 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               </p>
             ))}
           </div>
-          <dl className="grid h-fit grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border">
+          <dl className="grid h-fit grid-cols-2 gap-0.5 overflow-hidden rounded-2xl border-2 border-ink bg-ink shadow-[5px_5px_0_var(--ink)]">
             {project.stats.map((s) => (
-              <div key={s.label} className="flex flex-col gap-1 bg-card p-5 transition-colors duration-300 hover:bg-surface-raised">
-                <dd className={cn('order-1 font-display text-3xl font-semibold tracking-tight', accentText)}>
+              <div key={s.label} className="flex flex-col gap-1 bg-card p-5 transition-colors duration-300 hover:bg-surface">
+                <dd className={cn('order-1 font-display text-3xl font-extrabold tracking-tight', accentText)}>
                   <CountUp value={s.value} />
                 </dd>
                 <dt className="order-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{s.label}</dt>
@@ -106,9 +106,9 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 as="li"
                 delay={i * 0.08}
                 y={16}
-                className="relative flex flex-col gap-3 rounded-xl border border-border bg-card p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary/40"
+                className="ink-card ink-card-hover relative flex flex-col gap-3 p-5"
               >
-                <span className={cn('font-display text-3xl font-bold tracking-tight opacity-40', accentText)}>
+                <span className={cn('font-display text-3xl font-extrabold tracking-tight', accentText)}>
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="font-display text-base font-semibold tracking-tight text-balance">{step.title}</h3>
@@ -145,7 +145,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </Reveal>
 
         {/* Design notes */}
-        <Reveal className="grid gap-8 rounded-xl border border-border bg-surface p-6 md:grid-cols-[0.6fr_1.4fr] md:p-10">
+        <Reveal className="grid gap-8 rounded-2xl border-2 border-ink bg-surface p-6 shadow-[6px_6px_0_var(--ink)] md:grid-cols-[0.6fr_1.4fr] md:p-10">
           <div className="flex flex-col gap-3">
             <Label n={project.screenshots.length > 0 ? '06' : '05'}>Design notes</Label>
             <p className="text-sm text-muted-foreground">What I would tell another designer about this build.</p>
@@ -153,7 +153,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <ul className="flex flex-col gap-5">
             {project.designNotes.map((n, i) => (
               <li key={`${i}-${n.slice(0, 24)}`} className="flex gap-4">
-                <span className={cn('mt-2.5 size-1.5 shrink-0 rounded-full', project.accent === 'amber' ? 'bg-accent' : 'bg-primary')} aria-hidden />
+                <span className={cn('mt-2 size-2.5 shrink-0 rounded-full border-2 border-ink', project.accent === 'p2' ? 'bg-p2' : 'bg-p1')} aria-hidden />
                 <p className="text-pretty leading-relaxed text-foreground/90">{n}</p>
               </li>
             ))}
@@ -161,15 +161,15 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </Reveal>
 
         {/* Prev / next */}
-        <nav aria-label="More projects" className="grid gap-4 border-t border-border pt-10 sm:grid-cols-2">
-          <Link href={`/work/${prev.slug}`} className="group flex flex-col gap-2 rounded-xl border border-border p-5 transition-[border-color,background-color] duration-300 hover:border-primary/50 hover:bg-surface">
+        <nav aria-label="More projects" className="grid gap-5 border-t-2 border-ink pt-10 sm:grid-cols-2">
+          <Link href={`/work/${prev.slug}`} className="ink-card ink-card-hover group flex flex-col gap-2 p-5">
             <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" aria-hidden />
               Previous
             </span>
             <span className="font-display text-lg font-semibold tracking-tight">{prev.title}</span>
           </Link>
-          <Link href={`/work/${next.slug}`} className="group flex flex-col gap-2 rounded-xl border border-border p-5 text-right transition-[border-color,background-color] duration-300 hover:border-primary/50 hover:bg-surface">
+          <Link href={`/work/${next.slug}`} className="ink-card ink-card-hover group flex flex-col gap-2 p-5 text-right">
             <span className="flex items-center justify-end gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               Next
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -194,8 +194,8 @@ function Meta({ label, value }: { label: string; value: string }) {
 function Label({ n, children }: { n: string; children: React.ReactNode }) {
   return (
     <h2 className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-      <span className="text-primary">{n}</span>
-      <span className="h-px w-8 bg-border" aria-hidden />
+      <span className="flex size-7 items-center justify-center rounded-md border-2 border-ink bg-p1 font-bold tracking-normal text-p1-foreground">{n}</span>
+      <span className="h-0.5 w-8 bg-ink" aria-hidden />
       {children}
     </h2>
   )

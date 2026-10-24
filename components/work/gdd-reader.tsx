@@ -8,20 +8,18 @@ import type { GddBlock, GddDocument } from '@/lib/gdd'
 
 type GddReaderProps = {
   title: string
-  accent: 'cyan' | 'amber'
+  accent: 'p1' | 'p2'
   doc?: GddDocument
   pdfUrl?: string
 }
 
 export function GddReader({ title, accent, doc, pdfUrl }: GddReaderProps) {
   const [open, setOpen] = useState(false)
-  const accentText = accent === 'amber' ? 'text-accent' : 'text-primary'
+  const accentText = accent === 'p2' ? 'text-p2' : 'text-p1'
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger
-        className="group inline-flex h-11 items-center gap-2 rounded-md border border-border bg-surface/80 px-5 font-display text-sm font-semibold tracking-tight transition-[border-color,transform,box-shadow] duration-300 hover:border-primary/60 hover:shadow-[0_0_24px_-8px_var(--cyan)] active:scale-[0.98]"
-      >
+      <DialogTrigger className="btn btn-ghost group">
         <FileText className="size-4 transition-transform duration-300 group-hover:-rotate-6" aria-hidden />
         Read the GDD
         <BookOpen className="size-4 opacity-60 transition-opacity group-hover:opacity-100" aria-hidden />
@@ -29,23 +27,23 @@ export function GddReader({ title, accent, doc, pdfUrl }: GddReaderProps) {
 
       <DialogContent
         showCloseButton={false}
-        className="flex h-[94dvh] w-[min(1400px,96vw)] max-w-none flex-col gap-0 overflow-hidden rounded-xl border border-border bg-background p-0 text-foreground ring-0 sm:max-w-none"
+        className="flex h-[94dvh] w-[min(1400px,96vw)] max-w-none flex-col gap-0 overflow-hidden rounded-2xl border-2 border-ink bg-background p-0 text-foreground shadow-[6px_6px_0_var(--ink)] ring-0 sm:max-w-none"
       >
-        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-border px-5 py-3 md:px-6">
+        <header className="flex shrink-0 items-center justify-between gap-4 border-b-2 border-ink px-5 py-3 md:px-6">
           <div className="flex min-w-0 flex-col gap-0.5">
-            <DialogTitle className="truncate font-display text-base font-semibold tracking-tight md:text-lg">
+            <DialogTitle className="truncate font-display text-base font-bold tracking-tight md:text-lg">
               {title} <span className="text-muted-foreground">· Game Design Document</span>
             </DialogTitle>
             <DialogDescription className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
               {doc
                 ? `${doc.sections.length} sections · ~${Math.round(doc.wordCount / 100) / 10}k words${doc.pages > 1 ? ` · ${doc.pages} pages` : ''}`
-                : 'Embedded PDF'}
+                : 'Full PDF · hosted on Google Drive'}
             </DialogDescription>
           </div>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-card text-foreground shadow-[2px_2px_0_var(--ink)] transition-[background-color,transform,box-shadow] hover:bg-p1 active:translate-x-px active:translate-y-px active:shadow-none"
             aria-label="Close document"
           >
             <X className="size-4" aria-hidden />
@@ -65,13 +63,22 @@ export function GddReader({ title, accent, doc, pdfUrl }: GddReaderProps) {
 /* ------------------------------------------------------------------ */
 
 function PdfDocument({ url, title }: { url: string; title: string }) {
+  const isDrive = /drive\.google\.com\/file\/d\//.test(url)
+  // Drive's /preview endpoint is the embeddable viewer; /view is the full-page one for the fallback link.
+  const openUrl = isDrive ? url.replace(/\/preview\/?$/, '/view') : url
+  const embedUrl = isDrive ? url : `${url}#view=FitH`
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
-      <iframe src={`${url}#view=FitH`} title={`${title} game design document`} className="min-h-0 flex-1 bg-surface" />
-      <p className="shrink-0 border-t border-border px-5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+      <iframe
+        src={embedUrl}
+        title={`${title} game design document`}
+        allow="autoplay"
+        className="min-h-0 flex-1 bg-surface"
+      />
+      <p className="shrink-0 border-t-2 border-ink px-5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
         Viewer not loading?{' '}
-        <a href={url} target="_blank" rel="noopener noreferrer" className="text-primary underline-offset-4 hover:underline">
-          Open the PDF directly
+        <a href={openUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-p2 underline-offset-4 hover:underline">
+          Open the PDF in Google Drive
         </a>
       </p>
     </div>
@@ -119,7 +126,7 @@ function TextDocument({ doc, accentText }: { doc: GddDocument; accentText: strin
                   aria-current={isActive ? 'true' : undefined}
                   className={cn(
                     'flex w-full items-start gap-3 rounded-md px-2 py-2 text-left text-[13px] leading-snug transition-colors',
-                    isActive ? 'bg-primary/10 text-foreground' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                    isActive ? 'bg-ink text-background' : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
                   )}
                 >
                   <span className={cn('mt-px shrink-0 font-mono text-[10px]', isActive ? accentText : 'opacity-60')}>

@@ -35,13 +35,17 @@ export type Project = {
   playLabel?: string
   /** Text GDDs are rendered in the in-page reader; PDF GDDs are embedded from a URL. */
   gdd?: { kind: 'text'; file: string } | { kind: 'pdf'; url: string }
-  accent: 'cyan' | 'amber'
+  /** Player-one orange or player-two blue. */
+  accent: 'p1' | 'p2'
   overview: string[]
   coreLoop: { title: string; body: string }[]
   features: { title: string; body: string }[]
   designNotes: string[]
   stats: { label: string; value: string }[]
 }
+
+/** Google Drive's embeddable viewer for a publicly shared PDF. */
+const driveGdd = (fileId: string) => ({ kind: 'pdf' as const, url: `https://drive.google.com/file/d/${fileId}/preview` })
 
 export const projects: Project[] = [
   {
@@ -66,8 +70,8 @@ export const projects: Project[] = [
     youtubeId: '6WxCPphAGGI',
     playUrl: 'https://faircow.itch.io/motorcycle-company-tycoon',
     playLabel: 'Play on itch.io',
-    gdd: { kind: 'text', file: 'motorcycle-company-tycoon.txt' },
-    accent: 'amber',
+    gdd: driveGdd('1qWYKuYa-RvodIwTRjNKa7MPBM5ObK7Dx'),
+    accent: 'p1',
     overview: [
       'Motorcycle Company Tycoon is a deep industrial management, engineering, and motorsport simulation spanning eight decades of two-wheeled history. Starting in a humble 1960s workshop with seed capital, a handful of engineers, and a single assembly line, the player designs groundbreaking engines, crafts motorcycles in a 2D and 3D Design Studio, manages high-volume manufacturing, hosts launch presentations, and leads a factory racing team to Grand Prix glory.',
       'The game balances four core resources, Cash, Research Points, Company Reputation, and Fans, across a 69-node historical tech tree, a factory system scaling to 24 production lines and five regional plants, and a motorsport division with six race series.',
@@ -137,8 +141,8 @@ export const projects: Project[] = [
     youtubeId: 'ZLfOssJ8pM0',
     playUrl: 'https://faircow.itch.io/cosmo-master',
     playLabel: 'Play on itch.io',
-    gdd: { kind: 'text', file: 'cosmo-master.txt' },
-    accent: 'cyan',
+    gdd: driveGdd('1CBlN5eLmRXNPi7KaQP_i4hpjp5tgyCVu'),
+    accent: 'p2',
     overview: [
       'Cosmo Master: Galactic Raiders is a high-energy sci-fi casual slot casino and infinite modular starship builder. The player commands the Quantum Drive Spinner, aligns cosmic symbols to amass Plasma Credits, constructs 25-star warships in an orbital drydock, and launches ion cannon strikes and vault breaches against rival syndicate commanders.',
       'Unlike casual casino games where building is cosmetic, every module upgraded in the shipyard directly powers the slot machine: unlocking up to 50x bet multipliers, expanding energy to 150 spins, fortifying up to five Holo-Shields, harvesting 2,000+ credits per second while idle, and boosting raid plunder by up to 300%.',
@@ -193,7 +197,8 @@ export const projects: Project[] = [
     youtubeId: '-j9zox_4kqs',
     playUrl: 'https://faircow.itch.io/life-story-ultimate-life-simulator',
     playLabel: 'Play on itch.io',
-    accent: 'amber',
+    gdd: driveGdd('1ZeEWghQdfp5TEe8J6aZYADgWEY75qS3m'),
+    accent: 'p1',
     overview: [
       'LifeStory is a deep, text-driven life simulation and dynasty builder where every decision shapes a character from infancy to old age. Born into a procedurally generated family in one of ten countries, the player controls education, career, startups, real estate, stock and crypto trades, relationships, medical care and underworld schemes, before passing the fortune and family tree to a child to continue across endless generations.',
     ],
@@ -239,8 +244,8 @@ export const projects: Project[] = [
     youtubeId: '7nq4bCXp5SU',
     playUrl: 'https://play.google.com/store/apps/details?id=com.HFG.doomdoors',
     playLabel: 'Get it on Google Play',
-    gdd: { kind: 'text', file: 'doom-doors.txt' },
-    accent: 'cyan',
+    gdd: driveGdd('1R-K1TujTRiMhIlPyDOFO6DEcH-oc-ZsG'),
+    accent: 'p2',
     overview: [
       'Cyril, a teenage gaming prodigy, boots up a new release and is pulled through a swirling blue vortex into the game itself. A red-eyed hooded entity known as the Evil Voice issues an ultimatum: "Escape if you can, kid." Every stage is built around unlocking a sequence of mysterious doors. Choosing the wrong one can unleash wraiths, zombies, mummies and grim reapers, while solving the room opens a portal to the next dimension.',
       'Because Cyril is trapped inside a video game, the 25+ doors transport him across drastically different biomes rather than a single building: a shadowy brick dungeon, a house where three children hang in a suspended cage, a submerged bunker with sharks past biometric vault windows, and an Egyptian tomb lined with Anubis statues.',
@@ -285,7 +290,8 @@ export const projects: Project[] = [
     youtubeId: 'm9e00JspWMM',
     playUrl: 'https://play.google.com/store/apps/details?id=com.hfg.PrisonoutBreak',
     playLabel: 'Get it on Google Play',
-    accent: 'amber',
+    gdd: driveGdd('1yZL13HIBbHh7UlaLFQ7QMcw0-tg24Pdv'),
+    accent: 'p1',
     overview: [
       'Unlike traditional prison-break games, the player is a dedicated undercover police officer who infiltrates a maximum-security penitentiary to investigate an illegal smuggling and weapons syndicate operating from inside. Starting in Cell Block A, the officer breaks out of his own cell, subdues hostile cellmates, reads codes off a guard\'s collar with binoculars, and steals a uniform to move through restricted wings.',
       'Across the campaign he uncovers access codes in the cafeteria, finds crates of weaponry in the parking bay, switches cells to maintain his disguise, and is forced to blow his cover to rescue a correctional officer, exposing an assassination plot that leads to night infiltrations, rooftop rappelling under helicopter searchlights and armed confrontations.',
@@ -328,7 +334,7 @@ export const projects: Project[] = [
     cover: '/covers/robocop.webp',
     screenshots: [],
     youtubeId: '95hSq-EktX0',
-    accent: 'cyan',
+    accent: 'p2',
     overview: [
       'Developed RoboCop, a first-person shooter in Unreal Engine 5 set in a sci-fi research facility. Designed the core gameplay loop, combat systems, AI encounters and level layouts, delivering an immersive, narrative-driven FPS with responsive shooting, atmospheric environments and polished end-to-end execution.',
     ],
@@ -367,7 +373,7 @@ export const projects: Project[] = [
     cover: '/covers/maze-gunner.webp',
     screenshots: [],
     youtubeId: 'xmFe30ME7Gc',
-    accent: 'amber',
+    accent: 'p1',
     overview: [
       'Independently developed MazeGunner, a 3D third-person shooter in Unreal Engine 5 combining fast-paced combat with maze navigation. Designed mechanics, enemy AI, UI and levels emphasising exploration, tactical positioning and smooth performance through optimised lighting, audio and gameplay systems.',
     ],
@@ -406,7 +412,7 @@ export const projects: Project[] = [
     cover: '/covers/escape-room.webp',
     screenshots: [],
     youtubeId: '-2Y8lzWGPD8',
-    accent: 'cyan',
+    accent: 'p2',
     overview: [
       'Developed Escape Room, a first-person puzzle adventure in Unity, as part of a team project. Designed levels, puzzle mechanics and narrative flow, creating logic-driven rooms that supported a murder mystery through environmental storytelling, cohesive progression and an immersive, collaborative gameplay experience.',
     ],
