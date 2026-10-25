@@ -30,8 +30,8 @@ export function TypedLog({ text }: { text: string }) {
   }, [text, reduce])
 
   return (
-    <p className="flex flex-1 items-baseline gap-2 font-mono text-[13px] leading-snug tracking-tight">
-      <span className="font-bold text-p1" aria-hidden>
+    <p className="flex flex-1 items-baseline gap-2.5 font-mono text-base font-bold leading-snug sm:text-lg">
+      <span className="text-p1" aria-hidden>
         {'>'}
       </span>
       <span role="status" aria-live="polite" className="sr-only">

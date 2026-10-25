@@ -7,7 +7,7 @@
 @theme inline {
   --font-sans: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
   --font-display: var(--font-bricolage), 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-mono: var(--font-code), 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   /* Pure white so mix-blend-difference inverts whatever is underneath the cursor. */
   --color-cursor: #ffffff;
 

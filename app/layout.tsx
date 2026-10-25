@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, DM_Sans, Space_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { CustomCursor } from '@/components/custom-cursor'
 import { SiteHeader } from '@/components/site-header'
@@ -21,10 +21,10 @@ const bricolage = Bricolage_Grotesque({
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
+const spaceMono = Space_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-jetbrains',
+  weight: ['400', '700'],
+  variable: '--font-code',
   display: 'swap',
 })
 
@@ -61,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`bg-background ${dmSans.variable} ${bricolage.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`bg-background ${dmSans.variable} ${bricolage.variable} ${spaceMono.variable}`}>
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
