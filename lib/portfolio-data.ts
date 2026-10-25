@@ -518,7 +518,23 @@ export const skills = [
   },
   {
     group: 'Process',
-    items: ['Game Design Documentation', 'Prototyping', 'Playtesting', 'Balancing & tuning', 'Flow charts & diagrams', 'Cross-discipline collaboration', 'Project management'],
+    items: ['Game Design Documentation', 'Prototyping', 'Playtesting', 'Balancing & tuning', 'Flow charts & diagrams', 'Cross-discipline collaboration'],
+  },
+  {
+  group: 'Production',
+  items: [
+    'Project planning & scheduling',
+    'Roadmaps & milestones',
+    'Agile / Scrum & sprint planning',
+    'Backlog prioritisation',
+    'Scope & risk management',
+    'Stakeholder communication',
+    'Team coordination',
+    'QA & bug triage',
+    'Release management',
+    'Product strategy',
+    'KPIs & player metrics',
+  ],
   },
   {
     group: 'Tools & Engines',
