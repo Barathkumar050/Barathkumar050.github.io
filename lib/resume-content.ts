@@ -1,4 +1,4 @@
-import { education, profile } from './portfolio-data'
+import { certificates, education, profile } from './portfolio-data'
 
 export type ResumeEntry = {
   title: string
@@ -180,26 +180,7 @@ export const resume = {
     grade: 'CGPA 9.2 / 10',
   },
 
-  certifications: [
-    {
-      name: 'Google Project Management Professional Certificate',
-      issuer: 'Google (Coursera)',
-      date: 'Oct 2025',
-      url: 'https://www.coursera.org/account/accomplishments/professional-cert/08EKBOPGK9J2',
-    },
-    {
-      name: 'IBM AI Product Manager Specialization',
-      issuer: 'IBM (Coursera)',
-      date: 'Oct 2025',
-      url: 'https://www.coursera.org/account/accomplishments/specialization/BH15TWMTTDOQ',
-    },
-    {
-      name: 'Game Design: Art and Concepts Specialization',
-      issuer: 'CalArts (Coursera)',
-      date: 'May 2025',
-      url: 'https://www.coursera.org/account/accomplishments/specialization/NL6QU7KJ9BZP',
-    },
-  ] satisfies Certification[],
+  certifications: certificates.map(({ title, ...rest }) => ({ name: title, ...rest })) satisfies Certification[],
 
   languages: 'Tamil (Native), English (Professional), Kannada (Intermediate)',
 }

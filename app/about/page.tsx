@@ -92,13 +92,36 @@ export default function AboutPage() {
           </Reveal>
           <div className="grid gap-4 sm:grid-cols-2">
             {certificates.map((c, i) => (
-              <Reveal key={c.title} delay={i * 0.06}>
-                <SpotlightCard accent="p1" className="flex h-full flex-col gap-3 p-5">
-                  <Award className="size-5 text-p1" aria-hidden />
-                  <h3 className="font-display text-lg font-semibold tracking-tight text-balance">{c.title}</h3>
-                  <p className="text-sm text-muted-foreground">{c.issuer}</p>
-                  <p className="mt-auto font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{c.date}</p>
-                </SpotlightCard>
+              <Reveal
+                key={c.url}
+                delay={i * 0.06}
+                className={i === certificates.length - 1 && certificates.length % 2 === 1 ? 'sm:col-span-2' : undefined}
+              >
+                <a
+                  href={c.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <SpotlightCard accent="p1" className="flex h-full flex-col gap-3 p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <Award className="size-5 text-p1" aria-hidden />
+                      <ArrowUpRight
+                        className="size-4 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-p1"
+                        aria-hidden
+                      />
+                    </div>
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-balance">{c.title}</h3>
+                    <p className="text-sm text-muted-foreground">{c.issuer}</p>
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-1">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{c.date}</p>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-p1 underline-offset-4 group-hover:underline">
+                        Verify
+                        <span className="sr-only"> {c.title} on Coursera (opens in a new tab)</span>
+                      </span>
+                    </div>
+                  </SpotlightCard>
+                </a>
               </Reveal>
             ))}
             <Reveal delay={0.12} className="sm:col-span-2">

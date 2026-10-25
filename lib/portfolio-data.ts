@@ -483,9 +483,26 @@ export const education = {
   gpa: 'CGPA 9.2',
 }
 
+/** Single source for the About page cards and the resume (PDF, Word and /resume). */
 export const certificates = [
-  { title: 'Project Management', issuer: 'Google (Coursera)', date: 'Oct 2025' },
-  { title: 'Game Design and Principles', issuer: 'CalArts (Coursera)', date: 'May 2025' },
+  {
+    title: 'Google Project Management Professional Certificate',
+    issuer: 'Google (Coursera)',
+    date: 'Oct 2025',
+    url: 'https://www.coursera.org/account/accomplishments/professional-cert/08EKBOPGK9J2',
+  },
+  {
+    title: 'IBM AI Product Manager Specialization',
+    issuer: 'IBM (Coursera)',
+    date: 'Oct 2025',
+    url: 'https://www.coursera.org/account/accomplishments/specialization/BH15TWMTTDOQ',
+  },
+  {
+    title: 'Game Design: Art and Concepts Specialization',
+    issuer: 'CalArts (Coursera)',
+    date: 'May 2025',
+    url: 'https://www.coursera.org/account/accomplishments/specialization/NL6QU7KJ9BZP',
+  },
 ]
 
 export const languages = [
