@@ -1,13 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useReducedMotion } from 'motion/react'
+import { useReducedMotion } from '@/hooks/use-reduced-motion'
 
 const CHAR_MS = 18
 
 export function TypedLog({ text }: { text: string }) {
   const reduce = useReducedMotion()
-  const [count, setCount] = useState(reduce ? text.length : 0)
+  // Always start at 0: the server can't know the reduced-motion setting, so the first
+  // client render must match it. The effect below fills the text in instantly when needed.
+  const [count, setCount] = useState(0)
 
   useEffect(() => {
     if (reduce) {
