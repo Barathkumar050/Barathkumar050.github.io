@@ -43,6 +43,8 @@ export type Project = {
   features: { title: string; body: string }[]
   designNotes: string[]
   stats: { label: string; value: string }[]
+  /** Live Google Play listing numbers, shown on the card and project header. */
+  store?: { rating: string; reviews: string; downloads: string }
 }
 
 /** Google Drive's embeddable viewer for a publicly shared PDF. */
@@ -273,6 +275,7 @@ export const projects: Project[] = [
       { label: 'Difficulty modes', value: '2' },
       { label: 'Stars per door', value: '3' },
     ],
+    store: { rating: '4.0', reviews: '366', downloads: '10K+' },
   },
   {
     slug: 'prison-outbreak',
@@ -319,6 +322,7 @@ export const projects: Project[] = [
       { label: 'Languages', value: '26' },
       { label: 'Inventory slots', value: '6' },
     ],
+    store: { rating: '4.2', reviews: '940', downloads: '100K+' },
   },
   {
     slug: 'robocop',

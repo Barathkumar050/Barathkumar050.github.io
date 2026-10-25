@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { SpotlightCard } from '@/components/spotlight-card'
+import { StoreStatsInline } from '@/components/work/store-stats'
 import { cn } from '@/lib/utils'
 import type { Project } from '@/lib/portfolio-data'
 
@@ -73,6 +74,7 @@ export function ProjectCard({ project, size = 'default', priority }: ProjectCard
             </span>
           </div>
           <p className="text-pretty text-sm leading-relaxed text-muted-foreground">{project.tagline}</p>
+          {project.store && <StoreStatsInline store={project.store} accent={project.accent} />}
           <p className="mt-auto pt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{project.role}</p>
         </div>
       </Link>

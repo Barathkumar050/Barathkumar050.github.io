@@ -7,6 +7,7 @@ import { motion, useMotionValue, useSpring, useTransform, type Variants } from '
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { ArrowLeft, Gamepad2 } from 'lucide-react'
 import { Magnetic } from '@/components/magnetic'
+import { StoreStats } from '@/components/work/store-stats'
 import { cn } from '@/lib/utils'
 import type { Project } from '@/lib/portfolio-data'
 
@@ -66,6 +67,12 @@ export function ProjectHero({ project, gddReader }: { project: Project; gddReade
               {project.tagline}
             </motion.p>
           </div>
+
+          {project.store && (
+            <motion.div variants={item}>
+              <StoreStats store={project.store} accent={project.accent} />
+            </motion.div>
+          )}
 
           <motion.div variants={item} className="flex flex-wrap gap-4 pt-1">
             {project.playUrl && (
