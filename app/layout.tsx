@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, DM_Sans } from 'next/font/google'
+import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { CustomCursor } from '@/components/custom-cursor'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { profile } from '@/lib/portfolio-data'
@@ -17,6 +18,13 @@ const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
   weight: ['500', '600', '700', '800'],
   variable: '--font-bricolage',
+  display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-jetbrains',
   display: 'swap',
 })
 
@@ -53,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`bg-background ${dmSans.variable} ${bricolage.variable}`}>
+    <html lang="en" className={`bg-background ${dmSans.variable} ${bricolage.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
@@ -64,6 +72,7 @@ export default function RootLayout({
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <CustomCursor />
         <Analytics />
       </body>
     </html>

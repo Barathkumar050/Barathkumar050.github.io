@@ -7,7 +7,9 @@
 @theme inline {
   --font-sans: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
   --font-display: var(--font-bricolage), 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Pure white so mix-blend-difference inverts whatever is underneath the cursor. */
+  --color-cursor: #ffffff;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -109,6 +111,15 @@
     accent-color: var(--p1);
   }
 
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+  html.has-custom-cursor input:not([type='range']):not([type='checkbox']):not([type='radio']),
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -123,7 +134,17 @@
   }
 }
 
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @layer utilities {
+  .caret-blink {
+    animation: caret-blink 1s steps(1) infinite;
+  }
+
   /* Graph-paper dots instead of a line grid: reads as a design notebook, not a HUD. */
   .bg-grid {
     background-image: radial-gradient(rgba(23, 23, 29, 0.16) 1.2px, transparent 1.2px);

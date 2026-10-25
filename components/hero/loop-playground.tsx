@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useMotionValueEvent, useSpring } from 'motion/react'
 import { ArrowRight, Coins, FlaskConical, Lightbulb, RotateCcw, Rocket, Star, Users, Wrench } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { TypedLog } from '@/components/hero/typed-log'
 
 /**
  * A tiny playable version of the Motorcycle Company Tycoon core loop.
@@ -208,20 +209,7 @@ export function LoopPlayground() {
       </div>
 
       <div className="flex min-h-[3.25rem] items-center gap-3 rounded-xl border-2 border-dashed border-ink/40 bg-surface px-4 py-2.5">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.p
-            key={log}
-            role="status"
-            aria-live="polite"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22 }}
-            className="flex-1 text-sm leading-snug text-pretty"
-          >
-            {log}
-          </motion.p>
-        </AnimatePresence>
+        <TypedLog text={log} />
         {lastScore !== null && (
           <span className="flex shrink-0 items-center gap-0.5" aria-label={`Latest review ${lastScore.toFixed(1)} out of 5`}>
             {Array.from({ length: 5 }).map((_, i) => (
