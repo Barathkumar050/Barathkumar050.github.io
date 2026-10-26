@@ -7,7 +7,6 @@ Font.registerHyphenationCallback((word) => [word])
 const ink = '#17171d'
 const muted = '#4a4a55'
 const p1 = '#ff4d1c'
-const p2 = '#2a46ff'
 
 const s = StyleSheet.create({
   page: {
@@ -21,7 +20,7 @@ const s = StyleSheet.create({
   },
   band: { position: 'absolute', top: 0, left: 0, right: 0, height: 6, backgroundColor: p1 },
   name: { fontFamily: 'Helvetica-Bold', fontSize: 22, letterSpacing: -0.4, lineHeight: 1.1 },
-  headline: { fontFamily: 'Helvetica-Bold', fontSize: 10.5, color: p2, marginTop: 3 },
+  headline: { fontFamily: 'Helvetica-Bold', fontSize: 10.5, color: ink, marginTop: 3 },
   contact: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 5, fontSize: 8.6, color: muted },
   link: { color: ink, textDecoration: 'none' },
   contactPrefix: { fontFamily: 'Helvetica-Bold', color: ink },

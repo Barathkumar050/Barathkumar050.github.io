@@ -44,7 +44,7 @@ export function ResumeSheet({ siteUrl }: { siteUrl: string }) {
 
       <header className="flex flex-col gap-2">
         <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">{resume.name.toUpperCase()}</h1>
-        <p className="font-semibold text-p2">{resume.headline}</p>
+        <p className="font-semibold text-foreground">{resume.headline}</p>
         <div className="flex flex-col gap-1">
           {contactRows.map((row, r) => (
             <ul key={r} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">

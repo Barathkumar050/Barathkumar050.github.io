@@ -13,7 +13,6 @@ import { certificationText, contactPrefixSeparator, resume, resumeContactRows, t
 const INK = '17171D'
 const MUTED = '4A4A55'
 const P1 = 'FF4D1C'
-const P2 = '2A46FF'
 const FONT = 'Arial'
 
 // A4 width (11906 twips) minus 0.5in margins on each side.
@@ -104,7 +103,7 @@ export function buildResumeDocx(siteUrl: string) {
           }),
           new Paragraph({
             spacing: { before: 40 },
-            children: [new TextRun({ text: resume.headline, bold: true, font: FONT, size: 21, color: P2 })],
+            children: [new TextRun({ text: resume.headline, bold: true, font: FONT, size: 21, color: INK })],
           }),
           ...contactRows,
 
