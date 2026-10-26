@@ -32,7 +32,9 @@ export function CountUp({ value, className }: { value: string; className?: strin
   return (
     <span ref={ref} className={className}>
       {match[1]}
-      <span className="tabular-nums">{display}</span>
+      <span className="tabular-nums" data-count-final={numeric}>
+        {display}
+      </span>
       {match[3]}
     </span>
   )
