@@ -8,7 +8,7 @@ import {
   TabStopType,
   TextRun,
 } from 'docx'
-import { certificationText, displayUrl, resume, type ResumeEntry } from './resume-content'
+import { certificationText, contactPrefixSeparator, resume, resumeContactRows, type ResumeEntry } from './resume-content'
 
 const INK = '17171D'
 const MUTED = '4A4A55'
@@ -67,19 +67,18 @@ function sep() {
 }
 
 export function buildResumeDocx(siteUrl: string) {
-  const contact = [
-    new TextRun({ text: resume.location, font: FONT, size: 17, color: MUTED }),
-    sep(),
-    link(resume.phone, `tel:${resume.phone.replace(/\s/g, '')}`),
-    sep(),
-    link(resume.email, `mailto:${resume.email}`),
-    sep(),
-    link(displayUrl(resume.linkedin), resume.linkedin),
-    sep(),
-    link(displayUrl(siteUrl), siteUrl),
-    sep(),
-    link(displayUrl(resume.itch), resume.itch),
-  ]
+  const contactRows = resumeContactRows(siteUrl).map((row, r) =>
+    new Paragraph({
+      spacing: { before: r === 0 ? 80 : 20 },
+      children: row.flatMap((c, i) => [
+        ...(i > 0 ? [sep()] : []),
+        ...(c.prefix
+          ? [new TextRun({ text: `${c.prefix}${contactPrefixSeparator}`, bold: true, font: FONT, size: 17, color: INK })]
+          : []),
+        c.href ? link(c.label, c.href) : new TextRun({ text: c.label, font: FONT, size: 17, color: MUTED }),
+      ]),
+    }),
+  )
 
   const doc = new Document({
     creator: resume.name,
@@ -107,7 +106,7 @@ export function buildResumeDocx(siteUrl: string) {
             spacing: { before: 40 },
             children: [new TextRun({ text: resume.headline, bold: true, font: FONT, size: 21, color: P2 })],
           }),
-          new Paragraph({ spacing: { before: 80 }, children: contact }),
+          ...contactRows,
 
           sectionHeading('Professional Summary'),
           new Paragraph({ children: [new TextRun({ text: resume.summary, font: FONT, size: BODY })] }),

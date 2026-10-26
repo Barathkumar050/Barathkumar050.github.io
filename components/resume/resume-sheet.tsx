@@ -1,4 +1,4 @@
-import { certificationText, displayUrl, resume, type ResumeEntry } from '@/lib/resume-content'
+import { certificationText, contactPrefixSeparator, resume, resumeContactRows, type ResumeEntry } from '@/lib/resume-content'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -36,14 +36,7 @@ function Entry({ e }: { e: ResumeEntry }) {
 }
 
 export function ResumeSheet({ siteUrl }: { siteUrl: string }) {
-  const contact = [
-    { label: resume.location },
-    { label: resume.phone, href: `tel:${resume.phone.replace(/\s/g, '')}` },
-    { label: resume.email, href: `mailto:${resume.email}` },
-    { label: displayUrl(resume.linkedin), href: resume.linkedin },
-    { label: displayUrl(siteUrl), href: siteUrl },
-    { label: displayUrl(resume.itch), href: resume.itch },
-  ]
+  const contactRows = resumeContactRows(siteUrl)
 
   return (
     <article className="ink-card relative flex flex-col gap-6 overflow-hidden px-6 pt-10 pb-8 text-sm leading-relaxed md:px-12 md:pt-12 md:pb-10">
@@ -52,19 +45,33 @@ export function ResumeSheet({ siteUrl }: { siteUrl: string }) {
       <header className="flex flex-col gap-2">
         <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">{resume.name.toUpperCase()}</h1>
         <p className="font-semibold text-p2">{resume.headline}</p>
-        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-          {contact.map((c) => (
-            <li key={c.label}>
-              {c.href ? (
-                <a href={c.href} className="text-foreground underline-offset-2 hover:underline">
-                  {c.label}
-                </a>
-              ) : (
-                c.label
-              )}
-            </li>
+        <div className="flex flex-col gap-1">
+          {contactRows.map((row, r) => (
+            <ul key={r} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+              {row.map((c, i) => (
+                <li key={c.label} className="flex items-center gap-2">
+                  {i > 0 ? (
+                    <span className="font-bold text-primary" aria-hidden>
+                      /
+                    </span>
+                  ) : null}
+                  <span>
+                    {c.prefix ? (
+                      <span className="font-semibold text-foreground">{`${c.prefix}${contactPrefixSeparator}`}</span>
+                    ) : null}
+                    {c.href ? (
+                      <a href={c.href} className="text-foreground underline-offset-2 hover:underline">
+                        {c.label}
+                      </a>
+                    ) : (
+                      c.label
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
       </header>
 
       <Section title="Professional Summary">

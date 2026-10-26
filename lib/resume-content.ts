@@ -21,9 +21,36 @@ export function certificationText(c: Certification) {
 
 export const resumeFileBase = 'Barathkumar-B-Resume'
 
+export type ContactItem = {
+  /** Shown before the link, e.g. "LinkedIn" renders as "LinkedIn – linkedin.com/in/…". */
+  prefix?: string
+  label: string
+  href?: string
+}
+
+export const contactPrefixSeparator = ' – '
+
+/** Single source for the header contact line in the PDF, Word file and /resume page. */
+export function resumeContact(siteUrl: string): ContactItem[] {
+  return [
+    { label: resume.location },
+    { label: resume.phone, href: `tel:${resume.phone.replace(/\s/g, '')}` },
+    { label: resume.email, href: `mailto:${resume.email}` },
+    { prefix: 'LinkedIn', label: displayUrl(resume.linkedin), href: resume.linkedin },
+    { prefix: 'Portfolio', label: displayUrl(siteUrl), href: siteUrl },
+    { prefix: 'Games', label: displayUrl(resume.itch), href: resume.itch },
+  ]
+}
+
+/** Row 1: location, phone, email. Row 2: the labelled links (LinkedIn, Portfolio, Games). */
+export function resumeContactRows(siteUrl: string): ContactItem[][] {
+  const items = resumeContact(siteUrl)
+  return [items.filter((c) => !c.prefix), items.filter((c) => c.prefix)]
+}
+
 export const resume = {
   name: profile.name,
-  headline: 'Game Designer & Producer  |  Systems, Level & Puzzle Design  |  Production',
+  headline: 'GAME DESIGNER & PRODUCER  |  SYSTEMS, LEVEL & PUZZLE DESIGN  |  PRODUCTION',
   location: 'Bangalore, India',
   phone: profile.phone,
   email: profile.email,

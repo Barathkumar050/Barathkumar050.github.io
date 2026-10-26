@@ -1,5 +1,5 @@
 import { Document, Font, Link, Page, StyleSheet, Text, View, renderToBuffer } from '@react-pdf/renderer'
-import { certificationText, displayUrl, resume, type ResumeEntry } from './resume-content'
+import { certificationText, contactPrefixSeparator, resume, resumeContactRows, type ResumeEntry } from './resume-content'
 
 // Hyphenation splits keywords like "Playtesting" across lines, which hurts ATS parsing.
 Font.registerHyphenationCallback((word) => [word])
@@ -24,6 +24,8 @@ const s = StyleSheet.create({
   headline: { fontFamily: 'Helvetica-Bold', fontSize: 10.5, color: p2, marginTop: 3 },
   contact: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 5, fontSize: 8.6, color: muted },
   link: { color: ink, textDecoration: 'none' },
+  contactPrefix: { fontFamily: 'Helvetica-Bold', color: ink },
+  contactRow: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 2, fontSize: 8.6, color: muted },
   sep: { color: p1, fontFamily: 'Helvetica-Bold', marginHorizontal: 6 },
   section: { marginTop: 8 },
   heading: {
@@ -85,14 +87,7 @@ function Sep() {
 }
 
 export function ResumeDocument({ siteUrl }: { siteUrl: string }) {
-  const contact: { label: string; href?: string }[] = [
-    { label: resume.location },
-    { label: resume.phone, href: `tel:${resume.phone.replace(/\s/g, '')}` },
-    { label: resume.email, href: `mailto:${resume.email}` },
-    { label: displayUrl(resume.linkedin), href: resume.linkedin },
-    { label: displayUrl(siteUrl), href: siteUrl },
-    { label: displayUrl(resume.itch), href: resume.itch },
-  ]
+  const contactRows = resumeContactRows(siteUrl)
 
   return (
     <Document
@@ -106,20 +101,23 @@ export function ResumeDocument({ siteUrl }: { siteUrl: string }) {
 
         <Text style={s.name}>{resume.name.toUpperCase()}</Text>
         <Text style={s.headline}>{resume.headline}</Text>
-        <View style={s.contact}>
-          {contact.map((c, i) => (
-            <View key={c.label} style={{ flexDirection: 'row' }}>
-              {i > 0 ? <Sep /> : null}
-              {c.href ? (
-                <Link src={c.href} style={s.link}>
-                  {c.label}
-                </Link>
-              ) : (
-                <Text>{c.label}</Text>
-              )}
-            </View>
-          ))}
-        </View>
+        {contactRows.map((row, r) => (
+          <View key={r} style={r === 0 ? s.contact : s.contactRow}>
+            {row.map((c, i) => (
+              <View key={c.label} style={{ flexDirection: 'row' }}>
+                {i > 0 ? <Sep /> : null}
+                {c.prefix ? <Text style={s.contactPrefix}>{`${c.prefix}${contactPrefixSeparator}`}</Text> : null}
+                {c.href ? (
+                  <Link src={c.href} style={s.link}>
+                    {c.label}
+                  </Link>
+                ) : (
+                  <Text>{c.label}</Text>
+                )}
+              </View>
+            ))}
+          </View>
+        ))}
 
         <Section title="Professional Summary">
           <Text>{resume.summary}</Text>
