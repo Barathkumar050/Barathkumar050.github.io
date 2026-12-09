@@ -3,12 +3,13 @@ import { Reveal } from '@/components/reveal'
 import { Magnetic } from '@/components/magnetic'
 import { SpotlightCard } from '@/components/spotlight-card'
 import { profile } from '@/lib/portfolio-data'
+import { siteLabel } from '@/lib/site'
 
 const channels = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, Icon: Mail, tone: 'p1' as const },
   { label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}`, Icon: Phone, tone: 'p2' as const },
   { label: 'LinkedIn', value: 'linkedin.com/in/barathkumarbbk', href: profile.linkedin, Icon: Linkedin, tone: 'p2' as const },
-  { label: 'Website', value: 'barathportfolio-mauve.vercel.app', href: profile.website, Icon: Globe, tone: 'p1' as const },
+  { label: 'Website', value: siteLabel, href: profile.website, Icon: Globe, tone: 'p1' as const },
 ]
 
 export function Contact() {

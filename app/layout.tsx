@@ -5,6 +5,7 @@ import { CustomCursor } from '@/components/custom-cursor'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { profile } from '@/lib/portfolio-data'
+import { asset, siteOrigin } from '@/lib/site'
 import './globals.css'
 
 const dmSans = DM_Sans({
@@ -28,7 +29,11 @@ const spaceMono = Space_Mono({
   display: 'swap',
 })
 
+// Vercel Analytics is served by Vercel; on GitHub Pages its script would only 404.
+const isGitHubPages = process.env.GITHUB_PAGES === 'true'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
   title: {
     default: `${profile.name} | Game Designer`,
     template: `%s | ${profile.name}`,
@@ -42,10 +47,10 @@ export const metadata: Metadata = {
     title: `${profile.name} | Game Designer`,
     description: 'Systems, puzzles and player journeys. A game design portfolio.',
     type: 'website',
-    images: [{ url: '/covers/motorcycle-company-tycoon.webp', width: 1280, height: 720, alt: 'Motorcycle Company Tycoon key art' }],
+    images: [{ url: asset('/covers/motorcycle-company-tycoon.webp'), width: 1280, height: 720, alt: 'Motorcycle Company Tycoon key art' }],
   },
   icons: {
-    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+    icon: [{ url: asset('/icon.svg'), type: 'image/svg+xml' }],
   },
 }
 
@@ -73,7 +78,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <SiteFooter />
         <CustomCursor />
-        <Analytics />
+        {isGitHubPages ? null : <Analytics />}
       </body>
     </html>
   )

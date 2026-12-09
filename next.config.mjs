@@ -5,6 +5,10 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ]
 
+// Set by .github/workflows/deploy-pages.yml. GitHub Pages serves static files only,
+// so that build is a static export; everywhere else the app runs as a normal Next.js server.
+const isGitHubPages = process.env.GITHUB_PAGES === 'true'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   typescript: {
@@ -13,9 +17,18 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
-  },
+  ...(isGitHubPages
+    ? {
+        output: 'export',
+        trailingSlash: true,
+        basePath: (process.env.NEXT_PUBLIC_BASE_PATH ?? '').replace(/\/$/, ''),
+      }
+    : {
+        // GitHub Pages cannot send custom response headers, so these only apply off Pages.
+        async headers() {
+          return [{ source: '/:path*', headers: securityHeaders }]
+        },
+      }),
 }
 
 export default nextConfig

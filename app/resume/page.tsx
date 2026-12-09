@@ -3,6 +3,10 @@ import { Download, FileText } from 'lucide-react'
 import { ResumeSheet } from '@/components/resume/resume-sheet'
 import { profile } from '@/lib/portfolio-data'
 import { portfolioUrl, resumeFileBase } from '@/lib/resume-content'
+import { asset } from '@/lib/site'
+
+const pdfHref = asset(`/${resumeFileBase}.pdf`)
+const docxHref = asset(`/${resumeFileBase}.docx`)
 
 export const metadata: Metadata = {
   title: 'Resume',
@@ -27,15 +31,15 @@ export default function ResumePage() {
             A one-page, ATS-friendly resume. Grab the PDF for applications, or the Word file if a portal asks for .docx.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href={`/${resumeFileBase}.pdf?download`} className="btn btn-primary">
+            <a href={pdfHref} download={`${resumeFileBase}.pdf`} className="btn btn-primary">
               <Download className="size-4" aria-hidden />
               Download PDF
             </a>
-            <a href={`/${resumeFileBase}.docx`} className="btn btn-p2">
+            <a href={docxHref} download={`${resumeFileBase}.docx`} className="btn btn-p2">
               <FileText className="size-4" aria-hidden />
               Download Word
             </a>
-            <a href={`/${resumeFileBase}.pdf`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            <a href={pdfHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
               Open PDF in new tab
             </a>
           </div>

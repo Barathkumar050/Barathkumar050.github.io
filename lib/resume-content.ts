@@ -1,4 +1,5 @@
 import { certificates, education, profile } from './portfolio-data'
+import { siteUrl } from './site'
 
 export type ResumeEntry = {
   title: string
@@ -217,4 +218,4 @@ export function displayUrl(url: string) {
   return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
 }
 
-export const portfolioUrl = 'https://barathportfolio-mauve.vercel.app'
+export const portfolioUrl = siteUrl

@@ -1,6 +1,9 @@
 import { portfolioUrl, resumeFileBase } from '@/lib/resume-content'
 import { buildResumeDocx } from '@/lib/resume-docx'
 
+// Built once at build time so the file also exists on static hosts (GitHub Pages).
+export const dynamic = 'force-static'
+
 export async function GET() {
   const buffer = await buildResumeDocx(portfolioUrl)
 

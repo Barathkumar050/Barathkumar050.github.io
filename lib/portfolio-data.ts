@@ -1,3 +1,5 @@
+import { asset, siteUrl } from './site'
+
 export const profile = {
   name: 'Barathkumar B',
   shortName: 'BBK',
@@ -7,9 +9,9 @@ export const profile = {
   phone: '+91 93808 30442',
   linkedin: 'https://www.linkedin.com/in/barathkumarbbk',
   artstation: 'https://www.artstation.com/bbk_005',
-  website: 'https://barathportfolio-mauve.vercel.app',
+  website: siteUrl,
   itch: 'https://faircow.itch.io',
-  resumeUrl: '/resume',
+  resumeUrl: asset('/resume'),
   summary:
     'Game Designer focused on crafting engaging player experiences, from core mechanics to final implementation. Experienced in feature design, gameplay systems, and translating creative ideas into clear, actionable designs. Passionate about building immersive worlds, refining player journeys, and delivering polished, player-centric experiences.',
 }
@@ -50,7 +52,7 @@ export type Project = {
 /** Google Drive's embeddable viewer for a publicly shared PDF. */
 const driveGdd = (fileId: string) => ({ kind: 'pdf' as const, url: `https://drive.google.com/file/d/${fileId}/preview` })
 
-export const projects: Project[] = [
+const projectEntries: Project[] = [
   {
     slug: 'motorcycle-company-tycoon',
     title: 'Motorcycle Company Tycoon',
@@ -442,6 +444,13 @@ export const projects: Project[] = [
     ],
   },
 ]
+
+// Image paths above are written from the site root; this adds the base path where the site is served from a sub-path.
+export const projects: Project[] = projectEntries.map((project) => ({
+  ...project,
+  cover: asset(project.cover),
+  screenshots: project.screenshots.map((shot) => ({ ...shot, src: asset(shot.src) })),
+}))
 
 export const featuredSlugs = ['motorcycle-company-tycoon', 'cosmo-master', 'life-story']
 
