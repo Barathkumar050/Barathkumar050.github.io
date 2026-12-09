@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: `%s | ${profile.name}`,
   },
   description:
-    'Game Designer crafting systems, puzzles and player journeys. Shipped Motorcycle Company Tycoon, Cosmo Master, Life Story, Doom Doors and Prison Out Break.',
+    'Game Designer crafting systems, puzzles and player journeys. Shipped Motorcycle Company Tycoon, Cosmo Master, Life Story, Doom Doors, Prison Out Break and Mission Wildlife.',
   applicationName: `${profile.name} Portfolio`,
   keywords: ['game designer', 'systems design', 'puzzle design', 'Unreal Engine 5', 'Unity', 'portfolio', 'Bangalore'],
   authors: [{ name: profile.name, url: profile.linkedin }],

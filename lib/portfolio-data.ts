@@ -33,7 +33,8 @@ export type Project = {
   team: string
   cover: string
   screenshots: { src: string; alt: string }[]
-  youtubeId: string
+  /** Omit when there is no gameplay video; the Gameplay section is then left out. */
+  youtubeId?: string
   playUrl?: string
   playLabel?: string
   /** Text GDDs are rendered in the in-page reader; PDF GDDs are embedded from a URL. */
@@ -325,6 +326,58 @@ const projectEntries: Project[] = [
       { label: 'Inventory slots', value: '6' },
     ],
     store: { rating: '4.2', reviews: '940', downloads: '100K+' },
+  },
+  {
+    slug: 'mission-wildlife',
+    title: 'Mission Wildlife: Zoo Safari',
+    subtitle: 'HFG Entertainments',
+    tagline: 'Renovate a run-down zoo, care for its animals and solve 70+ puzzles across 25 levels.',
+    category: 'Shipped',
+    genre: 'Escape / Renovation Puzzle',
+    engine: 'Unity',
+    platforms: ['Android'],
+    role: 'Game Designer (puzzle design, level flow, mechanics)',
+    period: 'Released Jul 2026',
+    team: 'Studio team at HFG Entertainments',
+    cover: '/covers/mission-wildlife.webp',
+    screenshots: [
+      { src: '/screens/wildlife-1.webp', alt: 'Renovate Now: a derelict zoo plaza shown before and after renovation, with the zoo keeper in the foreground' },
+      { src: '/screens/wildlife-2.webp', alt: 'Feed Animal: two otters by a river with a bucket, a fish and a ball to choose from' },
+      { src: '/screens/wildlife-3.webp', alt: 'Rescue Animals: a fox and her cub trapped in a muddy burrow, then safe in a sunny meadow' },
+      { src: '/screens/wildlife-4.webp', alt: 'Engaging Puzzles: an aquarium keeper with an octopus, turtle and dolphin beside a grid puzzle and a pipe puzzle' },
+      { src: '/screens/wildlife-5.webp', alt: 'Logic Minigames: a desert keeper with a camel next to a board puzzle, a pond puzzle and a tree-climbing puzzle' },
+      { src: '/screens/wildlife-6.webp', alt: 'Grow Wildlife: the zoo map with ostrich, giraffe, zebra and rhino enclosures and an Unlock More Levels sign' },
+      { src: '/screens/wildlife-7.webp', alt: 'Match-3 Puzzle: a match-3 board of animal tiles with a Reward 25 counter' },
+    ],
+    playUrl: 'https://play.google.com/store/apps/details?id=com.HFG.Missionworldlife',
+    playLabel: 'Get it on Google Play',
+    accent: 'p2',
+    overview: [
+      'Mission Wildlife: Zoo Safari casts the player as the keeper of a run-down zoo. Each of its 25 levels is a point-and-click scene where the daily routine (cleaning enclosures, repairing damaged areas, feeding animals and birds on time, treating the sick and injured) is played out through hidden-object searches and hands-on puzzle mechanisms.',
+      'Solving a scene restores its habitat, so progress is visible as a before-and-after: a derelict enclosure turns into a working one. Around that sit match-3 boards, 30+ minigames and 70+ logic puzzles, with step-by-step hints and walkthrough videos for players who stall.',
+    ],
+    coreLoop: [
+      { title: 'Enter an enclosure', body: 'Each of the 25 levels is a point-and-click scene built around one part of the zoo that needs cleaning, repair or care.' },
+      { title: 'Find what the job needs', body: 'Search hidden-object scenes for tools, food and parts, and read the environment for clues.' },
+      { title: 'Work the mechanism', body: 'Rotate gears, shift levers, slide tiles, turn dials and crack codes. Match-3 boards and minigames break up the logic puzzles.' },
+      { title: 'Feed, treat, renovate', body: 'Use what was found to feed the animals, treat the sick and injured and restore the habitat, then move on to the next enclosure.' },
+    ],
+    features: [
+      { title: '25 zoo escape levels', body: 'Point-and-click adventure levels themed around the enclosures and the animals that live in them.' },
+      { title: '70+ logic puzzles', body: 'Gears, levers, sliding tiles, rotating dials, locks, symbols and code-breaking mechanisms.' },
+      { title: '30+ minigames', body: 'Interactive minigames, including match-3 boards and hidden-object scenes.' },
+      { title: 'Renovation & decoration', body: 'Repair the zoo and personalise it with a range of decorations.' },
+      { title: 'Hints & walkthroughs', body: 'Step-by-step hints and puzzle walkthrough videos for when a mechanism does not click.' },
+      { title: '26 languages, synced progress', body: 'Localised into 26 languages, with progress synced across devices.' },
+    ],
+    designNotes: [],
+    stats: [
+      { label: 'Levels', value: '25' },
+      { label: 'Logic puzzles', value: '70+' },
+      { label: 'Minigames', value: '30+' },
+      { label: 'Languages', value: '26' },
+    ],
+    store: { rating: '4.7', reviews: '193', downloads: '10K+' },
   },
   {
     slug: 'robocop',
