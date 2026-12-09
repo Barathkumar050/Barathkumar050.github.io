@@ -117,7 +117,7 @@ export const resume = {
       title: 'Game Designer',
       org: 'HFG Entertainments',
       meta: 'Chennai, India',
-      period: 'Nov 2025 – May 2026',
+      period: 'Nov 2025 – Present',
       bullets: [
         'Designed puzzles, level flow and mechanics for two shipped Unity escape-room titles on Google Play (Doom Doors, Prison Out Break) with 110K+ combined downloads and 1,300+ player reviews.',
         'Contributed puzzle and level design to a new 2D side-scroller escape-room game; wrote GDDs and level documents and coordinated with artists, developers and QA to deliver features to spec.',
