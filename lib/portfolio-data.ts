@@ -463,7 +463,7 @@ export const experience = [
     role: 'Game Designer',
     company: 'HFG Entertainments',
     location: 'Chennai, Tamil Nadu',
-    period: 'Nov 2025 - May 2026',
+    period: 'Nov 2025 - Present',
     body: 'Contributed to a new 2D side-scroller escape room game. Responsible for puzzle design, level flow and gameplay mechanics, collaborating with artists and developers to ensure logical progression, player engagement and smooth implementation.',
     tags: ['Game Design', 'Game Mechanics', 'Game Design Documentation'],
   },
