@@ -5,7 +5,7 @@ import { projects } from '@/lib/portfolio-data'
 
 export const metadata: Metadata = {
   title: 'Work',
-  description: 'Eight game design projects: five shipped titles across web and Android, plus Unreal Engine 5 and Unity prototypes.',
+  description: 'Nine game design projects: six shipped titles across web and Android, plus Unreal Engine 5 and Unity prototypes.',
 }
 
 export default function WorkPage() {

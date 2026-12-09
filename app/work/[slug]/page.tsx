@@ -41,6 +41,11 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const prev = projects[(index - 1 + projects.length) % projects.length]
   const accentText = project.accent === 'p2' ? 'text-p2' : 'text-p1'
 
+  const hasScreens = project.screenshots.length > 0
+  const hasNotes = project.designNotes.length > 0
+  const sections = ['overview', project.youtubeId && 'gameplay', 'loop', hasScreens && 'screens', 'features', hasNotes && 'notes'].filter(Boolean)
+  const sectionNumber = (id: string) => String(sections.indexOf(id) + 1).padStart(2, '0')
+
   const gddDoc = project.gdd?.kind === 'text' ? await loadGdd(project.gdd.file) : undefined
   const gddReader = project.gdd ? (
     <GddReader
@@ -71,7 +76,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         {/* Overview + stats */}
         <Reveal className="grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
           <div className="flex flex-col gap-5">
-            <Label n="01">Overview</Label>
+            <Label n={sectionNumber('overview')}>Overview</Label>
             {project.overview.map((p, i) => (
               <p key={`${i}-${p.slice(0, 24)}`} className="text-pretty leading-relaxed text-muted-foreground md:text-lg">
                 {p}
@@ -91,14 +96,16 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </Reveal>
 
         {/* Video */}
-        <Reveal className="flex flex-col gap-5">
-          <Label n="02">Gameplay</Label>
-          <VideoEmbed youtubeId={project.youtubeId} title={project.title} />
-        </Reveal>
+        {project.youtubeId && (
+          <Reveal className="flex flex-col gap-5">
+            <Label n={sectionNumber('gameplay')}>Gameplay</Label>
+            <VideoEmbed youtubeId={project.youtubeId} title={project.title} />
+          </Reveal>
+        )}
 
         {/* Core loop */}
         <Reveal className="flex flex-col gap-8">
-          <Label n="03">Core loop</Label>
+          <Label n={sectionNumber('loop')}>Core loop</Label>
           <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {project.coreLoop.map((step, i) => (
               <Reveal
@@ -122,16 +129,16 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </Reveal>
 
         {/* Screenshots */}
-        {project.screenshots.length > 0 && (
+        {hasScreens && (
           <Reveal className="flex flex-col gap-5">
-            <Label n="04">Screens</Label>
+            <Label n={sectionNumber('screens')}>Screens</Label>
             <ScreenshotGallery shots={project.screenshots} title={project.title} />
           </Reveal>
         )}
 
         {/* Features */}
         <Reveal className="flex flex-col gap-8">
-          <Label n={project.screenshots.length > 0 ? '05' : '04'}>Key features</Label>
+          <Label n={sectionNumber('features')}>Key features</Label>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {project.features.map((f, i) => (
               <Reveal key={f.title} delay={(i % 3) * 0.08} y={16} className="h-full">
@@ -145,20 +152,22 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </Reveal>
 
         {/* Design notes */}
-        <Reveal className="grid gap-8 rounded-2xl border-2 border-ink bg-surface p-6 shadow-[6px_6px_0_var(--ink)] md:grid-cols-[0.6fr_1.4fr] md:p-10">
-          <div className="flex flex-col gap-3">
-            <Label n={project.screenshots.length > 0 ? '06' : '05'}>Design notes</Label>
-            <p className="text-sm text-muted-foreground">What I would tell another designer about this build.</p>
-          </div>
-          <ul className="flex flex-col gap-5">
-            {project.designNotes.map((n, i) => (
-              <li key={`${i}-${n.slice(0, 24)}`} className="flex gap-4">
-                <span className={cn('mt-2 size-2.5 shrink-0 rounded-full border-2 border-ink', project.accent === 'p2' ? 'bg-p2' : 'bg-p1')} aria-hidden />
-                <p className="text-pretty leading-relaxed text-foreground/90">{n}</p>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        {hasNotes && (
+          <Reveal className="grid gap-8 rounded-2xl border-2 border-ink bg-surface p-6 shadow-[6px_6px_0_var(--ink)] md:grid-cols-[0.6fr_1.4fr] md:p-10">
+            <div className="flex flex-col gap-3">
+              <Label n={sectionNumber('notes')}>Design notes</Label>
+              <p className="text-sm text-muted-foreground">What I would tell another designer about this build.</p>
+            </div>
+            <ul className="flex flex-col gap-5">
+              {project.designNotes.map((n, i) => (
+                <li key={`${i}-${n.slice(0, 24)}`} className="flex gap-4">
+                  <span className={cn('mt-2 size-2.5 shrink-0 rounded-full border-2 border-ink', project.accent === 'p2' ? 'bg-p2' : 'bg-p1')} aria-hidden />
+                  <p className="text-pretty leading-relaxed text-foreground/90">{n}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        )}
 
         {/* Prev / next */}
         <nav aria-label="More projects" className="grid gap-5 border-t-2 border-ink pt-10 sm:grid-cols-2">

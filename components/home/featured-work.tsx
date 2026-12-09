@@ -7,7 +7,7 @@ import { featuredSlugs, getProject, projects } from '@/lib/portfolio-data'
 
 export function FeaturedWork() {
   const featured = featuredSlugs.map((s) => getProject(s)!).filter(Boolean)
-  const studio = projects.filter((p) => p.slug === 'doom-doors' || p.slug === 'prison-outbreak')
+  const studio = projects.filter((p) => p.subtitle === 'HFG Entertainments')
 
   return (
     <section className="relative py-20 md:py-28" aria-labelledby="work-title" id="work">
@@ -17,7 +17,7 @@ export function FeaturedWork() {
             index="01"
             label="Selected work"
             title={<span id="work-title">A library of shipped systems</span>}
-            description="Three solo-built web titles with full GDDs, and two mobile escape rooms shipped with HFG Entertainments."
+            description="Three solo-built web titles with full GDDs, and three mobile puzzle games shipped with HFG Entertainments."
             action={
               <Link
                 href="/work"
@@ -44,7 +44,7 @@ export function FeaturedWork() {
           </div>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-3">
           {studio.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.08} y={32}>
               <ProjectCard project={p} />
